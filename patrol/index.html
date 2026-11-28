@@ -601,6 +601,7 @@ function finish(){
     $('hud').classList.add('hidden'); $('skills').classList.add('hidden'); $('up').classList.add('hidden');
     $('rBig').textContent = r.win ? (r.boss ? '골목을 지켰다!' : '3분 버텼다!') : quitting ? '원정 중단' : '쓰러졌다…'; quitting = false;
     $('res').classList.toggle('win', !!r.win);
+    { const sc = document.querySelector('#resSnap .scene'); if(sc) sc.src = '../assets/sb/scene_patrol' + (r.win ? '_win' : '') + '.webp'; }   // 이기면 깃발 꽂는 한 컷, 지면 공원에서 쉬는 한 컷
     $('rScore').innerHTML = r.score.toLocaleString() + (newBest && SAVE.runs > 1 ? '<span class="nb">신기록!</span>' : '');
     $('rNear').innerHTML = newBest ? (prevBest ? '예전 최고 ' + prevBest.toLocaleString() + '점을 넘었어요' : '첫 기록이에요') : (prevBest - r.score <= prevBest*0.2 ? '아깝다! 신기록까지 <b>' + (prevBest - r.score + 1).toLocaleString() + '점</b>' : '최고 기록 ' + prevBest.toLocaleString() + '점');
     $('rRival').textContent = ''; showRival();
