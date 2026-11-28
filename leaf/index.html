@@ -1478,6 +1478,7 @@ function endGame() {                                             // 결과·랭�
   { const sc=document.querySelector('#resPol .scene'); if(sc) sc.src='../assets/sb/scene_leaf'+((isNewBest)?'':'_oops')+'.webp'; }   /* 신기록 = 웃는 한 컷, 아니면 아쉬운 한 컷 */ $('resPol').classList.toggle('new', !!(isNewBest)); $('resTitle').textContent = isNewBest ? '신기록이에요!' : '오늘은 여기까지!';
   const spr = (isNewBest ? spritesFace.win[s.key] : spritesFace.hit[s.key]) || sprites[s.key];
   $('resultImg').src = spr && spr.toDataURL ? spr.toDataURL() : c.img;
+  if (isNewBest && window.SUI && SUI.sticker) SUI.sticker($('resultImg'), s.key);   // 신기록이면 손 흔드는 주민, 아니면 맞은 얼굴 그대로
   $('resQuote').textContent = '"' + c.lose + '"';
   $('resScore').textContent = score + '점';
   $('resDetail').textContent = lastResult.detail;
