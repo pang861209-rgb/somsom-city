@@ -390,8 +390,12 @@ for(const k of ['ramda','bookgeo','kkito','migae','lachilchin','boneul']){ for(l
 
 // ── 기술 그림: 작은 캔버스에 그려 이미지로 씀 ──
 const ICON = {};
+// 기술 그림 — 손으로 그린 아이콘 한 장(skills.png, 128칸)에서 잘라 쓰고, 없는 기술은 예전처럼 그려 쓴다
+const SK_SHEET = (() => { const i = new Image(); i.onload = () => { for(const k in SK_POS) delete ICON[k]; }; i.src = '../assets/patrol/skills.png'; return i; })();
+const SK_POS = { acorn:0, button:1, yarn:2, lunch:3, tail:4, brush:5, rainbow:5, lens:6, clock:7, pocket:9, storm:14, shoes:10, tea:11, spray:12, shell:15, net:2, scarf:2, snack:3 };
 function icon(id){
   if(ICON[id]) return ICON[id];
+  if(SK_POS[id] != null && SK_SHEET.complete && SK_SHEET.naturalWidth){ const c = document.createElement('canvas'); c.width = c.height = 104; c.getContext('2d').drawImage(SK_SHEET, SK_POS[id]*128, 0, 128, 128, 0, 0, 104, 104); return ICON[id] = c.toDataURL(); }
   const c = document.createElement('canvas'); c.width = c.height = 104; const x = c.getContext('2d'); x.translate(52, 52); x.lineWidth = 4; x.strokeStyle = '#2B2118'; x.lineJoin = 'round'; x.lineCap = 'round';
   const acornAt = (ax, ay, s, gold) => { x.save(); x.translate(ax, ay); x.scale(s, s); x.fillStyle = gold ? '#F2B33D' : '#B9743E'; x.beginPath(); x.ellipse(0, 6, 14, 17, 0, 0, 7); x.fill(); x.stroke(); x.fillStyle = '#6B4A2E'; x.beginPath(); x.ellipse(0, -8, 17, 10, 0, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(0, -17); x.lineTo(3, -25); x.stroke(); x.restore(); };
   const leaf = (ax, ay, a, s, col) => { x.save(); x.translate(ax, ay); x.rotate(a); x.scale(s, s); x.fillStyle = col; x.beginPath(); x.moveTo(0, 18); x.quadraticCurveTo(22, -6, 0, -22); x.quadraticCurveTo(-22, -6, 0, 18); x.fill(); x.stroke(); x.beginPath(); x.moveTo(0, 16); x.lineTo(0, -18); x.lineWidth = 2; x.stroke(); x.restore(); x.lineWidth = 4; };
