@@ -261,6 +261,7 @@ h1,.screen h2{color:var(--g1)}
 #toast{background:#FFFCF7;color:var(--tx);border:1px solid rgba(242,193,75,.3)}
 </style>
 <link rel="stylesheet" href="../ui/somsom-ui.css">   <!-- 솜솜 UI: 여섯 게임 공통 판 밖 모양 -->
+<style id="sbTitle">/* 동화책 장면: 첫 화면 아래 = 허브와 같은 바닥, 표지판·물건이 그 위에 선다 */ .tLinks{justify-content:center;gap:26px !important;margin-top:4px !important;} .tLinks .sui-prop img{height:38px;}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -282,8 +283,8 @@ h1,.screen h2{color:var(--g1)}
       <div class="secT">출동할 주민</div>
       <div class="heroes" id="heroes"></div>
       <div class="pickInfo" id="pickInfo"></div>
-      <button id="goBtn" class="sui-cta">원정 떠나기</button>
-      <div class="tLinks"><button id="skBtn" class="sui-pill">기술 도감</button><button id="rankBtn" class="sui-pill">순위</button></div>
+      <button id="goBtn" class="sui-cta sui-post">원정 떠나기</button>
+      <div class="tLinks"><button id="skBtn" class="sui-pill" data-prop="book">기술 도감</button><button id="rankBtn" class="sui-pill" data-prop="trophy">순위</button></div>
       <div class="row hidden" id="dbgRow"><button class="btn sm" id="dbgUp">레벨 올려 보기(개발)</button><button class="btn sm" id="dbgReset">처음부터</button></div>
       <div class="note">화면을 밀어서 움직여요. 공격은 저절로 해요.</div>
     </div>
@@ -314,7 +315,7 @@ h1,.screen h2{color:var(--g1)}
 </div>
 
 <div class="screen hidden" id="sPause">
-  <div class="card" style="text-align:center">
+  <div class="card sui-note" style="text-align:center"><img class="sui-tea" src="../assets/sb/tea.webp" alt="">
     <h1 style="font-size:34px">잠깐 쉬는 중</h1>
     <p class="sub">숨 고르고 다시 가요.</p>
     <button class="sui-cta btn" id="resumeBtn">이어하기</button>
@@ -333,7 +334,7 @@ h1,.screen h2{color:var(--g1)}
 </div>
 
 <div class="screen hidden" id="sRes">
-  <div class="card" id="res">
+  <div class="card sui-note" id="res">
     <div class="big" id="rBig">성공!</div>
     <div class="score">점수<b id="rScore">0</b></div>
     <div id="rNear"></div>
@@ -930,5 +931,6 @@ function drawScreen(t, p, dt){
 }
 requestAnimationFrame(frame);
 </script>
+<script src="../ui/somsom-ui.js"></script>
 </body>
 </html>
