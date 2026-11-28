@@ -686,6 +686,19 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) renderV
   im.src='assets/hub/hi_'+g[0]+'.webp'; im.onerror=()=>{ im.onerror=null; im.src='assets/hub/ch_'+g[0]+'.webp'; }; im.alt=g[1];   // 인사하는 포즈(없으면 정면)
   box.style.setProperty('--gh', Math.round(g[2]*K)); box.style.setProperty('--gx', g[4]);
   document.getElementById('greetLine').textContent=g[3];
+  // 두 장 번갈아 그리는 움직임 (같은 그림에서 손·눈·다리만 다른 2번 그림) — 손 흔들기 4번 → 쉬기, 보늘은 가끔 눈 깜빡
+  const F2={kkito:'wave',ramda:'wave',lachilchin:'wave',boneul:'blink',bookgeo:'walk'}[g[0]];
+  if(F2 && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const f1=im.src, f2='assets/hub/hi_'+g[0]+'_2.webp', pre=new Image(); pre.src=f2;
+    pre.onload=()=>{
+      let on=false; const set=v=>{ on=v; im.src=v?f2:f1; };
+      const burst=(n,gap)=>{ let i=0; const t=setInterval(()=>{ set(!on); if(++i>=n){ clearInterval(t); set(false); } },gap); };
+      const loop=()=>{ if(document.hidden) return;
+        if(F2==='blink'){ set(true); setTimeout(()=>set(false),180); }
+        else burst(F2==='walk'?4:6, F2==='walk'?420:260); };
+      setTimeout(loop,900); setInterval(loop, F2==='blink'?3200:4200);
+    };
+  }
   document.getElementById('sackBtn').addEventListener('click',()=>document.getElementById('villageBox').click());
   // 눌러도 되는 물건이라는 걸 알 수 있게: 몇 초마다 하나씩 살짝 흔들기
   const objs=[...document.querySelectorAll('#stage .obj.game')];
