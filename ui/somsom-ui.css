@@ -1,92 +1,97 @@
-/* ═══ 솜솜 UI — 여섯 게임이 함께 쓰는 판 밖의 모양 ═══════════════════════════
-   원칙: 놀이판은 게임마다 달라도, 판 밖(위 바·버튼·글꼴·용어)은 여섯 게임이 같다.
+/* ═══ 솜솜 UI v2 — 약먹핑과 같은 동화책 톤 (2026-11-28) ═════════════════════════
+   원칙: 놀이판은 게임마다 달라도, 판 밖(위 바·버튼·글꼴·용어·바탕)은 여섯 게임이 같다.
+   톤: 약먹핑 4.x · 솜솜시티 CI — 크림 종이 바탕, 먹색 손선, 코랄 주 버튼, 별 노랑 강조, 서툰이야기(Poor Story) 한 글꼴.
    쓰는 법: 각 게임 <head> 맨 끝에서 이 파일을 불러오고, 버튼에 아래 이름표를 붙인다.
-     .sui-cta   시작 버튼("~하러 가기")·결과의 "한 판 더"     — 주황, 한 화면에 하나
-     .sui-pill  보조 버튼(방법·도감·기록·순위·주민 바꾸기 …)  — 반투명 알약
-     .sui-icon  아이콘 버튼(일시정지 등)                      — 36px 둥근 사각
-     .homeBtn   ← 홈 (이미 모든 게임이 쓰는 이름) · #somsomBgm 노래 버튼(assets/bgm.js)
-   게임마다 id로 모양을 덮어쓴 곳이 많아, 판 밖 모양만은 여기서 !important + 높은 명시도(:not(#_s1):not(#_s2))로 맞춘다.
-   기획: 노션 「솜솜시티 게임 PO 정리 — 포트폴리오 + UI/UX 통일 (2026-11)」 3장 */
-@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap');
+     .sui-cta   시작 "~하러 가기"·결과 "한 판 더"·일시정지 "이어하기"  — 코랄, 한 화면에 하나
+     .sui-pill  보조 버튼(방법·도감·기록·순위·주민 바꾸기·닫기 …)      — 크림 종이 + 손선
+     .sui-chip  기간·챕터·필터 (.on = 고른 것, 별 노랑)
+     .sui-icon  아이콘 버튼(일시정지 등)
+     .homeBtn   ← 홈 · #somsomBgm 노래 버튼(assets/bgm.js)
+     .sui-screen 메뉴·결과·시트 바탕(크림 종이)  .sui-card 손선 카드
+   게임마다 id로 모양을 덮어쓴 곳이 많아, 판 밖 모양만은 !important + 높은 명시도(:not(#_s1):not(#_s2))로 맞춘다. */
+@import url('https://fonts.googleapis.com/css2?family=Poor+Story&display=swap');
 
 :root{
-  --sui-night:#221E18; --sui-panel:#2B2620; --sui-paper:#FFF8EC;
-  --sui-ink:#EFE7D6; --sui-sub:#A9A08C; --sui-gold:#F2C14B;
-  --sui-cta:#FFB35C; --sui-cta-ink:#4A2416; --sui-cta-line:#5A2F1C;
-  --sui-glass:rgba(34,30,24,.86); --sui-line:rgba(255,255,255,.14);
-  --sui-r-s:12px; --sui-r-m:16px; --sui-r-l:22px;
-  --sui-font:'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-  --sui-title:'Black Han Sans','Gowun Dodum',sans-serif;
+  --sui-paper:#FBF6EE; --sui-sheet:#FFFCF7; --sui-card:#FFFFFF;
+  --sui-ink:#2B2B2B; --sui-sub:#6E6862; --sui-faint:#A59E95;
+  --sui-coral:#F6858B; --sui-coral-tint:#FDE4E3; --sui-violet:#8B6BB9; --sui-violet-tint:#ECE4F5;
+  --sui-star:#FFDB6C; --sui-sage:#B1BE9D; --sui-gold:#E0A92E;
+  --sui-line:#2B2B2B; --sui-line-soft:rgba(43,43,43,.18);
+  /* 예전 이름 호환 (밤 톤 시절 값 → 같은 역할의 새 값) */
+  --sui-night:#FBF6EE; --sui-panel:#FFFCF7; --sui-cta:#F6858B; --sui-cta-ink:#2B2B2B; --sui-cta-line:#2B2B2B;
+  --sui-glass:rgba(255,252,247,.94);
+  --sui-r-s:14px; --sui-r-m:18px; --sui-r-l:24px;
+  /* 손으로 그은 듯 살짝 다른 모서리 (약먹핑 HandLine 느낌) */
+  --sui-hand:18px 15px 20px 16px / 16px 20px 15px 18px;
+  --sui-font:'Poor Story','Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --sui-title:'Poor Story','Gowun Dodum',sans-serif;
 }
 
 /* 보이기·숨기기는 각 게임이 정한다 — display는 명시도 0(:where)으로만 깔아 두어 게임의 .hidden·display:none이 언제나 이긴다 */
-:where(.sui-cta,.sui-pill,.homeBtn){ display:inline-flex; }
+:where(.sui-cta,.sui-pill,.homeBtn,.sui-chip){ display:inline-flex; }
 
-/* 주 버튼 — 타이틀 "~하러 가기", 결과 "한 판 더" */
+/* 주 버튼 — 코랄 면 + 먹색 손선 + 누르면 쏙 */
 .sui-cta:not(#_s1):not(#_s2){
-  min-height:52px !important; padding:0 30px !important; border-radius:var(--sui-r-m) !important;
-  background:var(--sui-cta) !important; color:var(--sui-cta-ink) !important;
-  border:2px solid var(--sui-cta-line) !important; box-shadow:0 4px 0 var(--sui-cta-line) !important;
-  font-family:var(--sui-title) !important; font-size:18px !important; font-weight:400 !important;
-  letter-spacing:.01em !important; line-height:1.1 !important; text-shadow:none !important;
+  min-height:54px !important; padding:0 30px !important; border-radius:var(--sui-hand) !important;
+  background:var(--sui-coral) !important; color:var(--sui-ink) !important;
+  border:2.5px solid var(--sui-line) !important; box-shadow:0 4px 0 var(--sui-line) !important;
+  font-family:var(--sui-title) !important; font-size:21px !important; font-weight:700 !important;
+  letter-spacing:0 !important; line-height:1.1 !important; text-shadow:none !important;
   align-items:center !important; justify-content:center !important; gap:6px;
   cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .06s, box-shadow .06s;
 }
-.sui-cta:not(#_s1):not(#_s2):active{ transform:translateY(3px) !important; box-shadow:0 1px 0 var(--sui-cta-line) !important; }
-.sui-cta:not(#_s1):not(#_s2):disabled{ filter:saturate(.4) brightness(.85); }
+.sui-cta:not(#_s1):not(#_s2):active{ transform:translateY(3px) !important; box-shadow:0 1px 0 var(--sui-line) !important; }
+.sui-cta:not(#_s1):not(#_s2):disabled{ filter:saturate(.3) brightness(1.05); }
 
-/* 보조 버튼 — 알약 */
+/* 보조 버튼 — 크림 종이 알약 + 손선 */
 .sui-pill:not(#_s1):not(#_s2){
-  min-height:40px !important; padding:0 16px !important; border-radius:999px !important;
-  background:rgba(255,255,255,.10) !important; color:var(--sui-ink) !important;
-  border:1px solid var(--sui-line) !important; box-shadow:none !important;
-  font-family:var(--sui-font) !important; font-size:13.5px !important; font-weight:700 !important;
+  min-height:42px !important; padding:0 16px !important; border-radius:999px !important;
+  background:var(--sui-sheet) !important; color:var(--sui-ink) !important;
+  border:2px solid var(--sui-line) !important; box-shadow:0 2px 0 var(--sui-line) !important;
+  font-family:var(--sui-font) !important; font-size:16px !important; font-weight:700 !important;
   line-height:1.1 !important; text-shadow:none !important;
   align-items:center !important; justify-content:center !important; gap:5px; white-space:nowrap !important;
-  cursor:pointer; transition:background .1s;
+  cursor:pointer; transition:transform .06s, box-shadow .06s, background .1s;
 }
-.sui-pill:not(#_s1):not(#_s2):active{ background:rgba(255,255,255,.18) !important; transform:none !important; }
+.sui-pill:not(#_s1):not(#_s2):active{ transform:translateY(2px) !important; box-shadow:none !important; background:var(--sui-coral-tint) !important; }
+/* 강조 알약 — "오늘의 도전"처럼 하나만 눈에 띄어야 할 때 */
+.sui-pill.sui-hot:not(#_s1):not(#_s2){ background:var(--sui-star) !important; }
+/* 좁은 줄용 작은 알약 */
+.sui-pill.sui-sm:not(#_s1):not(#_s2){ min-height:36px !important; padding:0 12px !important; font-size:14px !important; }
+/* 예전 '밝은 종이 위 알약' 이름 — 이제 기본과 같다 */
+.sui-pill.sui-paper:not(#_s1):not(#_s2){ background:var(--sui-sheet) !important; color:var(--sui-ink) !important; }
+
+/* 칩 — 기간(오늘·이번 주·전체), 챕터·필터 */
+.sui-chip:not(#_s1):not(#_s2){
+  min-height:32px !important; padding:0 14px !important; border-radius:999px !important;
+  background:var(--sui-sheet) !important; color:var(--sui-sub) !important;
+  border:1.5px solid var(--sui-line-soft) !important; box-shadow:none !important; transform:none !important;
+  font-family:var(--sui-font) !important; font-size:14px !important; font-weight:700 !important; line-height:1 !important;
+  align-items:center !important; justify-content:center !important; white-space:nowrap !important; cursor:pointer;
+}
+.sui-chip.on:not(#_s1):not(#_s2), .sui-chip.sel:not(#_s1):not(#_s2){ background:var(--sui-star) !important; color:var(--sui-ink) !important; border-color:var(--sui-line) !important; }
+.sui-chip.sui-paper.on:not(#_s1):not(#_s2){ background:var(--sui-star) !important; color:var(--sui-ink) !important; border-color:var(--sui-line) !important; }
 
 /* 아이콘 버튼 — 일시정지 등, 그리고 노래 버튼 */
 .sui-icon:not(#_s1):not(#_s2), #somsomBgm:not(#_s1):not(#_s2){
-  width:36px !important; height:36px !important; min-width:36px; padding:0 !important;
+  width:40px !important; height:40px !important; min-width:40px; padding:0 !important;
   border-radius:var(--sui-r-s) !important; background:var(--sui-glass) !important;
-  color:var(--sui-gold) !important; border:1px solid rgba(255,255,255,.12) !important;
-  box-shadow:0 4px 14px -6px rgba(0,0,0,.8) !important;
-  font-family:var(--sui-font) !important; font-size:15px !important; font-weight:800 !important; line-height:1 !important;
+  color:var(--sui-ink) !important; border:2px solid var(--sui-line) !important;
+  box-shadow:0 2px 0 var(--sui-line) !important;
+  font-family:var(--sui-font) !important; font-size:16px !important; font-weight:700 !important; line-height:1 !important;
   align-items:center; justify-content:center;
 }
-#somsomBgm.off:not(#_s1):not(#_s2){ color:#8A8271 !important; }
+#somsomBgm.off:not(#_s1):not(#_s2){ color:var(--sui-faint) !important; }
 
-/* ← 홈 */
+/* ← 홈 — 여섯 게임 모두 왼쪽 위, 같은 모양 */
 .homeBtn:not(#_s1):not(#_s2){
-  height:36px !important; padding:0 14px !important; border-radius:var(--sui-r-s) !important;
+  height:40px !important; padding:0 14px !important; border-radius:var(--sui-r-s) !important;
   background:var(--sui-glass) !important; color:var(--sui-ink) !important;
-  border:1px solid rgba(255,255,255,.12) !important; box-shadow:0 4px 14px -6px rgba(0,0,0,.8) !important;
-  font-family:var(--sui-font) !important; font-size:13px !important; font-weight:700 !important;
+  border:2px solid var(--sui-line) !important; box-shadow:0 2px 0 var(--sui-line) !important;
+  font-family:var(--sui-font) !important; font-size:15px !important; font-weight:700 !important;
   align-items:center !important; text-decoration:none !important; line-height:1 !important;
 }
 
-/* 강조 알약 — "오늘의 도전"처럼 한 화면에 하나만 눈에 띄어야 하는 보조 버튼 */
-.sui-pill.sui-hot:not(#_s1):not(#_s2){ background:var(--sui-gold) !important; color:var(--sui-night) !important; border-color:var(--sui-gold) !important; }
-
-/* 좁은 줄용 작은 알약 — 버튼이 여럿 나란히 있을 때 */
-.sui-pill.sui-sm:not(#_s1):not(#_s2){ min-height:34px !important; padding:0 11px !important; font-size:12px !important; }
-
-/* 밝은 종이 위 알약 — 창고 정리처럼 카드가 밝은 화면에서 */
-.sui-pill.sui-paper:not(#_s1):not(#_s2){ background:rgba(59,42,28,.07) !important; color:#3B2A1C !important; border-color:rgba(59,42,28,.22) !important; }
-.sui-pill.sui-paper:not(#_s1):not(#_s2):active{ background:rgba(59,42,28,.14) !important; }
-
-/* 칩 — 순위 창의 기간(오늘·이번 주·전체), 챕터·필터. 30px 알약, 고른 것은 은행 노랑 */
-.sui-chip:not(#_s1):not(#_s2){
-  min-height:30px !important; padding:0 14px !important; border-radius:999px !important;
-  background:rgba(255,255,255,.08) !important; color:var(--sui-sub) !important;
-  border:1px solid var(--sui-line) !important; box-shadow:none !important; transform:none !important;
-  font-family:var(--sui-font) !important; font-size:12.5px !important; font-weight:700 !important; line-height:1 !important;
-  align-items:center !important; justify-content:center !important; white-space:nowrap !important; cursor:pointer;
-}
-:where(.sui-chip){ display:inline-flex; }
-.sui-chip.on:not(#_s1):not(#_s2), .sui-chip.sel:not(#_s1):not(#_s2){ background:var(--sui-gold) !important; color:var(--sui-night) !important; border-color:var(--sui-gold) !important; }
-/* 밝은 종이 위 칩 */
-.sui-chip.sui-paper:not(#_s1):not(#_s2){ background:rgba(59,42,28,.06) !important; color:#8A7458 !important; border-color:rgba(59,42,28,.18) !important; }
-.sui-chip.sui-paper.on:not(#_s1):not(#_s2){ background:var(--sui-gold) !important; color:var(--sui-night) !important; border-color:var(--sui-gold) !important; }
+/* 메뉴·결과·시트 바탕과 손선 카드 (게임이 골라 붙인다) */
+.sui-screen{ background:var(--sui-paper) !important; color:var(--sui-ink) !important; font-family:var(--sui-font); }
+.sui-card{ background:var(--sui-card); border:2px solid var(--sui-line); border-radius:var(--sui-hand); color:var(--sui-ink); }

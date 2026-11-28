@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>할머니네 가을 바구니 — 솜솜시티</title>
 <meta name="description" content="같은 열매끼리 부딪히면 한 단계 큰 열매로! 은행 한 알에서 당근 케이크까지 키우는 솜솜시티 합치기 퍼즐">
-<meta name="theme-color" content="#3a2418">
+<meta name="theme-color" content="#FBF6EE">
 <link rel="apple-touch-icon" href="../assets/app_icon_180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon_32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poor+Story&family=Gowun+Dodum&display=swap">
 <script src="../village.js"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   :root{--ink:#3a2418;--ink2:#2b1a11;--paper:#f7edda;--cream:#fff8ec;--line:#e3d0ac;--txt:#5a4130;--mut:#a08a70;
-    --cta:#ffb35c;--cta-d:#8a4a22;--gold:#f2c14b;--red:#e0503c;--shdw:0 3px 0 rgba(124,74,45,.22);}
+    --cta:#ffb35c;--cta-d:#8a4a22;--gold:#C98A14;--red:#e0503c;--shdw:0 3px 0 rgba(124,74,45,.22);}
   html,body{height:100%;}
-  body{background:#e8d9bb url(../assets/basket/bg.webp) center/cover no-repeat;font-family:'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;display:flex;
+  body{background:#e8d9bb url(../assets/basket/bg.webp) center/cover no-repeat;font-family:'Poor Story','Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;display:flex;
     justify-content:center;align-items:center;overflow:hidden;word-break:keep-all;-webkit-font-smoothing:antialiased;
     touch-action:none;overscroll-behavior:none;}
   /* 폰: 게임 틀을 화면 아래에 붙인다 (위쪽 여백은 배경으로 이어짐) — 다른 게임처럼 아래 띠·바구니가 화면 끝에 닿게 */
@@ -36,13 +36,13 @@
   .btn.primary{background:var(--cta);border-color:var(--cta-d);color:#4a2416;box-shadow:0 4px 0 var(--cta-d);}
   .btn.primary:active{transform:translateY(4px);box-shadow:none;}
   .btn:disabled{opacity:.5;transform:translateY(3px);box-shadow:none;cursor:default;}
-  .ttl{font-family:'Black Han Sans',sans-serif;letter-spacing:-.01em;}
+  .ttl{font-family:'Poor Story',sans-serif;letter-spacing:-.01em;}
 
   /* ── HUD ── */
   #hud{position:absolute;left:0;top:0;width:100%;height:120px;pointer-events:none;z-index:5;}
   #hud > *{pointer-events:auto;}
   #scoreBox{position:absolute;left:50%;top:8px;transform:translateX(-50%);text-align:center;pointer-events:none;}
-  #score{font-family:'Black Han Sans',sans-serif;font-size:38px;line-height:1;color:#fff8ec;
+  #score{font-family:'Poor Story',sans-serif;font-size:38px;line-height:1;color:#fff8ec;
     text-shadow:0 2px 0 #6b3d22,0 0 12px rgba(60,30,10,.35);-webkit-text-stroke:1.2px #6b3d22;}
   #score.bump{animation:bump .28s ease-out;}
   @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.18)}100%{transform:scale(1)}}
@@ -72,7 +72,7 @@
     background:#6b4a30;color:#fff8ec;border-radius:8px;padding:1px 7px;}
   #nextBox img{object-fit:contain;}
   #chainBox{position:absolute;left:50%;top:78px;transform:translateX(-50%);pointer-events:none;text-align:center;}
-  #chainBox span{display:inline-block;font-family:'Black Han Sans',sans-serif;font-size:22px;color:#fff;
+  #chainBox span{display:inline-block;font-family:'Poor Story',sans-serif;font-size:22px;color:#fff;
     -webkit-text-stroke:1px #8a2d12;text-shadow:0 2px 0 #8a2d12;opacity:0;}
   #chainBox span.show{animation:chainPop .9s ease-out;}
   @keyframes chainPop{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.25)}40%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
@@ -95,11 +95,11 @@
   .screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;}
   .screen:not(.hidden){animation:scrIn .24s ease-out;}
   @keyframes scrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .dim{background:rgba(35,20,12,.62);justify-content:center;padding:20px;}
+  .dim{background:rgba(43,43,43,.4);justify-content:center;padding:20px;}
   .card{width:100%;max-width:370px;background:var(--paper);border-radius:22px;border:2px solid rgba(124,74,45,.3);
     box-shadow:0 10px 30px rgba(0,0,0,.35);padding:18px;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow-y:auto;}
   #friends .card{gap:9px;padding:14px;}
-  .card h2{font-family:'Black Han Sans',sans-serif;font-size:24px;color:#6b3d22;text-align:center;font-weight:400;}
+  .card h2{font-family:'Poor Story',sans-serif;font-size:24px;color:#6b3d22;text-align:center;font-weight:400;}
   .row{display:flex;gap:8px;}
   .row > .btn{flex:1;}
   .sub{font-size:12.5px;color:var(--mut);text-align:center;line-height:1.5;}
@@ -110,7 +110,7 @@
   #titleArt::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(247,238,219,.92) 42%,#f7eedb);}
   #logo{position:absolute;top:34px;left:0;right:0;text-align:center;}
   #logo .s{font-size:13px;font-weight:800;letter-spacing:.3em;color:#b06a2a;}
-  #logo .m{font-family:'Black Han Sans',sans-serif;font-size:44px;line-height:1.02;color:#7a3f1c;margin-top:6px;
+  #logo .m{font-family:'Poor Story',sans-serif;font-size:44px;line-height:1.02;color:#7a3f1c;margin-top:6px;
     text-shadow:0 3px 0 #fff8ec,0 0 16px rgba(255,248,236,.9);}
   #logo .m em{font-style:normal;color:#e07a2a;}
   #titleStat{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(255,248,236,.9);border-radius:12px;padding:4px 12px;
@@ -126,7 +126,7 @@
   #friendChip .t b{display:block;font-size:14.5px;color:#5a3520;}
   #friendChip .t span{font-size:11.5px;color:var(--mut);}
   #friendChip .chg{font-size:12px;font-weight:900;color:#b06a2a;}
-  #startBtn{font-size:20px;padding:15px;font-family:'Black Han Sans',sans-serif;font-weight:400;letter-spacing:.02em;}
+  #startBtn{font-size:20px;padding:15px;font-family:'Poor Story',sans-serif;font-weight:400;letter-spacing:.02em;}
   #goalMini{background:rgba(255,248,236,.95);border:2px solid rgba(124,74,45,.22);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;}
   .gh{display:flex;align-items:center;font-size:11px;font-weight:900;letter-spacing:.12em;color:#b06a2a;}
   .gh span:last-child{margin-left:auto;letter-spacing:0;color:#6b4a30;}
@@ -162,7 +162,7 @@
   #result .card{gap:8px;padding:14px 16px;}
   #result .card h2{font-size:21px;}
   #resGoals .gRow{font-size:12px;} #resGoals > div:first-child{padding:8px 11px!important;gap:4px!important;}
-  #resScore{font-family:'Black Han Sans',sans-serif;font-size:44px;text-align:center;color:#6b3d22;line-height:1;}
+  #resScore{font-family:'Poor Story',sans-serif;font-size:44px;text-align:center;color:#6b3d22;line-height:1;}
   #resBadge{align-self:center;font-size:12.5px;font-weight:900;color:#fff;background:#e0503c;border-radius:10px;padding:3px 12px;}
   #resBig{display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:16px;padding:7px 12px;border:2px solid rgba(124,74,45,.18);}
   #resBig img{width:44px;height:44px;object-fit:contain;}
@@ -176,7 +176,7 @@
   #resAcorn .ln span:last-child{margin-left:auto;}
   #resAcorn .tot{border-top:1.5px dashed rgba(124,74,45,.3);padding-top:5px;margin-top:2px;font-size:14px;color:#b06a2a;}
   #resNear{text-align:center;font-size:13px;font-weight:800;color:#b06a2a;}
-  #againBtn{font-size:19px;font-family:'Black Han Sans',sans-serif;font-weight:400;padding:12px;}
+  #againBtn{font-size:19px;font-family:'Poor Story',sans-serif;font-weight:400;padding:12px;}
   #result .row .btn{padding:9px;font-size:13.5px;}
 
   /* 이어하기 */
@@ -184,7 +184,7 @@
   #reviveTimer i{display:block;height:100%;background:#e0503c;width:100%;}
 
   /* 발견 카드 */
-  #discover{z-index:25;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(255,236,190,.55),rgba(35,20,12,.55) 70%);}
+  #discover{z-index:25;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(255,236,190,.55),rgba(43,43,43,.4) 70%);}
   #discover .dc{position:relative;width:280px;background:var(--paper);border-radius:24px;border:3px solid #e0a13b;
     padding:20px 18px 18px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4);animation:dcIn .5s cubic-bezier(.2,1.4,.4,1);}
   @keyframes dcIn{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
@@ -195,7 +195,7 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   #discover img.f{position:relative;width:120px;height:120px;object-fit:contain;margin:8px auto 4px;display:block;animation:bob 1.2s ease-in-out infinite;}
   @keyframes bob{50%{transform:translateY(-6px)}}
-  #discover .nm{font-family:'Black Han Sans',sans-serif;font-size:30px;color:#6b3d22;}
+  #discover .nm{font-family:'Poor Story',sans-serif;font-size:30px;color:#6b3d22;}
   #discover .lv{font-size:12px;color:var(--mut);font-weight:800;}
   #discover .say{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--cream);border-radius:14px;padding:8px 10px;text-align:left;}
   #discover .say img{width:34px;height:40px;object-fit:contain;object-position:top;flex:none;}
@@ -222,112 +222,112 @@
 
   /* ═══ 솜솜시티 공통 스킨 — 다른 게임(짝맞추기·낙엽피하기·솜솜 합체)과 같은 톤 ═══
      타이틀: 전면 삽화 + 로고 + 하단 갈색 띠 / 메뉴·결과: 허브와 같은 어두운 갈색 / 게임판: 밝게 유지 */
-  :root{--paper:#2B2620;--cream:rgba(255,255,255,.07);--txt:#EFE7D6;--mut:#A9A08C;--line:rgba(255,255,255,.12);}
-  body{font-family:'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;background-color:#221E18;}
-  #app{font-family:'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;}
-  .homeBtn{position:absolute;top:8px;left:8px;z-index:60;background:rgba(43,38,32,.86);border:none;border-radius:13px;padding:6px 13px;
-    font:700 13px 'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#EFE7D6;text-decoration:none;box-shadow:0 4px 14px -6px rgba(0,0,0,.8);backdrop-filter:blur(3px);}
-  .homeBtn:active{background:rgba(43,38,32,.96);transform:translateY(1px);}
+  :root{--paper:#FFFCF7;--cream:rgba(43,43,43,.07);--txt:#2B2B2B;--mut:#6E6862;--line:rgba(43,43,43,.12);}
+  body{font-family:'Poor Story','Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;background-color:#FBF6EE;}
+  #app{font-family:'Poor Story','Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;}
+  .homeBtn{position:absolute;top:8px;left:8px;z-index:60;background:rgba(255,252,247,.86);border:none;border-radius:13px;padding:6px 13px;
+    font:700 13px 'Poor Story','Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#2B2B2B;text-decoration:none;box-shadow:0 4px 14px -6px rgba(0,0,0,.8);backdrop-filter:blur(3px);}
+  .homeBtn:active{background:rgba(255,252,247,.96);transform:translateY(1px);}
 
   /* 타이틀 — 공통 히어로 */
   #title{padding:0;justify-content:flex-start;overflow:hidden;background:linear-gradient(#f3e6c8 0%,#e8c996 60%,#caa26a 100%);}
   #titleBg{position:absolute;left:0;top:0;width:100%;height:calc(100% - 196px);object-fit:cover;object-position:center 30%;z-index:0;}
   #titleTop{position:relative;z-index:2;margin-top:52px;display:flex;flex-direction:column;align-items:center;gap:10px;}
-  .logoTop{font-size:14px;font-weight:800;color:#fff7e8;letter-spacing:5px;text-shadow:0 2px 0 rgba(96,58,38,.5);}
-  #titleLogo{font-size:46px;line-height:1.1;font-weight:900;color:#fff7e8;letter-spacing:2px;transform:rotate(-2deg);margin:0;
+  .logoTop{font-size:14px;font-weight:800;color:#2B2B2B;letter-spacing:5px;text-shadow:0 2px 0 rgba(96,58,38,.5);}
+  #titleLogo{font-size:46px;line-height:1.1;font-weight:900;color:#2B2B2B;letter-spacing:2px;transform:rotate(-2deg);margin:0;
     text-shadow:0 3px 0 #7c4a2d,0 7px 16px rgba(60,30,20,.4);}
   #titleSub{margin-top:2px;font-size:12px;font-weight:700;color:#5a4130;background:rgba(255,247,232,.85);border:1.5px solid rgba(124,74,45,.5);border-radius:20px;padding:5px 14px;}
   #titleBottom{position:absolute;left:0;right:0;bottom:0;z-index:2;height:196px;padding:12px 18px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;
-    background:linear-gradient(#402419,#2f1a12);border-top:1.5px solid rgba(255,239,216,.16);box-shadow:0 -10px 22px rgba(40,20,10,.28);}
+    background:#FBF6EE;border-top:1.5px solid rgba(255,239,216,.16);box-shadow:0 -10px 22px rgba(40,20,10,.28);}
   #titleBottom #startBtn{font-size:17px;padding:12px 48px;border-radius:16px;background:#ffb35c;border:2px solid #5a2f1c;color:#4a2416;box-shadow:0 4px 0 #5a2f1c;font-weight:800;}
   #titleBottom #startBtn:active{transform:translateY(4px);box-shadow:none;}
-  #friendChip{position:absolute;left:18px;right:18px;top:-58px;background:rgba(43,38,32,.9);border:none;border-radius:16px;padding:6px 12px 6px 8px;
+  #friendChip{position:absolute;left:18px;right:18px;top:-58px;background:rgba(255,252,247,.9);border:none;border-radius:16px;padding:6px 12px 6px 8px;
     box-shadow:0 8px 18px -10px rgba(0,0,0,.8);backdrop-filter:blur(3px);}
   #friendChip img{width:36px;height:40px;}
-  #friendChip .t b{color:#EFE7D6;font-size:14px;}
-  #friendChip .t span{color:#A9A08C;}
-  #friendChip .chg{color:#F2C14B;}
+  #friendChip .t b{color:#2B2B2B;font-size:14px;}
+  #friendChip .t span{color:#6E6862;}
+  #friendChip .chg{color:#C98A14;}
   #titleBtns{display:flex;gap:6px;justify-content:center;}
-  #titleBtns button{background:rgba(255,255,255,.10);border:none;border-radius:999px;padding:6px 16px;font-size:12.5px;font-weight:800;color:#EFE7D6;box-shadow:none;}
-  #titleBtns button:active{background:rgba(255,255,255,.18);}
-  #goalMini{background:none;border:none;padding:0;display:block;text-align:center;font-size:11.5px;font-weight:700;color:#CFC5B0;line-height:1.55;}
-  #goalMini b{color:#F2C14B;}
+  #titleBtns button{background:rgba(43,43,43,.10);border:none;border-radius:999px;padding:6px 16px;font-size:12.5px;font-weight:800;color:#2B2B2B;box-shadow:none;}
+  #titleBtns button:active{background:rgba(43,43,43,.18);}
+  #goalMini{background:none;border:none;padding:0;display:block;text-align:center;font-size:11.5px;font-weight:700;color:#4A4540;line-height:1.55;}
+  #goalMini b{color:#C98A14;}
   .titleTag{font-size:10px;font-weight:700;color:rgba(255,239,216,.55);letter-spacing:1px;margin-top:auto;}
   #loadBar{bottom:auto;top:0;left:0;right:0;height:3px;border-radius:0;background:transparent;}
-  #loadBar i{background:#F2C14B;}
+  #loadBar i{background:#C98A14;}
 
   /* 순위 */
-  #boardTabs .btn.on{background:#F2C14B;color:#221E18;}
+  #boardTabs .btn.on{background:#C98A14;color:#FBF6EE;}
   #boardList{display:flex;flex-direction:column;gap:5px;max-height:52vh;overflow-y:auto;}
-  .bRow{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border-radius:12px;padding:7px 11px;font-size:14px;font-weight:800;color:#EFE7D6;}
+  .bRow{display:flex;align-items:center;gap:9px;background:rgba(43,43,43,.07);border-radius:12px;padding:7px 11px;font-size:14px;font-weight:800;color:#2B2B2B;}
   .bRow.me{background:rgba(242,193,75,.18);box-shadow:inset 0 0 0 1.5px rgba(242,193,75,.6);}
-  .bRow .rk{width:34px;font-size:12px;color:#A9A08C;flex:none;}
-  .bRow.top .rk{color:#F2C14B;}
+  .bRow .rk{width:34px;font-size:12px;color:#6E6862;flex:none;}
+  .bRow.top .rk{color:#C98A14;}
   .bRow img{width:24px;height:28px;object-fit:contain;object-position:top;flex:none;}
   .bRow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .bRow .sc{color:#F2C14B;font-variant-numeric:tabular-nums;}
-  .bMsg{text-align:center;font-size:12.5px;color:#A9A08C;padding:14px 4px;line-height:1.6;}
-  .bMsg b{color:#EFE7D6;}
-  #resRival{text-align:center;font-size:13px;font-weight:800;color:#EFE7D6;min-height:0;}
+  .bRow .sc{color:#C98A14;font-variant-numeric:tabular-nums;}
+  .bMsg{text-align:center;font-size:12.5px;color:#6E6862;padding:14px 4px;line-height:1.6;}
+  .bMsg b{color:#2B2B2B;}
+  #resRival{text-align:center;font-size:13px;font-weight:800;color:#2B2B2B;min-height:0;}
   #resRival:empty{display:none;}
-  #resRival b{color:#F2C14B;}
+  #resRival b{color:#C98A14;}
   #result .row .btn{flex:1;}
   /* 메뉴·결과·일시정지 — 허브 톤 */
-  .dim{background:rgba(22,15,10,.72);}
-  .card{background:#2B2620;border:none;border-radius:22px;color:#EFE7D6;box-shadow:0 6px 0 -1px rgba(228,217,192,.25),0 18px 28px -16px rgba(0,0,0,.7);}
-  .card h2{font-family:'Black Han Sans','Gowun Dodum','Apple SD Gothic Neo',sans-serif;color:#F2C14B;font-weight:400;}
-  .sub{color:#A9A08C;}
-  .card .sub b{color:#EFE7D6;}
-  .btn{background:rgba(255,255,255,.10);border:none;color:#EFE7D6;box-shadow:none;}
-  .btn:active{background:rgba(255,255,255,.18);transform:none;}
-  .btn.primary{background:#F2C14B;border:none;color:#221E18;box-shadow:none;}
+  .dim{background:rgba(43,43,43,.4);}
+  .card{background:#FFFCF7;border:none;border-radius:22px;color:#2B2B2B;box-shadow:0 6px 0 -1px rgba(228,217,192,.25),0 18px 28px -16px rgba(0,0,0,.7);}
+  .card h2{font-family:'Poor Story','Gowun Dodum','Apple SD Gothic Neo',sans-serif;color:#C98A14;font-weight:400;}
+  .sub{color:#6E6862;}
+  .card .sub b{color:#2B2B2B;}
+  .btn{background:rgba(43,43,43,.10);border:none;color:#2B2B2B;box-shadow:none;}
+  .btn:active{background:rgba(43,43,43,.18);transform:none;}
+  .btn.primary{background:#C98A14;border:none;color:#FBF6EE;box-shadow:none;}
   .btn.primary:active{background:#D9A93C;transform:none;}
   .btn:disabled{opacity:.4;transform:none;}
-  .gh{color:#F2C14B;} .gh span:last-child{color:#CFC5B0;}
-  .gRow{color:#EFE7D6;} .gRow .bx{border-color:rgba(255,255,255,.28);} .gRow .rw{color:#F2C14B;}
-  .gRow.ok .bx{background:#F2C14B;border-color:#F2C14B;color:#221E18;} .gRow.ok .tx{color:#7E7768;}
+  .gh{color:#C98A14;} .gh span:last-child{color:#4A4540;}
+  .gRow{color:#2B2B2B;} .gRow .bx{border-color:rgba(255,255,255,.28);} .gRow .rw{color:#C98A14;}
+  .gRow.ok .bx{background:#C98A14;border-color:#C98A14;color:#FBF6EE;} .gRow.ok .tx{color:#A59E95;}
   /* 친구 고르기 */
-  .fc{background:rgba(255,255,255,.07);border:2px solid transparent;box-shadow:none;color:#EFE7D6;}
-  .fc.sel{border-color:#F2C14B;background:rgba(242,193,75,.12);box-shadow:none;}
-  .fc b{color:#EFE7D6;} .fc b small{color:#F2C14B!important;}
-  .fc .sk{color:#F2C14B;} .fc .ds{color:#A9A08C;} .fc .ps{color:#9CC08A;}
+  .fc{background:rgba(43,43,43,.07);border:2px solid transparent;box-shadow:none;color:#2B2B2B;}
+  .fc.sel{border-color:#C98A14;background:rgba(242,193,75,.12);box-shadow:none;}
+  .fc b{color:#2B2B2B;} .fc b small{color:#C98A14!important;}
+  .fc .sk{color:#C98A14;} .fc .ds{color:#6E6862;} .fc .ps{color:#9CC08A;}
   .fc.lock .im img{filter:brightness(0) invert(1) opacity(.18);}
-  .fc .cost{background:rgba(255,255,255,.14);color:#EFE7D6;} .fc .cost.can{background:#F2C14B;color:#221E18;}
+  .fc .cost{background:rgba(43,43,43,.14);color:#2B2B2B;} .fc .cost.can{background:#C98A14;color:#FBF6EE;}
   /* 결과 */
-  #resScore{color:#F2C14B;font-family:'Black Han Sans','Gowun Dodum','Apple SD Gothic Neo',sans-serif;}
-  #resNear{color:#CFC5B0;}
-  #resBig{background:rgba(255,255,255,.07);border:none;} #resBig .t{color:#A9A08C;} #resBig .t b{color:#EFE7D6;}
-  #resStats div{background:rgba(255,255,255,.07);color:#A9A08C;} #resStats b{color:#EFE7D6;}
-  #resAcorn{background:rgba(242,193,75,.10);color:#CFC5B0;} #resAcorn .tot{color:#F2C14B;border-top-color:rgba(255,255,255,.14);}
-  #goalMini2{background:rgba(255,255,255,.07)!important;}
-  #result .sub[style]{color:#F2C14B!important;}
+  #resScore{color:#C98A14;font-family:'Poor Story','Gowun Dodum','Apple SD Gothic Neo',sans-serif;}
+  #resNear{color:#4A4540;}
+  #resBig{background:rgba(43,43,43,.07);border:none;} #resBig .t{color:#6E6862;} #resBig .t b{color:#2B2B2B;}
+  #resStats div{background:rgba(43,43,43,.07);color:#6E6862;} #resStats b{color:#2B2B2B;}
+  #resAcorn{background:rgba(242,193,75,.10);color:#4A4540;} #resAcorn .tot{color:#C98A14;border-top-color:rgba(43,43,43,.14);}
+  #goalMini2{background:rgba(43,43,43,.07)!important;}
+  #result .sub[style]{color:#C98A14!important;}
   /* 도감·기록 */
-  .dx{background:rgba(255,255,255,.07);border:none;} .dx b{color:#EFE7D6;} .dx span{color:#A9A08C;}
+  .dx{background:rgba(43,43,43,.07);border:none;} .dx b{color:#2B2B2B;} .dx span{color:#6E6862;}
   .dx.no img{filter:brightness(0) invert(1) opacity(.14);}
-  #dexSay{background:rgba(242,193,75,.10);color:#EFE7D6;} #dexSay b{color:#F2C14B;}
-  #recList .rr{background:rgba(255,255,255,.07);color:#EFE7D6;} #recList .rr .d{color:#A9A08C;}
-  .statGrid div{background:rgba(255,255,255,.07);color:#A9A08C;} .statGrid b{color:#EFE7D6;}
-  #how .sub[style]{color:#EFE7D6!important;} #how .sub b{color:#F2C14B;}
-  #reviveTimer{background:rgba(255,255,255,.12);}
-  #revive .sub b{color:#F2C14B;}
+  #dexSay{background:rgba(242,193,75,.10);color:#2B2B2B;} #dexSay b{color:#C98A14;}
+  #recList .rr{background:rgba(43,43,43,.07);color:#2B2B2B;} #recList .rr .d{color:#6E6862;}
+  .statGrid div{background:rgba(43,43,43,.07);color:#6E6862;} .statGrid b{color:#2B2B2B;}
+  #how .sub[style]{color:#2B2B2B!important;} #how .sub b{color:#C98A14;}
+  #reviveTimer{background:rgba(43,43,43,.12);}
+  #revive .sub b{color:#C98A14;}
   /* 새 열매 발견 카드 */
-  #discover .dc{background:#2B2620;border-color:#F2C14B;}
-  #discover .lb{color:#F2C14B;} #discover .nm{color:#EFE7D6;font-family:'Black Han Sans','Gowun Dodum','Apple SD Gothic Neo',sans-serif;}
-  #discover .lv{color:#A9A08C;} #discover .say{background:rgba(255,255,255,.07);} #discover .say span{color:#EFE7D6;} #discover .rw{color:#F2C14B;}
+  #discover .dc{background:#FFFCF7;border-color:#C98A14;}
+  #discover .lb{color:#C98A14;} #discover .nm{color:#2B2B2B;font-family:'Poor Story','Gowun Dodum','Apple SD Gothic Neo',sans-serif;}
+  #discover .lv{color:#6E6862;} #discover .say{background:rgba(43,43,43,.07);} #discover .say span{color:#2B2B2B;} #discover .rw{color:#C98A14;}
 
   /* 게임 중 버튼 — 밝은 게임판 위의 어두운 알약 (짝맞추기와 같은 방식) */
-  #pauseBtn{background:rgba(43,38,32,.86);border:none;color:#EFE7D6;box-shadow:0 4px 14px -6px rgba(0,0,0,.8);border-radius:13px;}
-  #acornPill{background:rgba(43,38,32,.86);border:none;color:#EFE7D6;}
-  #nextBox{background:rgba(43,38,32,.86);border:none;}
-  #nextBox .lb,#skillLbl{background:#F2C14B;color:#221E18;}
+  #pauseBtn{background:rgba(255,252,247,.86);border:none;color:#2B2B2B;box-shadow:0 4px 14px -6px rgba(0,0,0,.8);border-radius:13px;}
+  #acornPill{background:rgba(255,252,247,.86);border:none;color:#2B2B2B;}
+  #nextBox{background:rgba(255,252,247,.86);border:none;}
+  #nextBox .lb,#skillLbl{background:#C98A14;color:#FBF6EE;}
   #skillBtn.ready #skillLbl{background:#e0503c;color:#fff;}
-  #skillFace{background:#2B2620;border-color:rgba(255,255,255,.2);}
-  #bestLine{background:rgba(43,38,32,.86);color:#EFE7D6;}
-  #score{font-family:'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-weight:900;color:#fff7e8;-webkit-text-stroke:0;
+  #skillFace{background:#FFFCF7;border-color:rgba(255,255,255,.2);}
+  #bestLine{background:rgba(255,252,247,.86);color:#2B2B2B;}
+  #score{font-family:'Poor Story','Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-weight:900;color:#2B2B2B;-webkit-text-stroke:0;
     text-shadow:0 3px 0 #7c4a2d,0 7px 16px rgba(60,30,20,.35);}
-  #toast span{background:rgba(43,38,32,.92);}
-  #hint span{background:rgba(43,38,32,.9);color:#EFE7D6;border:none;} #hint span b{color:#F2C14B;}
-  #targetBar .box{background:rgba(43,38,32,.94);}
+  #toast span{background:rgba(255,252,247,.92);}
+  #hint span{background:rgba(255,252,247,.9);color:#2B2B2B;border:none;} #hint span b{color:#C98A14;}
+  #targetBar .box{background:rgba(255,252,247,.94);}
 </style>
 <link rel="stylesheet" href="../ui/somsom-ui.css">   <!-- 솜솜 UI: 여섯 게임 공통 판 밖 모양 -->
 </head>
