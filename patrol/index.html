@@ -803,7 +803,7 @@ async function openBoard(range, from){
   try{ rows = withMine(await fetchBoard(want)); }
   catch(e){ if(want === boardRange) list.innerHTML = '<div class="bMsg">지금은 순위를 못 불러왔어요.<br>잠시 뒤 다시 열어 보세요.</div>'; return; }
   if(want !== boardRange) return;
-  if(!rows.length){ list.innerHTML = `<div class="bMsg">${want === 'week' ? '이번 주' : '아직'} 기록이 없어요.<br><b>첫 번째가 되어 보세요.</b></div>`; return; }
+  if(!rows.length){ list.innerHTML = `<img class="sui-empty" src="../assets/sb/empty.webp" alt=""><div class="bMsg">${want === 'week' ? '이번 주' : '아직'} 기록이 없어요.<br><b>첫 번째가 되어 보세요.</b></div>`; return; }
   list.innerHTML = rows.slice(0, 50).map((x, i) => `<div class="bRow${x.n === me ? ' me' : ''}${i < 3 ? ' top' : ''}"><span class="rk">${i + 1}위</span>` +
     (C.HEROES[x.c] ? `<img src="../assets/basket/ch_${x.c}.webp" alt="">` : '<img alt="">') + `<span class="nm">${escH(x.n)}</span><span class="sc">${x.s.toLocaleString()}</span></div>`).join('') +
     (me ? '' : '<div class="bMsg">솜솜시티 첫 화면에서 <b>이름을 정하면</b> 내 점수도 순위에 올라가요.</div>');
