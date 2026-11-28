@@ -153,3 +153,10 @@
 .sui-note .stats > div{ background:none !important; border:none !important; border-bottom:1.5px dashed rgba(43,43,43,.3) !important; border-radius:0 !important; }
 /* 표지판이 화면 폭만큼 늘어나면 무거워 보인다 — 최대 300px, 가운데 */
 .sui-cta:not(#_s1):not(#_s2){ max-width:300px !important; align-self:center; }
+/* ═══ 일시정지 (여섯 게임 공통 규칙, 2026-11-28) ═══
+   버튼: 놀이 중에만, 오른쪽 위 ❙❙ / 화면을 벗어나면 저절로 멈춤
+   메뉴: 찻잔 → "잠깐 쉬는 중" → "기록은 그대로 있어요" → [이어하기] 표지판 → 🔊 소리 켬/끔 → (게임별: 처음부터 · 나중에 이어하기 · 설정) → 여기서 끝내기(지금까지 기록으로 결과)
+   ← 홈·노래 버튼은 메뉴 화면에서만 (놀이·일시정지 중엔 숨김) */
+#pauseCard .pt, #sPause h1, #pauseSheet .hd .t, #pause h2, #pause h1{
+  font-family:var(--sui-title) !important; font-size:28px !important; font-weight:700 !important; color:var(--sui-ink) !important;
+  background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; text-shadow:none !important; line-height:1.15 !important; }

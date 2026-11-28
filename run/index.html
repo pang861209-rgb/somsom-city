@@ -305,6 +305,8 @@
  #submitBtn{background:#FFDB6C !important;border:2px solid #2B2B2B !important;box-shadow:none !important;border-radius:12px !important;color:#2B2B2B !important;}
  .card .por{width:58px !important;height:58px !important;} .card .por img{max-width:58px !important;max-height:58px !important;}
  #select .card .nm{white-space:nowrap;font-size:13px !important;} #select .card .info{min-width:0;} #select .card .best{top:auto !important;bottom:2px !important;right:6px !important;} #select .card .top{flex-wrap:wrap;row-gap:2px;}
+ #pauseCard .prow{flex-direction:column !important;align-items:center !important;gap:8px !important;} #pauseCard .prow .sui-pill{min-width:200px;}
+ .pauseBtn{left:auto !important;right:10px !important;} /* 일시정지 = 오른쪽 위 (여섯 게임 공통) */
 </style>
 </head>
 <body>
@@ -317,7 +319,8 @@
     <div class="ps">기록은 그대로 있어요</div>
     <div class="prow">
       <button class="pri sui-cta" id="pauseResume">이어하기</button>
-      <button class="sui-pill" id="pauseQuit">그만하기</button>
+      <button class="sui-pill" id="pauseSnd">🔊 소리 켬</button>
+      <button class="sui-pill" id="pauseQuit">여기서 끝내기</button>
     </div>
   </div></div>
   <a href="../" class="homeBtn" title="솜솜시티 홈">← 홈</a>
@@ -885,7 +888,11 @@ function resumeGame(){ if(!paused)return; paused=false; $('pauseWrap').classList
 function showPauseBtn(v){ $('pauseBtn').style.display = v ? 'block' : 'none'; if(!v){ paused=false; $('pauseWrap').classList.remove('on'); } }
 $('pauseBtn').addEventListener('click', e=>{ e.stopPropagation(); pauseGame(); });
 $('pauseResume').addEventListener('click', e=>{ e.stopPropagation(); resumeGame(); });
-$('pauseQuit').addEventListener('click', e=>{ e.stopPropagation(); paused=false; $('pauseWrap').classList.remove('on'); ui.toSelect(); });
+$('pauseQuit').addEventListener('click', e=>{ e.stopPropagation(); if(!S||S.over)return;   // 여기서 끝내기 = 지금까지 거리로 결과 (여섯 게임 공통)
+  S.over=true; S.overAt=performance.now()-800; paused=false; $('pauseWrap').classList.remove('on'); S.last=performance.now(); raf=requestAnimationFrame(loop); });
+function pauseSndLabel(){ $('pauseSnd').textContent = muted ? '🔇 소리 끔' : '🔊 소리 켬'; }
+$('pauseSnd').addEventListener('click', e=>{ e.stopPropagation(); muted=!muted; try{localStorage.setItem('runner_muted', muted?'1':'0');}catch(_){} if(muted)stopBgm(); if(window.SomsomBgm) SomsomBgm.setGameMuted(muted); pauseSndLabel(); });
+$('pauseBtn').addEventListener('click', pauseSndLabel);
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pauseGame(); });
 addEventListener('blur', ()=>pauseGame());
 addEventListener('keydown', e=>{ if(e.key==='Escape'){ paused?resumeGame():pauseGame(); } });

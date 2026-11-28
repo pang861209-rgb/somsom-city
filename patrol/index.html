@@ -261,7 +261,9 @@ h1,.screen h2{color:var(--g1)}
 #toast{background:#FFFCF7;color:var(--tx);border:1px solid rgba(242,193,75,.3)}
 </style>
 <link rel="stylesheet" href="../ui/somsom-ui.css">   <!-- 솜솜 UI: 여섯 게임 공통 판 밖 모양 -->
-<style id="sbTitle">/* 동화책 장면: 첫 화면 아래 = 허브와 같은 바닥, 표지판·물건이 그 위에 선다 */ .tLinks{justify-content:center;gap:26px !important;margin-top:4px !important;} .tLinks .sui-prop img{height:38px;}</style>
+<style id="sbTitle">/* 동화책 장면: 첫 화면 아래 = 허브와 같은 바닥, 표지판·물건이 그 위에 선다 */ .tLinks{justify-content:center;gap:26px !important;margin-top:4px !important;} .tLinks .sui-prop img{height:38px;} #pauseBtn{top:calc(env(safe-area-inset-top) + 10px) !important;right:10px !important;} /* 일시정지 = 오른쪽 위 (여섯 게임 공통) */
+ #hudrow{padding-right:46px;} /* 오른쪽 위 일시정지 자리 비우기 */ #pauseBtn{top:calc(env(safe-area-inset-top) + 20px) !important;}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -317,9 +319,9 @@ h1,.screen h2{color:var(--g1)}
 <div class="screen hidden" id="sPause">
   <div class="card sui-note" style="text-align:center"><img class="sui-tea" src="../assets/sb/tea.webp" alt="">
     <h1 style="font-size:34px">잠깐 쉬는 중</h1>
-    <p class="sub">숨 고르고 다시 가요.</p>
+    <p class="sub">기록은 그대로 있어요</p>
     <button class="sui-cta btn" id="resumeBtn">이어하기</button>
-    <div class="row"><button class="sui-pill btn sm" id="quitBtn">그만하기</button></div>
+    <div class="row" style="flex-direction:column;align-items:center;gap:8px"><button class="sui-pill btn sm" id="pauseSnd">🔊 소리 켬</button><button class="sui-pill btn sm" id="quitBtn">여기서 끝내기</button></div>
   </div>
 </div>
 
@@ -429,7 +431,8 @@ function blip(f, d, type, v, f2){ if(!AC) return; const o = AC.createOscillator(
   o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f2 || f*0.6, t + d);
   g.gain.setValueAtTime(v || 0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); }
 let sfxBudget = 0;
-const sfx = (...a) => { if(sfxBudget-- > 0) blip(...a); };
+let muted = (()=>{ try{ return localStorage.getItem('somsom_patrol_muted')==='1'; }catch(e){ return false; } })();
+const sfx = (...a) => { if(!muted && sfxBudget-- > 0) blip(...a); };
 const buzz = ms => { try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
 
 // ── 타이틀 ──
@@ -494,10 +497,13 @@ function goTitle(){ ['sRes','sPause','board'].forEach(id => $(id).classList.add(
 $('titleBtn').onclick = goTitle;
 // 잠깐 멈춤 — 버튼, 또는 앱을 벗어나면 저절로
 let pausedFrom = null;
-function pause(){ if(mode !== 'PLAY') return; pausedFrom = mode; mode = 'PAUSE'; $('sPause').classList.remove('hidden'); $('homeLink').classList.remove('hidden'); }
+function pause(){ if(mode !== 'PLAY') return; pausedFrom = mode; mode = 'PAUSE'; $('sPause').classList.remove('hidden'); }   // 일시정지 중에도 ← 홈은 숨김 (여섯 게임 공통: 홈은 메뉴 화면에서만)
 function resume(){ if(mode !== 'PAUSE') return; $('sPause').classList.add('hidden'); $('homeLink').classList.add('hidden'); mode = pausedFrom || 'PLAY'; last = performance.now(); }
 $('pauseBtn').onclick = () => { blip(440, 0.06, 'triangle', 0.05); pause(); };
 $('resumeBtn').onclick = resume;
+function pauseSndLabel(){ $('pauseSnd').textContent = muted ? '🔇 소리 끔' : '🔊 소리 켬'; }
+$('pauseSnd').onclick = () => { muted = !muted; try{ localStorage.setItem('somsom_patrol_muted', muted ? '1' : '0'); }catch(e){} if(window.SomsomBgm) SomsomBgm.setGameMuted(muted); pauseSndLabel(); };
+$('pauseBtn').addEventListener('click', pauseSndLabel);
 $('quitBtn').onclick = () => { $('sPause').classList.add('hidden'); mode = 'PLAY'; g.p.hp = 0; g.over = true; quitting = true; };
 let quitting = false;
 document.addEventListener('visibilitychange', () => { if(document.hidden) pause(); });

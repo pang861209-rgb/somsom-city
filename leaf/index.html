@@ -319,6 +319,9 @@
  #result{background:#F3EBDD !important;}
  #nameRow input{background:#FFFCF7 !important;border:2px solid #2B2B2B !important;border-radius:12px !important;color:#2B2B2B !important;}
  #submitBtn{background:#FFDB6C !important;border:2px solid #2B2B2B !important;box-shadow:none !important;border-radius:12px !important;color:#2B2B2B !important;}
+ #pauseCard .prow{flex-direction:column !important;align-items:center !important;gap:8px !important;} #pauseCard .prow .sui-pill{min-width:200px;}
+ .pauseBtn{left:auto !important;right:10px !important;} /* 일시정지 = 오른쪽 위 (여섯 게임 공통) */
+ #muteBtn{display:none !important;} /* 소리는 일시정지 안에서 */
 </style>
 </head>
 <body>
@@ -330,7 +333,8 @@
     <div class="ps">기록은 그대로 있어요</div>
     <div class="prow">
       <button class="pri sui-cta" id="pauseResume">이어하기</button>
-      <button class="sui-pill" id="pauseQuit">그만하기</button>
+      <button class="sui-pill" id="pauseSnd">🔊 소리 켬</button>
+      <button class="sui-pill" id="pauseQuit">여기서 끝내기</button>
     </div>
   </div></div>
   <a href="../" class="homeBtn" title="솜솜시티 홈">← 홈</a>
@@ -1225,18 +1229,18 @@ function draw(s, now, shell) {
   }
   ctx.font = '800 19px sans-serif'; ctx.textAlign = 'right';
   const hearts = '❤'.repeat(Math.max(0,s.lives));
-  ctx.strokeText(hearts, W-14, 31); ctx.fillText(hearts, W-14, 31);
+  ctx.textAlign = 'left'; ctx.strokeText(hearts, 14, 31); ctx.fillText(hearts, 14, 31);   // 목숨 = 왼쪽 위 (오른쪽 위는 일시정지 자리)
   if (s.c.shell) {
     const cd = Math.max(0, s.shellCdUntil - s.t);
     const txt = cd > 0 ? '쉘터 ' + cd.toFixed(1) + 's' : '쉘터 준비됨';
     ctx.font = '700 12px sans-serif';
-    ctx.strokeText(txt, W-14, 52); ctx.fillText(txt, W-14, 52);
+    ctx.strokeText(txt, 14, 52); ctx.fillText(txt, 14, 52);
   }
   if (s.c.slow) {
     const cd = Math.max(0, s.slowCdUntil - s.t);
     const txt = cd > 0 ? '슬로우 ' + cd.toFixed(1) + 's' : '슬로우 준비됨';
     ctx.font = '700 12px sans-serif';
-    ctx.strokeText(txt, W-14, 52); ctx.fillText(txt, W-14, 52);
+    ctx.strokeText(txt, 14, 52); ctx.fillText(txt, 14, 52);
   }
   // 콤보 표시 (2단계부터, 남은 시간 줄어들면 흐려짐)
   if (s.combo >= 2) {
@@ -1496,7 +1500,7 @@ function endGame() {                                             // 결과·랭�
     if (rr.prevT != null && s.t > rr.prevT + 0.05) near += ' · 지난 판보다 +' + (s.t - rr.prevT).toFixed(1) + '초';
   }
   $('resNear').textContent = near;
-  $('resCause').textContent = '☠️ ' + (s.deathCause === 'branch' ? '나뭇가지' : '은행') + '에 맞음';
+  $('resCause').textContent = s.deathCause === 'quit' ? '여기서 끝냈어요' : '☠️ ' + (s.deathCause === 'branch' ? '나뭇가지' : '은행') + '에 맞음';
 
   const gained = rr.newUnlocks.map(k => '🔓 ' + CHARS[k].name + ' 해제!');
   $('resUnlock').textContent = gained.join('  ');
@@ -1741,7 +1745,11 @@ function resumeGame(){ if(!paused)return; paused=false; $('pauseWrap').classList
 function showPauseBtn(v){ $('pauseBtn').style.display = v ? 'block' : 'none'; if(!v){ paused=false; $('pauseWrap').classList.remove('on'); } }
 $('pauseBtn').addEventListener('click', e=>{ e.stopPropagation(); pauseGame(); });
 $('pauseResume').addEventListener('click', e=>{ e.stopPropagation(); resumeGame(); });
-$('pauseQuit').addEventListener('click', e=>{ e.stopPropagation(); paused=false; $('pauseWrap').classList.remove('on'); ui.toSelect(); });
+$('pauseQuit').addEventListener('click', e=>{ e.stopPropagation(); if(!state||state.over)return;   // 여기서 끝내기 = 지금까지 점수로 결과 (여섯 게임 공통)
+  state.lives=0; state.over=true; state.deathCause='quit'; state.overAt=performance.now()-2000; paused=false; $('pauseWrap').classList.remove('on'); state.last=performance.now(); raf=requestAnimationFrame(loop); });
+function pauseSndLabel(){ $('pauseSnd').textContent = muted ? '🔇 소리 끔' : '🔊 소리 켬'; }
+$('pauseSnd').addEventListener('click', e=>{ e.stopPropagation(); $('muteBtn').click(); if(window.SomsomBgm) SomsomBgm.setGameMuted(muted); pauseSndLabel(); });
+$('pauseBtn').addEventListener('click', pauseSndLabel);
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pauseGame(); });
 addEventListener('blur', ()=>pauseGame());
 addEventListener('keydown', e=>{ if(e.key==='Escape'){ paused?resumeGame():pauseGame(); } });
