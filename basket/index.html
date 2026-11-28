@@ -1192,7 +1192,7 @@ function showResult(){
   persist(); if(!G.sim)hubReport();
   $('resTitle').textContent=G.maxLv>=MAXLV?'케이크 완성!':G.maxLv>=8?'대단한 바구니!':'바구니가 넘쳤어요';
   $('resScore').textContent=G.score.toLocaleString();
-  $('resBadge').classList.toggle('hidden',!isBest); $('resSnap').classList.toggle('new',!!isBest);
+  $('resBadge').classList.toggle('hidden',!isBest); { const sc=document.querySelector('#resSnap .scene'); if(sc) sc.src='../assets/sb/scene_basket'+((isBest)?'':'_oops')+'.webp'; }   /* 신기록 = 웃는 한 컷, 아니면 아쉬운 한 컷 */ $('resSnap').classList.toggle('new',!!isBest);
   { const st=$('resSticker'); if(st) st.src=csrc(SAVE.sel); }
   $('resNear').textContent=isBest?(prevBest?`이전 최고 ${prevBest.toLocaleString()}점을 넘었어요!`:'첫 기록이에요!')
     :(SAVE.best-G.score<=SAVE.best*.2?`아깝다! 신기록까지 ${(SAVE.best-G.score+1).toLocaleString()}점`:`최고 기록 ${SAVE.best.toLocaleString()}점`);
