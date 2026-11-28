@@ -1475,7 +1475,7 @@ addEventListener('keydown', e => {
 function endGame() {                                             // 결과·랭킹 화면 (한 판 더 시트의 '결과·랭킹' 버튼)
   const s = state, c = s.c, score = lastResult.score, best = lastResult.best;
   const isNewBest = lastResult.isNewBest;
-  $('resPol').classList.toggle('new', !!(isNewBest)); $('resTitle').textContent = isNewBest ? '신기록이에요!' : '오늘은 여기까지!';
+  { const sc=document.querySelector('#resPol .scene'); if(sc) sc.src='../assets/sb/scene_leaf'+((isNewBest)?'':'_oops')+'.webp'; }   /* 신기록 = 웃는 한 컷, 아니면 아쉬운 한 컷 */ $('resPol').classList.toggle('new', !!(isNewBest)); $('resTitle').textContent = isNewBest ? '신기록이에요!' : '오늘은 여기까지!';
   const spr = (isNewBest ? spritesFace.win[s.key] : spritesFace.hit[s.key]) || sprites[s.key];
   $('resultImg').src = spr && spr.toDataURL ? spr.toDataURL() : c.img;
   $('resQuote').textContent = '"' + c.lose + '"';

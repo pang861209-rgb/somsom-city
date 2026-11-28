@@ -668,11 +668,11 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) renderV
     ['ramda','람다',76,'도토리 모으러 가자!',70],
     ['lachilchin','라칠친 할머니',53,'아이구, 놀다 가~',88],
     ['bookgeo','북거씨',52,'서두르지 않아도 돼요.',60],
-    ['migae','미개',20,'뽈뽈뽈—!',120],
+    ['migae','미개',20,'뽈뽈뽈—!',86],
   ];
   const day=Math.floor((Date.now()-d.getTimezoneOffset()*6e4)/864e5), g=G[day%G.length];
   const box=document.getElementById('cast'), im=document.getElementById('greetImg');
-  im.src='assets/hub/ch_'+g[0]+'.webp'; im.alt=g[1];
+  im.src='assets/hub/hi_'+g[0]+'.webp'; im.onerror=()=>{ im.onerror=null; im.src='assets/hub/ch_'+g[0]+'.webp'; }; im.alt=g[1];   // 인사하는 포즈(없으면 정면)
   box.style.setProperty('--gh', Math.round(g[2]*K)); box.style.setProperty('--gx', g[4]);
   document.getElementById('greetLine').textContent=g[3];
   document.getElementById('sackBtn').addEventListener('click',()=>document.getElementById('villageBox').click());

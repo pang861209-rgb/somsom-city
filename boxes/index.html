@@ -461,7 +461,7 @@ function gameOver(){
   save(KEY, SAVE);
   hubReport();
   Promise.resolve(pushRanking()).then(showRival);
-  $('resSnap').classList.toggle('new', !!isBest);
+  { const sc=document.querySelector('#resSnap .scene'); if(sc) sc.src='../assets/sb/scene_boxes'+((isBest)?'':'_oops')+'.webp'; }   /* 신기록 = 웃는 한 컷, 아니면 아쉬운 한 컷 */ $('resSnap').classList.toggle('new', !!isBest);
   $('resTitle').textContent = isBest ? '신기록이에요!' : '더 놓을 곳이 없어요';
   $('resBig').textContent = score.toLocaleString() + '점';
   const parts = [];
