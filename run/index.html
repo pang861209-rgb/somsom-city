@@ -720,7 +720,7 @@ addEventListener('keydown',e=>{ if(!$('quick').classList.contains('on'))return; 
 function endGame(score){                                // 결과·랭킹 화면 (시트의 '결과·랭킹' 버튼)
   const s=S, key=s.key, c=s.c, best=lastResult.best, isNew=lastResult.isNew;
   { const sc=document.querySelector('#resPol .scene'); if(sc) sc.src='../assets/sb/scene_run'+((isNew)?'':'_oops')+'.webp'; }   /* 신기록 = 웃는 한 컷, 아니면 아쉬운 한 컷 */ $('resPol').classList.toggle('new', !!(isNew)); $('resTitle').textContent=isNew?'신기록이에요!':'오늘은 여기까지!';
-  const spr=(sprites[key]&&sprites[key].length)?sprites[key][0]:null; $('resImg').src=spr&&spr.toDataURL?spr.toDataURL():c.sd;
+  const spr=(sprites[key]&&sprites[key].length)?sprites[key][0]:null; $('resImg').src=spr&&spr.toDataURL?spr.toDataURL():c.sd; if(window.SUI&&SUI.sticker) SUI.sticker($('resImg'), key);
   $('resQuote').textContent='"'+(c.name==='끼토'?LOSE:c.intro)+'"';
   $('resScore').textContent=score+' m';
   $('resDetail').textContent=c.name+' · 도토리 '+s.coins+'개'
