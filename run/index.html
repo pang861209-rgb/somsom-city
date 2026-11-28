@@ -299,6 +299,12 @@
    background:#fff !important;border:2px solid #2B2B2B;padding:8px 8px 26px;transform:rotate(-2deg);box-sizing:border-box;}
  #intro #introBox{margin:26px 18px auto !important;max-width:none !important;align-self:stretch !important;}
  body:has(#pauseBtn[style*="block"]) .homeBtn{display:none !important;} /* 놀이 중엔 ← 홈 숨김 (방범대와 같은 규칙: 메뉴 화면에서만) */
+ #qRow button{background:#FFFCF7 !important;border:2px solid #2B2B2B !important;min-height:40px !important;height:auto !important;padding:6px 6px !important;border-radius:12px 10px 13px 9px !important;font-size:14px !important;}
+ #result{background:#F3EBDD !important;}
+ #nameRow input{background:#FFFCF7 !important;border:2px solid #2B2B2B !important;border-radius:12px !important;color:#2B2B2B !important;}
+ #submitBtn{background:#FFDB6C !important;border:2px solid #2B2B2B !important;box-shadow:none !important;border-radius:12px !important;color:#2B2B2B !important;}
+ .card .por{width:58px !important;height:58px !important;} .card .por img{max-width:58px !important;max-height:58px !important;}
+ #select .card .nm{white-space:nowrap;font-size:13px !important;} #select .card .info{min-width:0;} #select .card .best{top:auto !important;bottom:2px !important;right:6px !important;} #select .card .top{flex-wrap:wrap;row-gap:2px;}
 </style>
 </head>
 <body>
@@ -338,7 +344,6 @@
     <div id="titleBtns" class="row">
       <button class="cta sui-cta sui-post" onclick="ui.toSelect()">달리러 가기 ▶</button>
       <button class="ghost sui-pill" data-prop="trophy" onclick="ui.showRanking()">🏆 순위</button>
-      <button class="ghost sui-pill" onclick="goFullscreen()">⛶ 전체화면</button>
     </div>
   </div>
 
@@ -584,7 +589,7 @@ function loop(now){
       if(s.z<=0){ s.z=0; s.vz=0; s.onGround=true; s.jumps=(s.c.jumps||2); s.airJumps=0; s.glideT=0;
         if(s.slamming){ s.slamming=false; s.shake=Math.max(s.shake,.35); sfx('thud'); } else sfx('land'); }
     }
-    s.nextRow-=s.speed*dt; if(s.nextRow<=0) spawnRow(s);
+    s.nextRow-=s.speed*dt; if(s.nextRow<=0){ if(s.time<2.2){ s.gems.push({lane:1,y:-40,gold:false,taken:false}); s.nextRow=LW*1.4; } else spawnRow(s); }
     s.nextMark-=s.speed*dt;
     if(s.nextMark<=0){ const L=LANDMARKS[Math.floor(Math.random()*LANDMARKS.length)];
       s.marks.push({side:Math.random()<.5?-1:1, y:-90, id:L.id, n:L.n, got:false}); s.nextMark=1600+Math.random()*900; }
@@ -676,8 +681,8 @@ function draw(s,now,score){
   if(s.best>0 && !s.recordShown){ const k=Math.min(1,score/s.best), bw=W*.42, bx=W/2-bw/2, by=top+40;
     ctx.fillStyle='#EFE7DA'; ctx.fillRect(bx,by,bw,7); ctx.fillStyle=k>.8?'#F6858B':'#FFDB6C'; ctx.fillRect(bx,by,bw*k,7); ctx.strokeStyle='#2B2B2B'; ctx.lineWidth=1.5; ctx.strokeRect(bx,by,bw,7);
     if(k>.8){ ctx.textAlign='center'; ctx.font='700 13px "Poor Story",sans-serif'; ctx.fillStyle='#E25D65'; ctx.fillText('신기록까지 '+(s.best-score+1)+' m',W/2,by+22); } }
-  if(s.combo>=2){ ctx.textAlign='left'; ctx.font='700 16px "Poor Story",sans-serif'; ctx.fillStyle='#8B6BB9'; ctx.fillText(s.combo+' 콤보!',14,top+70); }
-  if(s.shield>0){ ctx.textAlign='left'; ctx.font='700 14px "Poor Story",sans-serif'; ctx.fillStyle='#3a7a5a'; ctx.fillText('🛡 보호막',14,top+92); }
+  if(s.combo>=2){ ctx.textAlign='center'; ctx.font='700 17px "Poor Story",sans-serif'; ctx.lineWidth=4; ctx.strokeStyle='#FFFCF7'; ctx.strokeText(s.combo+' 콤보!',W/2,top+88); ctx.fillStyle='#8B6BB9'; ctx.fillText(s.combo+' 콤보!',W/2,top+88); }
+  if(s.shield>0){ ctx.textAlign='right'; ctx.font='700 14px "Poor Story",sans-serif'; ctx.lineWidth=4; ctx.strokeStyle='#FFFCF7'; ctx.strokeText('🛡 보호막',W-14,top+94); ctx.fillStyle='#3a7a5a'; ctx.fillText('🛡 보호막',W-14,top+94); }
   if(s.introT>0){ ctx.globalAlpha=Math.min(1,s.introT/.4); ctx.textAlign='center'; ctx.font='700 20px "Poor Story",sans-serif'; ctx.lineWidth=5; ctx.strokeStyle='#FFFCF7';
     ctx.strokeText(s.c.intro,W/2,H*.42); ctx.fillStyle='#2B2B2B'; ctx.fillText(s.c.intro,W/2,H*.42);
     ctx.font='700 15px "Poor Story",sans-serif'; const tip=s.time<3?'좌우로 밀어 줄 바꾸기 · 위로 밀거나 가운데 톡 = 점프':''; ctx.strokeText(tip,W/2,H*.42+28); ctx.fillStyle='#6E6862'; ctx.fillText(tip,W/2,H*.42+28); ctx.globalAlpha=1; }

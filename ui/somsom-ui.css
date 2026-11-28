@@ -151,3 +151,5 @@
 .sui-tea{ display:block; height:58px; width:auto; margin:4px auto 2px; }
 /* 쪽지 안의 칸·막대는 상자 대신 손글씨 줄로 */
 .sui-note .stats > div{ background:none !important; border:none !important; border-bottom:1.5px dashed rgba(43,43,43,.3) !important; border-radius:0 !important; }
+/* 표지판이 화면 폭만큼 늘어나면 무거워 보인다 — 최대 300px, 가운데 */
+.sui-cta:not(#_s1):not(#_s2){ max-width:300px !important; align-self:center; }
