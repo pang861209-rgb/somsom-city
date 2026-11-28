@@ -273,10 +273,7 @@
 <link rel="stylesheet" href="../ui/somsom-ui.css">   <!-- 솜솜 UI: 여섯 게임 공통 판 밖 모양 -->
 <style id="sbTitle">/* 동화책 장면: 첫 화면 아래 = 허브와 같은 바닥, 표지판·물건이 그 위에 선다 */ #titleBtns{background:#E6D7C1 !important;border-top:2px solid #8A7A66 !important;box-shadow:none !important;height:auto !important;min-height:120px;align-items:flex-end !important;padding-bottom:calc(10px + env(safe-area-inset-bottom)) !important;gap:22px !important;} #titleBg{height:calc(100% - 120px) !important;} #titleBtns .sui-cta{margin-bottom:30px !important;} #result{background:linear-gradient(#F3EBDD 0 76%, #8A7A66 76% calc(76% + 2px), #E6D7C1 calc(76% + 2px)) !important;}
  #result h1{font-family:'Poor Story',sans-serif !important;font-size:30px !important;color:#2B2B2B !important;}
- #resPol{background:#fff;border:2px solid #2B2B2B;padding:10px 10px 26px;transform:rotate(-3deg);position:relative;margin:4px 0 10px;}
- #resPol img{display:block;height:118px !important;width:auto;min-width:118px;object-fit:contain;background:#F3EBDD;}
- #resPol .sui-stamp{display:none;} #resPol.new .sui-stamp{display:flex;}
- #resQuote,#resPol+.quote{background:#FFFCF7 !important;border:2px solid #2B2B2B !important;border-radius:16px 14px 18px 13px/14px 18px 13px 16px !important;box-shadow:none !important;color:#2B2B2B !important;}
+    #resQuote,#resPol+.quote{background:#FFFCF7 !important;border:2px solid #2B2B2B !important;border-radius:16px 14px 18px 13px/14px 18px 13px 16px !important;box-shadow:none !important;color:#2B2B2B !important;}
  #result .sub{color:#6E6862 !important;}
  #quickCard{border:2.5px solid #2B2B2B !important;border-radius:18px 15px 20px 16px/16px 20px 15px 18px !important;box-shadow:none !important;}
  #qHead{color:#2B2B2B !important;} #qHead.near{color:#E25D65 !important;}
@@ -382,7 +379,7 @@
 
   <div id="result" class="screen hidden">
     <h1 id="resTitle">결과</h1>
-    <div id="resPol"><img id="resImg" src=""><span class="sui-stamp">신기록<br>달성!</span></div>
+    <div id="resPol" class="sui-snap"><img class="scene" src="../assets/sb/scene_run.webp" alt=""><img id="resImg" class="sticker" src=""><span class="sui-stamp">신기록<br>달성!</span></div>
     <div id="resQuote"></div>
     <div id="resScore" style="font-size:22px;font-weight:800;color:#5a4a3a;"></div>
     <div id="resDetail" class="sub"></div>

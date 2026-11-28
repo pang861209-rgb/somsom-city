@@ -336,7 +336,7 @@ h1,.screen h2{color:var(--g1)}
 </div>
 
 <div class="screen hidden" id="sRes">
-  <div class="card sui-note" id="res">
+  <div class="card sui-note" id="res"><div class="sui-snap" id="resSnap"><img class="scene" src="../assets/sb/scene_patrol.webp" alt=""><img id="resSticker" class="sticker" alt=""><span class="sui-stamp">신기록<br>달성!</span></div>
     <div class="big" id="rBig">성공!</div>
     <div class="score">점수<b id="rScore">0</b></div>
     <div id="rNear"></div>
@@ -583,6 +583,7 @@ function finish(){
     $('rAch').innerHTML = achGot.map(a => `<div class="ach"><b>업적 달성</b> · ${a}</div>`).join('');
     $('homeLink').classList.remove('hidden');
     $('rT').textContent = Math.floor(r.t/60) + ':' + String(r.t % 60).padStart(2, '0'); $('rK').textContent = r.kills; $('rL').textContent = r.lv;
+    $('resSticker').src = '../assets/basket/ch_' + k + '.webp'; $('resSnap').classList.toggle('new', !!(newBest && SAVE.runs > 1));
     $('rHero').textContent = C.HEROES[k].n + ' 주민 Lv ' + before.lv; $('rGain').textContent = '경험치 +' + gain;
     $('rBar').style.transition = 'none'; $('rBar').style.width = Math.round(before.p*100) + '%';
     $('rNext').textContent = after.nxt != null ? '다음 레벨까지 ' + (after.nxt - after.xp) : '최고 레벨';

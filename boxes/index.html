@@ -125,7 +125,7 @@
 </div>
 
 <div id="sResult" class="screen hidden">
-  <div class="card sui-note">
+  <div class="card sui-note"><div class="sui-snap" id="resSnap"><img class="scene" src="../assets/sb/scene_boxes.webp" alt=""><span class="sui-stamp">신기록<br>달성!</span></div>
     <h1 id="resTitle">더 놓을 곳이 없어요</h1>
     <div id="resBig">0</div>
     <p id="resNote"></p>
@@ -460,7 +460,8 @@ function gameOver(){
   save(KEY, SAVE);
   hubReport();
   Promise.resolve(pushRanking()).then(showRival);
-  $('resTitle').textContent = isBest ? '🎉 신기록!' : '더 놓을 곳이 없어요';
+  $('resSnap').classList.toggle('new', !!isBest);
+  $('resTitle').textContent = isBest ? '신기록이에요!' : '더 놓을 곳이 없어요';
   $('resBig').textContent = score.toLocaleString() + '점';
   const parts = [];
   parts.push('상자 <b>' + g.placed + '</b>개 · 정리한 줄 <b>' + st.lines + '</b>');

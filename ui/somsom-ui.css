@@ -160,3 +160,11 @@
 #pauseCard .pt, #sPause h1, #pauseSheet .hd .t, #pause h2, #pause h1{
   font-family:var(--sui-title) !important; font-size:28px !important; font-weight:700 !important; color:var(--sui-ink) !important;
   background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; text-shadow:none !important; line-height:1.15 !important; }
+
+/* 결과 = '오늘의 한 컷' 폴라로이드 (여섯 게임 공통) — 장면 사진 + 고른 주민 스티커 + 신기록 도장 */
+.sui-snap{position:relative;display:block;margin:2px auto 10px;width:min(240px,64vw);background:#fff;border:2px solid #2B2B2B;padding:8px 8px 22px;transform:rotate(-2.5deg);flex:none;}
+.sui-snap > img.scene{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid rgba(43,43,43,.25);}
+.sui-snap .sticker{position:absolute;left:-14px;bottom:-12px;height:76px !important;width:auto !important;min-width:0 !important;background:none !important;border:none !important;transform:rotate(6deg);filter:drop-shadow(0 2px 0 rgba(43,43,43,.2));}
+.sui-snap .sui-stamp{display:none;} .sui-snap.new .sui-stamp{display:flex;}
+.sui-snap::before{content:'';position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(2deg);background:rgba(255,219,108,.78);border:1.5px solid rgba(43,43,43,.25);}
+@media (max-height:700px){ .sui-snap{width:min(190px,52vw);padding:6px 6px 16px;} .sui-snap .sticker{height:56px !important;} }
