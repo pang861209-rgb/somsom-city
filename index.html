@@ -153,9 +153,9 @@
   #titleBar .bar i{display:block;height:100%;background:var(--gold);}
 
   /* 업적 */
-  .achRow{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:13px;background:#FFFFFF;margin-bottom:6px;}
+  .achRow{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:13px 11px 14px 10px/11px 14px 10px 13px;background:#FFFFFF;border:1.5px solid rgba(43,43,43,.2);margin-bottom:6px;}
   .achRow.got{background:#FFF1C9;}
-  .achRow .ic{width:24px;text-align:center;font-size:16px;flex:none;filter:grayscale(1);opacity:.3;}
+  .achRow .ic{width:28px;height:28px;flex:none;background:url(assets/sb/medals.png) 0 0/252px 28px no-repeat;filter:grayscale(1);opacity:.35;}   /* 게임별 리본 메달 */
   .achRow.got .ic{filter:none;opacity:1;}
   .achRow .nm{font-size:13px;font-weight:800;color:var(--dim);}
   .achRow.got .nm{color:var(--ink);}
@@ -421,7 +421,8 @@ function renderAch(){
       const h = document.createElement('div'); h.className='achGrp'; h.textContent=cur; list.appendChild(h); }
     const r = document.createElement('div');
     r.className = 'achRow' + (got[a.id] ? ' got' : '');
-    r.innerHTML = '<span class="ic">🏅</span><span class="tx"><span class="nm">'+a.n+'</span><br><span class="ds">'+a.d+'</span></span>';
+    const MI={'낙엽피하기':0,'달리기':1,'주민 원정':2,'방범대':3,'창고 정리':4,'가을 바구니':5,'솜솜시티':6,'짝맞추기':8}[a.g]; const mi=MI==null?8:MI;
+    r.innerHTML = '<span class="ic" style="background-position:'+(-mi*28)+'px 0"></span><span class="tx"><span class="nm">'+a.n+'</span><br><span class="ds">'+a.d+'</span></span>';
     list.appendChild(r);
   }
 }
