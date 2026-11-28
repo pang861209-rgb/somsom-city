@@ -290,6 +290,15 @@
  #select .card:nth-child(even) .nm{transform:rotate(1.5deg);}
  #select h1{font-family:'Poor Story',sans-serif !important;color:#2B2B2B !important;font-size:28px !important;}
  #select .howto .pill{background:none !important;border:none !important;color:#6E6862 !important;}
+ #introImg{filter:none !important;}
+ #introBox{background:#FFFCF7 !important;border:2.5px solid #2B2B2B !important;box-shadow:none !important;border-radius:18px 15px 20px 16px/16px 20px 15px 18px !important;}
+ #introBox .iname{font-family:'Poor Story',sans-serif;font-size:17px !important;color:#2B2B2B !important;}
+ #introBox .itext{color:#4A4540 !important;font-size:14px !important;}
+ #intro{background:#F3EBDD !important;justify-content:flex-start !important;}
+ #intro #introImg{position:relative !important;inset:auto !important;width:88% !important;height:auto !important;max-height:52vh;object-fit:contain;margin:calc(64px + env(safe-area-inset-top)) auto 0 !important;
+   background:#fff !important;border:2px solid #2B2B2B;padding:8px 8px 26px;transform:rotate(-2deg);box-sizing:border-box;}
+ #intro #introBox{margin:26px 18px auto !important;max-width:none !important;align-self:stretch !important;}
+ body:has(#pauseBtn[style*="block"]) .homeBtn{display:none !important;} /* 놀이 중엔 ← 홈 숨김 (방범대와 같은 규칙: 메뉴 화면에서만) */
 </style>
 </head>
 <body>

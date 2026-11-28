@@ -307,6 +307,11 @@
  #select .card:nth-child(even) .nm{transform:rotate(1.5deg);}
  #select h1{font-family:'Poor Story',sans-serif !important;color:#2B2B2B !important;font-size:28px !important;}
  #select .howto .pill{background:none !important;border:none !important;color:#6E6862 !important;}
+ #introImg{filter:none !important;}
+ #introBox{background:#FFFCF7 !important;border:2.5px solid #2B2B2B !important;box-shadow:none !important;border-radius:18px 15px 20px 16px/16px 20px 15px 18px !important;}
+ #introBox .iname{font-family:'Poor Story',sans-serif;font-size:17px !important;color:#2B2B2B !important;}
+ #introBox .itext{color:#4A4540 !important;font-size:14px !important;}
+ body:has(#pauseBtn[style*="block"]) .homeBtn{display:none !important;} /* 놀이 중엔 ← 홈 숨김 (방범대와 같은 규칙: 메뉴 화면에서만) */
 </style>
 </head>
 <body>
@@ -1477,6 +1482,7 @@ function endGame() {                                             // 결과·랭�
   if (isChal && score > challenge.score) near = '🏆 ' + challenge.name + '의 ' + challenge.score + '점을 넘었어요!';
   else if (isChal) near = '🎯 ' + challenge.name + '의 ' + challenge.score + '점까지 −' + (challenge.score - score) + '점';
   else if (isNewBest) near = '🎉 ' + c.name + ' 최고기록 갱신!';
+  else if (best <= 0) near = '첫 기록이에요!';
   else {
     const gap = best - score;
     near = '최고기록까지 −' + gap + '점' + (gap <= Math.max(30, best * 0.2) ? ' — 거의 다 왔어요!' : '');
