@@ -888,7 +888,8 @@ function drawGinkgo(x, y) {
   ctx.beginPath(); ctx.arc(x-7, y, 10, 0, 7); ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.arc(x+7, y+4, 10, 0, 7); ctx.fill(); ctx.stroke();
 }
-function drawAcorn(x, y) { ctx.font = '26px serif'; ctx.textAlign='center'; ctx.fillText('🌰', x, y+9); }
+const ICI={}; function ic(n){ if(!ICI[n]){ const i=new Image(); i.src='../assets/sb/ic/'+n+'.png'; ICI[n]=i; } return ICI[n]; }   // 여섯 게임 공통 손그림 아이콘
+function drawAcorn(x, y) { const im = ic('acorn'); if (im.complete && im.naturalWidth) ctx.drawImage(im, x-15, y-15, 30, 30); else { ctx.font = '26px serif'; ctx.textAlign='center'; ctx.fillText('🌰', x, y+9); } }
 function drawGolden(x, y, now) {
   const pulse = 0.6 + 0.4 * Math.sin(now / 120);
   ctx.save(); ctx.translate(x, y);
@@ -1226,8 +1227,7 @@ function draw(s, now, shell) {
     }
   }
   ctx.font = '800 19px sans-serif'; ctx.textAlign = 'right';
-  const hearts = '❤'.repeat(Math.max(0,s.lives));
-  ctx.textAlign = 'left'; ctx.strokeText(hearts, 14, 31); ctx.fillText(hearts, 14, 31);   // 목숨 = 왼쪽 위 (오른쪽 위는 일시정지 자리)
+  { const hi = ic('heart'); for (let k = 0; k < Math.max(0, s.lives); k++) { if (hi.complete && hi.naturalWidth) ctx.drawImage(hi, 12 + k*25, 14, 24, 24); else { ctx.textAlign='left'; ctx.fillText('❤', 14 + k*22, 31); } } }  ctx.textAlign = 'left';   // 목숨 = 왼쪽 위 손그림 하트   // 목숨 = 왼쪽 위 (오른쪽 위는 일시정지 자리)
   if (s.c.shell) {
     const cd = Math.max(0, s.shellCdUntil - s.t);
     const txt = cd > 0 ? '쉘터 ' + cd.toFixed(1) + 's' : '쉘터 준비됨';
@@ -1867,7 +1867,7 @@ function drawRelic(x, y){
   ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = '#fffaf0';
   ctx.beginPath(); ctx.arc(x, y, 19, 0, 7); ctx.fill(); ctx.restore();
   if (im) { const w = 34, h = 34 * im.height / im.width; ctx.drawImage(im, x - w/2, y - h/2, w, h); }
-  else { ctx.font = '24px serif'; ctx.textAlign = 'center'; ctx.fillText('🌰', x, y + 8); }
+  else { const a = ic('acorn'); if (a.complete && a.naturalWidth) ctx.drawImage(a, x-14, y-14, 28, 28); }
 }
 
 // 세 게임이 같은 친구를 뽑도록 순서를 고정합니다 (게임마다 CHARS 정의 순서가 달라서)
