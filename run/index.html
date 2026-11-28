@@ -32,19 +32,6 @@
   @keyframes rTilt { 0%,40%{transform:rotate(0);} 60%,100%{transform:rotate(-90deg);} }
   #rotate .rHome { margin-top:14px; background:rgba(43,43,43,.10); color:#2B2B2B; border-radius:14px;
     padding:10px 20px; font-size:13px; font-weight:800; text-decoration:none; }
-  /* 세로로 들고 있어도(화면 회전 잠금 포함) 그대로 놀 수 있게 — 화면 전체를 90° 눕혀 가로 판으로 보여 준다.
-     폰을 옆으로 눕히면 그대로 가로 화면, 회전 잠금이 풀려 있어 기기가 돌아가면 아래 규칙이 꺼지고 원래 가로 배치가 된다 */
-  @media (orientation:portrait) {
-    html,body { width:100%; height:100%; overflow:hidden; }
-    body { position:fixed; top:0; left:0; width:100dvh !important; height:100vw !important; min-height:0 !important; transform-origin:0 0; transform:rotate(90deg) translateY(-100%); }
-    #app { width:100% !important; height:100% !important; padding-left:env(safe-area-inset-top) !important; padding-right:env(safe-area-inset-bottom) !important; }
-    .screen { padding-top:14px !important; padding-bottom:14px !important; }
-    .homeBtn { top:8px !important; left:calc(8px + env(safe-area-inset-top)) !important; }
-    .pauseBtn { top:8px !important; }
-    #achToast { top:14px !important; }
-    #rotate { display:flex; pointer-events:none; background:rgba(251,246,238,.92); animation:rHint 3s ease forwards; }
-  }
-  @keyframes rHint { 0%,75%{opacity:1;} 100%{opacity:0; visibility:hidden;} }
   .screen { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:10px 18px; text-align:center; overflow-y:auto; }
   .hidden { display:none; }
   /* 화면이 낮아 내용이 넘치면 가운데 맞춤이 위쪽을 잘라 버린다(스크롤로도 못 봄) — 넘칠 땐 위부터 쌓이게 */
@@ -52,7 +39,7 @@
   .screen:not(#title) > :first-child { margin-top:auto; }
   .screen:not(#title) > :last-child { margin-bottom:auto; }
   /* 낮은 가로 화면(세로로 들고 눕힌 화면 포함): 보조 설명을 빼고 간격을 줄여 한 화면에 */
-  @media (orientation:portrait), (max-height:420px) {
+  @media (max-height:620px) {
     #select { gap:5px; padding-top:8px !important; padding-bottom:8px !important; }
     #select > .sub { display:none; }
     #select h1 { font-size:20px; }
@@ -75,8 +62,8 @@
   #logoSub { font-size:12px; color:#6a5a48; text-shadow:-1px -1px 0 #fdfbf5,1px -1px 0 #fdfbf5,-1px 1px 0 #fdfbf5,1px 1px 0 #fdfbf5; }
   #fsHint { font-size:11px; color:#6a5a48; text-shadow:-1px -1px 0 #fdfbf5,1px -1px 0 #fdfbf5,-1px 1px 0 #fdfbf5,1px 1px 0 #fdfbf5; }
   #select, #ranking, #result { background:#fdfbf5; }
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; width:100%; max-width:720px; }
-  .card { border:2px solid #FFFCF7; border-radius:16px; background:#fff; padding:8px 10px; cursor:pointer; display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:center; box-shadow:0 3px 0 #FFFCF7; position:relative; transition:transform .05s; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; width:100%; max-width:720px; }
+  .card { border:2px solid #2B2B2B; border-radius:16px; background:#fff; padding:8px 10px; cursor:pointer; display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:center; box-shadow:0 3px 0 #2B2B2B; position:relative; transition:transform .05s; }
   .card:active { transform:translateY(3px); box-shadow:0 0 0 #FFFCF7; }
   .card .por { width:54px; height:50px; display:flex; align-items:flex-end; justify-content:center; }
   .card .por img { max-width:54px; max-height:50px; object-fit:contain; }
@@ -272,7 +259,7 @@
   /* 솜솜시티 공통 히어로 타이틀 (가로형): 전면 삽화 + 왼쪽 로고 + 하단 바 */
   #title{ padding:0 !important; gap:0 !important; justify-content:flex-start !important; align-items:flex-start !important; overflow:hidden; background:linear-gradient(#b898cb 0%,#efae7e 60%,#caa26a 100%) !important; }
   #titleBg{ position:absolute !important; left:0 !important; top:0 !important; width:100% !important; height:calc(100% - 60px) !important; object-fit:cover; object-position:center bottom; filter:none !important; z-index:0; }
-  #titleTop{ position:relative; z-index:2; margin:44px 0 0 7%; display:flex; flex-direction:column; align-items:flex-start !important; text-align:left; gap:8px; }
+  #titleTop{ position:relative; z-index:2; margin:64px 0 0 6%; display:flex; flex-direction:column; align-items:flex-start !important; text-align:left; gap:8px; }
   .logoTop{ font-size:13px; font-weight:800; color:#2B2B2B; letter-spacing:5px; text-shadow:0 2px 0 rgba(96,58,38,.5); font-family:'Poor Story','Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
   #logo{ font-family:'Poor Story','Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif !important; font-size:40px !important; line-height:1.1 !important; font-weight:900 !important; color:#2B2B2B !important; letter-spacing:2px !important; transform:rotate(-2deg); transform-origin:left center; margin:0 !important;
     text-shadow:0 3px 0 #7c4a2d, 0 7px 16px rgba(60,30,20,.4) !important; }
@@ -286,7 +273,7 @@
 <link rel="stylesheet" href="../ui/somsom-ui.css">   <!-- 솜솜 UI: 여섯 게임 공통 판 밖 모양 -->
 </head>
 <body>
-<div id="rotate"><div class="rIcon"></div><div class="rTitle">폰을 옆으로 눕혀 주세요</div><div class="rSub">마감 질주는 가로로 달리는 게임이에요</div></div>
+
 <div id="app">
   <div id="achToast"><span class="ai">🏅</span><span><span class="at">업적 달성</span><br><span class="an"></span></span></div>
   <button id="pauseBtn" class="sui-icon pauseBtn" title="일시정지">❙❙</button>
@@ -317,7 +304,7 @@
     <div id="titleTop">
       <div class="logoTop">🥕 솜솜시티</div>
       <div id="logo">달려라 솜솜시티!</div>
-      <div id="logoSub">은행잎 골목을 달려 최대한 멀리! · 탭 / 스페이스 = 점프 (공중에서 한 번 더!)</div>
+      <div id="logoSub">은행잎 골목을 위로 쭉쭉! · 좌우로 밀어 줄 바꾸기 · 위로 밀면 점프</div>
     </div>
     <div id="titleBtns" class="row">
       <button class="cta sui-cta" onclick="ui.toSelect()">달리러 가기 ▶</button>
@@ -330,10 +317,10 @@
     <h1>주민 고르기</h1>
     <div class="sub">함께 달릴 친구를 골라보세요 · 속도 · 점프 · 회피가 주민마다 달라요</div>
     <div class="howto">
-      <span class="pill">👆 탭 = 점프</span>
-      <span class="pill">친구마다 공중 조작이 달라요</span>
+      <span class="pill">👈👉 밀어서 줄 바꾸기</span>
+      <span class="pill">👆 위로 밀기 = 점프</span>
       <span class="pill">🌰 도토리 모으기</span>
-      <span class="pill">아슬아슬 넘으면 보너스</span>
+      <span class="pill">낮은 건 뛰어넘고, 높은 건 비켜요</span>
       <span class="pill">⚠ 떨어지는 은행 주의</span>
     </div>
     <div id="dailyRow"><button id="dailyBtn2" class="sui-pill sui-hot"></button></div>
@@ -401,7 +388,7 @@ const CARD = {
   migae:      { type:'기동', col:'#8a6fb0', abil: '삼단 점프 · 작은 몸',    st:[3,4,5] },
   ramda:      { type:'수집', col:'#d08a3a', abil: '도토리 자석',          st:[3,3,3] },
   boneul:     { type:'탱커', col:'#5a9a5a', abil: '위험하면 세상이 느려짐', st:[1,2,5] },
-  bookgeo:    { type:'파괴', col:'#3a9a9a', abil: '공중 탭 = 등껍질 슬램',   st:[2,2,4] },
+  bookgeo:    { type:'파괴', col:'#3a9a9a', abil: '공중에서 한 번 더 = 쾅! 부수기',   st:[2,2,4] },
   lachilchin: { type:'알뜰', col:'#c87a9a', abil: '도토리 점수 2배',      st:[2,3,3] },
 };
 
@@ -410,11 +397,12 @@ const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const DPR = Math.min(3, window.devicePixelRatio || 1);
 let W = 760, H = 420, GROUND = 353, PX = 114;   // 화면 크기에 맞춰 layout()에서 갱신
 function layout(){
-  // 세로 화면에서는 화면 전체를 90° 눕혀 보여 주므로, 눈에 보이는 상자(getBoundingClientRect) 대신 눕히기 전 크기를 쓴다
   const r = { width: cv.clientWidth, height: cv.clientHeight };
-  W = Math.max(360, Math.round(r.width)); H = Math.max(240, Math.round(r.height));
+  W = Math.max(300, Math.round(r.width)); H = Math.max(420, Math.round(r.height));
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-  GROUND = Math.round(H * 0.84); PX = Math.round(W * 0.15);
+  LW = Math.round(Math.min(W*0.24, 116)); PY = Math.round(H*0.78);
+  GROUND = PY; PX = W/2;
+  if(S) S.x = laneX(S.lane);
 }
 addEventListener('resize', layout);
 addEventListener('orientationchange', () => setTimeout(layout, 250));
@@ -481,349 +469,191 @@ function stopBgm(){ clearInterval(bgmT); bgmT=null; }
 
 // ================= 상태 =================
 let S=null, raf=null, curKey='kkito';
-const GRAV_BASE=2500;
+// ================= 세로 달리기 (2026-11-28) =================
+// 폰을 세로로 든 채 화면 아래에서 위로 달린다. 길은 세 줄(차선).
+// 조작: 좌우로 밀기(또는 화면 왼쪽·오른쪽 톡) = 줄 바꾸기 · 위로 밀기(또는 가운데 톡) = 점프 · 누르고 있기 = 끼토 귀 활강
+// 낮은 장애물(은행 더미·물웅덩이·바나나 껍질)은 뛰어넘고, 높은 장애물(상자·봉투·고깔·화분·자전거)은 줄을 바꿔 피한다.
+// 하늘에서 떨어지는 은행은 그림자로 먼저 알려 준다.
+let LW=90, PY=620, SPR=1;
+const VIMG={}; function vimg(n){ if(!VIMG[n]){ const im=new Image(); im.src='../assets/run/'+n+'.png'; VIMG[n]=im; } return VIMG[n]; }
+const roadImg=new Image(); roadImg.src='../assets/run/road.jpg';
+const OB={ pile:{low:1,img:'o_pile',w:.95}, puddle:{low:1,img:'o_puddle',w:1}, banana:{low:1,img:'o_banana',w:.75},
+  boxes:{img:'o_boxes',w:.9}, bag:{img:'o_bag',w:.72}, cone:{img:'o_cone',w:.62}, pot:{img:'o_pot',w:.66}, bike:{img:'o_bike',w:1} };
+const HIGH=['boxes','bag','cone','pot','bike'], LOW=['pile','puddle','banana'];
+// 원화 키 비율을 놀이판 크기로 (보늘 100 기준, 게임용으로 살짝 SD)
+const VSIZE={ kkito:1.12, boneul:1.08, ramda:.9, lachilchin:.78, bookgeo:.8, migae:.5 };
+function laneX(i){ return W/2 + (i-1)*LW; }
+const GRAV_BASE=2600;
 function newState(key){
   const c=CHARS[key];
-  return { key, c, dist:0, time:0, speed:235*c.spd, base:235*c.spd, cap:560*c.spd, coins:0, coinPts:0,
-    y:0, vy:0, spin:0, airJumps:0, onGround:true, jumps:(c.jumps||2), run:0, shield:c.shield, inv:0, introT:1.8, recordShown:false,
-    hold:false, slamming:false, slams:0, slowT:0, glideD:0, glideT:0, glideCut:0,
-    obs:[], gems:[], parts:[], floats:[], nextObs:200, nextGem:260, drops:[], pend:[], chunkN:0, lastChunk:'',
-    combo:0, comboT:0, bestCombo:0, marks:[], nextMark:700,
+  return { key, c, dist:0, time:0, speed:300*c.spd, cap:700*c.spd, coins:0, coinPts:0,
+    lane:1, x:laneX(1), z:0, vz:0, onGround:true, jumps:(c.jumps||2), airJumps:0, laneT:9,
+    shield:c.shield, inv:0, introT:1.8, recordShown:false, hold:false, slamming:false, slams:0, slowT:0, glideD:0, glideT:0,
+    obs:[], gems:[], parts:[], floats:[], drops:[], marks:[], nextRow:0, rowN:0, nextMark:1400,
+    combo:0, comboT:0, bestCombo:0, nears:0, tights:0, run:0,
     over:false, overAt:0, shake:0, hitstop:0, last:performance.now(),
     best:+(localStorage.getItem('runner_best_'+key)||0) };
 }
-const GLIDE_MAX = 0.6;   // 활강 최대 지속(초)
+const GLIDE_MAX = 0.6;
 function scoreOf(s){ return Math.floor(s.dist/12*(s.c.distx||1)) + Math.floor((s.glideD||0)/12*0.45) + s.coinPts; }
 function jump(){ const s=S; if(!s||s.over||paused)return;
-  if(s.c.slam && !s.onGround && !s.slamming){ s.slamming=true; s.vy=1750; s.spin=0; sfx('dj'); return; }   // 북거씨: 등껍질 슬램
-  if(s.jumps<=0)return; const dj=!s.onGround; s.jumps--; if(dj)s.airJumps=(s.airJumps||0)+1; else s.airJumps=0;
-  s.vy = dj ? -s.c.djv : -s.c.jv;
-  s.onGround=false; if(dj)s.spin=1; sfx(dj?'dj':'jump'); for(let i=0;i<6;i++)s.parts.push({x:PX-10,y:GROUND,vx:-60-Math.random()*60,vy:-20-Math.random()*30,g:300,life:.4,max:.4,size:3,col:'#d8c8a8'}); }
-
-// ================= 스폰: 패턴 조각(청크) =================
-// 장애물을 하나씩 랜덤으로 던지지 않고, 미리 설계한 '조각'을 이어 붙인다 — 배울 수 있는 패턴이 생긴다.
-// t = 조각 시작부터의 시간(초). 속도가 바뀌어도 박자가 같도록 px가 아니라 초로 적는다.
-// b = 택배 상자(s 작은 / m 중간 / t 2단)   d = 도착하는 순간 머리 위로 떨어지는 은행
-// g = 도토리 (arc: 바로 앞 상자 위 포물선 유도선)
-// band = 등장 시작 단계 (0: ~15초, 1: ~40초, 2: ~70초, 3: 그 후 간격만 더 좁아짐)
-// ※ 새 조각을 넣으면 runner/test_chunks.js로 여섯 캐릭터 모두 통과 가능한지 확인할 것
-const CHUNKS = [
-  {n:'single_s', band:0, dur:0.2,  it:[['b',0,'s']]},
-  {n:'single_m', band:0, dur:0.2,  it:[['b',0,'m']]},
-  {n:'lure',     band:0, dur:0.2,  it:[['b',0,'m'],['g',0,'arc']]},
-  {n:'pair',     band:1, dur:0.45, it:[['b',0,'s'],['b',0.22,'s']]},
-  {n:'stairs',   band:1, dur:2.2,  it:[['b',0,'s'],['b',1.0,'m'],['b',2.0,'t'],['g',2.0,'arc']]},
-  {n:'sky',      band:1, dur:0.3,  it:[['d',0]]},
-  {n:'tall_low', band:1, dur:0.8,  it:[['b',0,'t'],['b',0.62,'s']]},
-  {n:'box_sky',  band:2, dur:1.1,  it:[['b',0,'m'],['d',0.95]]},
-  {n:'triple',   band:2, dur:1.9,  it:[['b',0,'s'],['b',0.9,'s'],['b',1.8,'m']]},
-  {n:'wide',     band:2, dur:1.6,  it:[['b',0,'m'],['b',0.24,'m'],['d',1.4]]},
-];
-const CHUNK_GAP = [[1.2,1.7],[0.95,1.4],[0.8,1.2],[0.7,1.0]];   // 조각 사이 숨 고르기(초), 단계별
+  if(s.c.slam && !s.onGround && !s.slamming){ s.slamming=true; s.vz=-1400; sfx('dj'); return; }   // 북거씨: 공중에서 한 번 더 = 쿵!
+  if(s.jumps<=0)return; const dj=!s.onGround; s.jumps--; if(dj)s.airJumps++; else s.airJumps=0;
+  s.vz = (dj ? s.c.djv : s.c.jv)*0.95; s.onGround=false; sfx(dj?'dj':'jump');
+  for(let i=0;i<6;i++)s.parts.push({x:s.x+(Math.random()-.5)*20,y:PY,vx:(Math.random()-.5)*80,vy:40+Math.random()*40,g:0,life:.35,max:.35,size:3,col:'#d8c8a8'}); }
+function moveLane(d){ const s=S; if(!s||s.over||paused)return; const n=Math.max(0,Math.min(2,s.lane+d)); if(n===s.lane)return;
+  s.lane=n; s.laneT=0; sfx('jump'); }
 function bandOf(s){ return s.time<15?0 : s.time<40?1 : s.time<70?2 : 3; }
-function makeBox(x,sz){
-  if(sz==='s') return {x, w:32+Math.random()*8, h:30+Math.random()*8};
-  if(sz==='m') return {x, w:30+Math.random()*6, h:44+Math.random()*6};
-  return {x, w:34, h:58+Math.random()*4};
-}
-// 조각 하나를 화면 오른쪽 밖에 깔고, 다음 조각까지의 시간(초)을 돌려준다
-function spawnChunk(s){
-  const band=bandOf(s), x0=W+40, v=s.speed;
-  s.chunkN++;
-  if(s.chunkN%7===0 && band>0){                     // 긴장 뒤 휴식: 장애물 없는 도토리 길
-    const n=10; for(let i=0;i<n;i++) s.gems.push({x:x0+i*34, y:GROUND-30, taken:false});
-    s.floats.push({x:W*0.55, y:GROUND*0.4, txt:'🌰 도토리 길!', col:'#b08a3a', life:1.4});
-    return (n*34)/v + 0.6;
+// 한 줄(가로) 패턴: 'H'=높은 장애물, 'L'=낮은 장애물, '.'=빈칸, 'g'=도토리 줄, 'd'=떨어지는 은행 — 늘 지나갈 길이 하나는 있다
+const ROWS=[
+  [0,'H..'],[0,'.H.'],[0,'..H'],[0,'L..'],[0,'.L.'],[0,'..L'],[0,'g..'],[0,'.g.'],[0,'..g'],
+  [1,'HH.'],[1,'.HH'],[1,'H.H'],[1,'LLL'],[1,'HL.'],[1,'.LH'],[1,'d..'],[1,'..d'],[1,'gH.'],
+  [2,'HHL'],[2,'LHH'],[2,'HLH'],[2,'.d.'],[2,'dH.'],[2,'.Hd'],[2,'LgL'],
+  [3,'HdH'],[3,'dLd'],[3,'HHd'],[3,'dHH'],
+];
+const ROW_GAP=[[0.95,1.25],[0.8,1.05],[0.66,0.9],[0.56,0.78]];
+function spawnRow(s){
+  const band=bandOf(s), pool=ROWS.filter(r=>r[0]<=band);
+  let pat=pool[Math.floor(Math.random()*pool.length)][1];
+  s.rowN++;
+  if(s.rowN%8===0) pat=['ggg','g.g','.g.'][Math.floor(Math.random()*3)];   // 숨 고르기: 도토리 길
+  for(let i=0;i<3;i++){ const ch=pat[i];
+    if(ch==='H'){ const t=HIGH[Math.floor(Math.random()*HIGH.length)]; s.obs.push({lane:i,t,low:0,y:-60,passed:false}); }
+    else if(ch==='L'){ const t=LOW[Math.floor(Math.random()*LOW.length)]; s.obs.push({lane:i,t,low:1,y:-60,passed:false}); }
+    else if(ch==='g'){ const gold=Math.random()<.08; for(let k=0;k<4;k++) s.gems.push({lane:i,y:-40-k*LW*.55,gold,taken:false}); }
+    else if(ch==='d'){ s.drops.push({lane:i,t:1.0+.35*Math.random(),max:1.35}); }
   }
-  const pool=CHUNKS.filter(c=>c.band<=band && c.n!==s.lastChunk);
-  const c=pool[Math.random()*pool.length|0]; s.lastChunk=c.n;
-  let box=null;
-  for(const [k,t,a] of c.it){
-    const x=x0+t*v;
-    if(k==='b'){ box=makeBox(x,a); s.obs.push(box); }
-    else if(k==='d') s.pend.push({x});
-    else if(k==='g' && box){                        // 상자 꼭대기를 넘는 포물선 = 올바른 점프 궤적
-      for(let i=0;i<5;i++) s.gems.push({x:box.x+box.w/2+(i-2)*34, y:GROUND-box.h-34-Math.sin(i/4*Math.PI)*34, taken:false});
-    }
-  }
-  const g=CHUNK_GAP[band];
-  return c.dur + g[0] + Math.random()*(g[1]-g[0]);
+  // 빈 줄에 가끔 도토리 하나
+  if(Math.random()<.5){ const free=[0,1,2].filter(i=>pat[i]==='.'); if(free.length){ const i=free[Math.floor(Math.random()*free.length)]; s.gems.push({lane:i,y:-60-LW*.6,gold:false,taken:false}); } }
+  const g=ROW_GAP[band]; s.nextRow=(g[0]+Math.random()*(g[1]-g[0]))*s.speed;
 }
-// 은행 예고 시간: 기본 0.75초, 화면이 좁거나 빠르면 예고 표시가 화면 안에 보이도록 줄인다.
-// 착지 지점은 플레이어 '바로 앞'(ahead초 거리) — 정확히 머리 위에 떨어뜨리면 느린 캐릭터(보늘·북거씨)는
-// 어떤 타이밍으로도 못 피한다(test_chunks.js로 확인). 앞에 떨어진 은행을 '늦게' 넘는 게 요령.
-const DROP_AHEAD = 0.35;
-function dropLead(s){
-  const fall=(GROUND+56)/1500;                      // y=-70에서 GROUND-14까지 1500px/s
-  let warn=0.75;
-  if(PX+s.speed*(warn+fall+DROP_AHEAD) > W-24) warn=Math.max(0.35,(W-24-PX)/s.speed-fall-DROP_AHEAD);
-  return {warn, fall:fall+DROP_AHEAD};
+function hurt(s, o){
+  if(s.inv>0) return;
+  if(s.shield>0){ s.shield--; s.inv=1.2; sfx('hit'); s.shake=.25; s.floats.push({x:s.x,y:PY-80,txt:'🛡 휴, 막았다!',col:'#3a7a5a',life:1.1}); return; }
+  s.over=true; s.overAt=performance.now(); s.hitstop=.12; s.shake=.5; sfx('hit');
+  if(navigator.vibrate) try{ navigator.vibrate(60); }catch(e){}
 }
-function spawnGems(s){
-  const cnt=3+(Math.random()*3|0), baseY=GROUND-(46+Math.random()*150), arc=Math.random()<.5;
-  for(let i=0;i<cnt;i++){ const yy=arc?baseY-Math.sin(i/(cnt-1)*Math.PI)*50:baseY; s.gems.push({x:W+30+i*36,y:yy,taken:false}); }
-}
-
-// ================= 루프 =================
 function loop(now){
-  const s=S; if(!s||paused)return;   // 정지 중엔 프레임을 진행하지 않음
-  if(H>W){ s.last=performance.now(); raf=requestAnimationFrame(loop); return; }   // 세로 화면 = 일시정지
-  let dt=Math.max(0,Math.min(.05,(now-s.last)/1000)); s.last=now;   // rAF 시각이 시작 시각보다 앞서면 음수가 된다
+  const s=S; if(!s)return;
+  let dt=Math.min(.05,(now-s.last)/1000); s.last=now;
   if(s.over)dt*=.25; if(s.hitstop>0){ s.hitstop-=dt; dt=0; }
-  if(s.c.zone && !s.over){                                  // 보늘: 위험이 가까우면 세상이 느려짐
-    let near=1e9;
-    for(const o of s.obs) if(o.x>PX-20) near=Math.min(near,o.x-PX);
-    for(const d of s.drops) if(d.ph<2 && d.x>PX-20) near=Math.min(near,d.x-PX);
-    const want = near<s.c.zone ? 0.55 : 1;
-    s.slowT += ((want===1?0:1)-s.slowT)*Math.min(1,dt*8);
-    dt *= 1-(1-0.55)*s.slowT;
-  }
-  if(s.introT>0)s.introT-=dt;
-  if(s.inv>0)s.inv-=dt;
-
-  if(!s.over){
-    s.speed=Math.min(s.cap, s.speed+5.0*s.c.spd*dt);   // 최고속까지 ~65초 (예전 ~87초 — 초반이 지루했다)
-    s.dist+=s.speed*dt; s.run+=s.speed*dt; s.time+=dt;
-    s.vy+=s.c.grav*dt; s.y+=s.vy*dt;
-
-  // ── 시그니처: 길게 누르기 ──
-  if(!s.over){
-    // 끼토: 귀 활강(하강만 느리게). GLIDE_MAX초까지, 그리고 착지 지점이 위험하면 스스로 접는다.
-    // ※ 화면을 계속 누르는 건 가장 자연스러운 조작인데, 예전엔 그게 곧 사망이었다 —
-    //   활강으로 착지가 늦어져 착지점이 다음 장애물 '위'로 밀렸다(1136m 점프→1294m 장애물에 착지).
-    //   그래서 활강을 유지했을 때의 미래 높이를 미리 재고, 장애물 윗면보다 낮아질 것 같으면
-    //   활강을 끊어 온전한 중력으로 장애물 '앞'에 떨어지게 한다.
-    if(s.c.glide && s.hold && !s.onGround && s.vy>0 && s.glideT<GLIDE_MAX){
-      let risky=false;
-      for(const o of s.obs){
-        if(o.x+o.w < PX-20) continue;
-        const tt=(o.x-PX)/Math.max(1,s.speed);                                            // 장애물이 내 앞에 올 때까지
-        if(tt<0 || tt>0.9) continue;
-        const yAt = s.y + s.vy*tt + 0.5*s.c.grav*s.c.glide*tt*tt;                         // 활강 유지 시 그때 높이
-        if(yAt > -o.h){ risky=true; break; }                                              // 장애물 윗면보다 낮다 → 박는다
-      }
-      if(risky){ s.glideCut=0.5; }                                                        // 귀를 접는 표시
-      else {
-        s.vy += s.c.grav*(s.c.glide-1)*dt;
-        s.glideT += dt;
-        s.glideD += s.speed*dt;                                                           // 활강한 거리는 보너스 점수
-      }
-    }
-    if(s.glideCut>0) s.glideCut-=dt;
-  }
-
-    if(s.y>=0){ if(s.slamming){ slamLand(s); }
-      if(!s.onGround){ sfx('land'); for(let i=0;i<5;i++)s.parts.push({x:PX,y:GROUND,vx:(Math.random()-.3)*80,vy:-15,g:300,life:.3,max:.3,size:3,col:'#d8c8a8'}); } s.y=0; s.vy=0; s.onGround=true; s.jumps=(s.c.jumps||2); s.airJumps=0; s.glideT=0; }
-    if(s.onGround&&Math.random()<.25)s.parts.push({x:PX-15,y:GROUND-2,vx:-55,vy:-8,g:120,life:.3,max:.3,size:2.5,col:'rgba(180,160,120,.5)'});
-    s.nextObs-=s.speed*dt; if(s.nextObs<=0){ s.nextObs=spawnChunk(s)*s.speed; }
-    // 떨어지는 은행: 플레이어가 그 자리에 도착하는 순간 착지하도록, 남은 거리가 맞을 때 예고를 띄운다
-    const L=dropLead(s);
-    for(const p of s.pend){ p.x-=s.speed*dt;
-      if(p.x <= PX+s.speed*(L.warn+L.fall)){ p.done=true; s.drops.push({x:p.x,ph:0,t:0,y:-70,warn:L.warn}); } }
-    s.pend=s.pend.filter(p=>!p.done);
-    s.nextGem-=s.speed*dt; if(s.nextGem<=0){ spawnGems(s); s.nextGem=360+Math.random()*260; }
-    s.nextMark-=s.speed*dt; if(s.nextMark<=0){ const L=LANDMARKS[(s.markIdx=(s.markIdx||0)+1)%LANDMARKS.length];
-      s.marks.push({x:W+60, id:L.id, n:L.n, got:false}); s.nextMark=900+Math.random()*500; }   // 코스 랜드마크
-  }
-
-  const _set=sprites[s.key], _fa=(_set&&_set.length)?_set[0]:null;
-  const hbH=s.c.hb||s.c.dw, drawW=_fa?hbH*((_fa.width||_fa.naturalWidth)/(_fa.height||_fa.naturalHeight)):hbH*0.7;
-  // 히트박스는 그림 크기에 비례하되 폭을 좁게 묶는다.
-  // ※ 예전엔 drawW*0.30(10~24)이라 끼토 24 : 미개 10 — 아무도 설계하지 않은 2.4배 차이가
-  //   캐릭터 성능을 통째로 갈랐다. 이제 14~19로 압축해 차이는 스탯으로만 난다.
-  const half=Math.max(12,Math.min(19,12+drawW*0.10)), py=GROUND+s.y, cx=PX, cy=py-hbH*0.45;
-  const bodyH=Math.max(34,Math.min(64,hbH*0.9));   // 낙하 은행에 맞는 세로 판정도 같은 이유로 제한
-  for(const o of s.obs){
-    o.x-=s.speed*dt;
-    const ovX = cx+half>o.x+6 && cx-half<o.x+o.w-6;                       // 가로로 겹치는 중
-    if(!s.over && s.inv<=0 && !s.slamming && ovX && py>GROUND-o.h+6){
-      if(s.shield>0){ s.shield--; s.inv=1.1; s.shake=.35; s.combo=0; s.comboT=0; sfx('block'); s.floats.push({x:PX,y:py-70,txt:'막았다!',col:'#3a7a5a',life:1.1}); }
-      else { s.over=true; s.overAt=now; s.shake=.5; s.hitstop=.12; sfx('hit'); sfx('over'); stopBgm(); }
-    }
-    // ── 니어미스: 장애물 위를 아슬아슬하게 넘으면 보너스 (붙어서 달릴수록 이득) ──
-    if(!s.over && s.inv<=0){
-      if(ovX){
-        const cl=(GROUND-o.h)-py;                                          // 발끝과 장애물 윗면 간격
-        if(cl>-8 && cl<(o.mc===undefined?1e9:o.mc)) o.mc=cl;               // 지나가는 동안 최소 간격 기록
-      } else if(o.mc!==undefined && !o.nmDone && o.x+o.w<cx-half){
-        o.nmDone=true;
-        if(o.mc<=NEAR_MAX){
-          const tight=o.mc<=NEAR_TIGHT, pts=tight?40:20;
-          s.coinPts+=pts; s.nears=(s.nears||0)+1;
-          if(tight)s.tights=(s.tights||0)+1;
-          sfx('near');
-          s.floats.push({x:PX+34,y:py-96,txt:(tight?'완벽! +':'아슬아슬! +')+pts,
-                         col:tight?'#d2452a':'#b08a3a',life:1.0});
-        }
-      }
-    }
-  }
-  s.obs=s.obs.filter(o=>o.x+o.w>-20);
-  // ── 낙하 은행 업데이트: 경고(그림자) → 낙하 → 바닥 잔류 후 소멸 ──
-  const dropHit=()=>{ if(s.shield>0){ s.shield--; s.inv=1.1; s.shake=.35; sfx('block'); s.floats.push({x:PX,y:py-70,txt:'막았다!',col:'#3a7a5a',life:1.1}); }
-    else { s.over=true; s.overAt=now; s.shake=.5; s.hitstop=.12; sfx('hit'); sfx('over'); stopBgm(); } };
-  for(const d of s.drops){
-    d.x-=s.speed*dt; d.t+=dt;
-    if(d.ph===0){ if(d.t>(d.warn||0.75)){ d.ph=1; d.t=0; sfx('warn'); } }
-    else if(d.ph===1){
-      d.y+=1500*dt;
-      if(d.y>=GROUND-14){ d.y=GROUND-14; d.ph=2; d.t=0; s.shake=Math.max(s.shake,.18); sfx('thud');
-        for(let i=0;i<7;i++)s.parts.push({x:d.x,y:GROUND,vx:(Math.random()-.5)*140,vy:-30-Math.random()*60,g:340,life:.4,max:.4,size:3,col:'#8a8a3a'}); }
-      if(!s.over && s.inv<=0 && Math.abs(d.x-cx)<half+9 && d.y+13>py-bodyH && d.y-13<py) dropHit();
-    }
-    else if(d.ph===2){
-      if(!s.over && s.inv<=0 && cx+half>d.x-11 && cx-half<d.x+11 && py>GROUND-27) dropHit();
-      if(d.t>3.2){ d.ph=3; for(let i=0;i<5;i++)s.parts.push({x:d.x,y:GROUND-10,vx:(Math.random()-.5)*80,vy:-40,g:300,life:.35,max:.35,size:2.5,col:'#d8c8a8'}); }
-    }
-  }
-  s.drops=s.drops.filter(d=>d.x>-40 && d.ph<3);
-  for(const m of s.marks){ m.x-=s.speed*dt;
-    if(!m.got && m.x<cx){ m.got=true; dexAdd(m.id, m.n); } }
-  s.marks=s.marks.filter(m=>m.x>-140);
-  for(const g of s.gems){
-    g.x-=s.speed*dt;
-    if(!g.taken && s.c.magnet){ const dx=cx-g.x, dy=cy-g.y, d=Math.hypot(dx,dy)||1; if(d<s.c.magnet){ g.x+=dx/d*220*dt; g.y+=dy/d*220*dt; } }
-    if(!g.taken && Math.abs(g.x-cx)<26 && Math.abs(g.y-cy)<34){
-      g.taken=true; s.coins++;
-      s.combo++; if(s.combo>s.bestCombo)s.bestCombo=s.combo; s.comboT=3.0;   // 연속 줍기 = 콤보
-      const mult=Math.min(5,s.combo), pts=30*s.c.coinx*mult; s.coinPts+=pts; sfx('coin');
-      for(let i=0;i<8;i++)s.parts.push({x:g.x,y:g.y,vx:(Math.random()-.5)*120,vy:(Math.random()-.5)*120-40,g:300,life:.5,max:.5,size:3,col:['#b5824a','#e8c14a','#fff'][i%3]});
-      s.floats.push({x:g.x,y:g.y-10,txt:'+'+pts,col:'#b08a3a',life:.7});
-    }
-  }
-  s.gems=s.gems.filter(g=>!g.taken&&g.x>-20);
-
+  if(s.c.zone && !s.over){                                  // 보늘: 내 줄에 위험이 가까우면 세상이 느려짐
+    const near=s.obs.some(o=>o.lane===s.lane && !o.low && o.y<PY && PY-o.y<s.c.zone) || s.drops.some(d=>d.lane===s.lane && d.t<.35);
+    if(near && s.slowT<=0){ s.slowT=.45; } }
+  if(s.slowT>0){ s.slowT-=dt; dt*=.6; }
   const score=scoreOf(s);
-  if(!s.recordShown && s.best>0 && score>s.best && !s.over){ s.recordShown=true; sfx('record'); s.floats.push({x:PX,y:py-80,txt:'신기록!',col:'#d2452a',life:1.5}); }
-
+  if(s.introT>0)s.introT-=dt;
+  if(!s.over){
+    s.speed=Math.min(s.cap, s.speed+5.5*s.c.spd*dt);
+    s.dist+=s.speed*dt; s.run+=s.speed*dt; s.time+=dt; s.laneT+=dt;
+    s.x+=(laneX(s.lane)-s.x)*Math.min(1,dt*16);
+    // 점프(높이 z): 끼토는 누르고 있으면 귀 활강으로 천천히 내려온다
+    if(!s.onGround){
+      let g=s.c.grav||GRAV_BASE;
+      if(s.c.glide && s.hold && s.vz<0 && s.glideT<GLIDE_MAX){ g*=.28; s.glideT+=dt; s.glideD+=s.speed*dt; }
+      s.vz-=g*dt; s.z+=s.vz*dt;
+      if(s.z<=0){ s.z=0; s.vz=0; s.onGround=true; s.jumps=(s.c.jumps||2); s.airJumps=0; s.glideT=0;
+        if(s.slamming){ s.slamming=false; s.shake=Math.max(s.shake,.35); sfx('thud'); } else sfx('land'); }
+    }
+    s.nextRow-=s.speed*dt; if(s.nextRow<=0) spawnRow(s);
+    s.nextMark-=s.speed*dt;
+    if(s.nextMark<=0){ const L=LANDMARKS[Math.floor(Math.random()*LANDMARKS.length)];
+      s.marks.push({side:Math.random()<.5?-1:1, y:-90, id:L.id, n:L.n, got:false}); s.nextMark=1600+Math.random()*900; }
+  }
+  if(s.inv>0)s.inv-=dt;
+  const lane=Math.round((s.x-laneX(0))/LW);
+  const hitTop=PY-LW*.42, hitBot=PY+LW*.12;
+  for(const o of s.obs){ o.y+=s.speed*dt;
+    if(o.done||s.over) continue;
+    const top=o.y-LW*.3, bot=o.y+LW*.3;
+    if(o.lane===lane && bot>hitTop && top<hitBot){
+      if(o.low){ if(s.z<LW*.28){ o.done=true; hurt(s,o); } }
+      else if(s.c.slam && !s.onGround){ o.done=true; o.broken=true; s.slams++; const pts=60; s.coinPts+=pts; sfx('thud'); s.shake=Math.max(s.shake,.3);
+        s.floats.push({x:laneX(o.lane),y:o.y-40,txt:'쾅! +'+pts,col:'#2a7a7a',life:1.1});
+        for(let i=0;i<10;i++)s.parts.push({x:laneX(o.lane),y:o.y,vx:(Math.random()-.5)*260,vy:(Math.random()-.5)*260,g:0,life:.45,max:.45,size:3,col:'#a8834e'}); }
+      else { o.done=true; hurt(s,o); }
+    }
+    if(!o.passed && top>hitBot){ o.passed=true;
+      if(!o.done){ const adj=Math.abs(o.lane-lane)===1 && !o.low && s.laneT<.45, over=o.low && o.lane===lane && !s.onGround;
+        if(adj||over){ s.nears++; const tight=adj && s.laneT<.22; if(tight)s.tights++; const pts=tight?12:6; s.coinPts+=pts;
+          s.floats.push({x:s.x,y:PY-LW*.9,txt:(tight?'완벽! +':'아슬아슬 +')+pts,col:tight?'#E25D65':'#8B6BB9',life:.8}); sfx('near'); } } }
+  }
+  s.obs=s.obs.filter(o=>o.y<H+80 && !o.broken);
+  for(const d of s.drops){ if(s.over) continue; d.t-=dt;
+    if(d.t<=0 && !d.landed){ d.landed=true; d.life=.5; s.shake=Math.max(s.shake,.15); sfx('thud');
+      if(d.lane===lane && s.z<LW*.4) hurt(s,d); }
+    if(d.landed) d.life-=dt; }
+  s.drops=s.drops.filter(d=>!d.landed||d.life>0);
+  const mag=s.c.magnet||0;
+  for(const g of s.gems){ g.y+=s.speed*dt; if(g.taken)continue;
+    const gx=laneX(g.lane);
+    if(mag && Math.abs(g.lane-lane)<=1 && g.y>PY-mag*1.6 && g.y<PY+20){ g.mag=(g.mag||0)+dt*3; }
+    const px=g.mag?gx+(s.x-gx)*Math.min(1,g.mag):gx;
+    if(Math.abs(px-s.x)<LW*.45 && Math.abs(g.y-PY+LW*.2)<LW*.4){ g.taken=true;
+      const v=(g.gold?10:1)*(s.c.coinx||1); s.coins+=v; s.combo++; s.comboT=1.2; s.bestCombo=Math.max(s.bestCombo,s.combo);
+      const pts=(g.gold?60:8)*(s.c.coinx||1)+Math.min(20,s.combo*2); s.coinPts+=pts; sfx('coin');
+      if(g.gold) s.floats.push({x:s.x,y:PY-LW,txt:'황금 도토리! +'+pts,col:'#C98A14',life:1}); } }
+  s.gems=s.gems.filter(g=>g.y<H+40 && !g.taken);
+  for(const m of s.marks){ m.y+=s.speed*dt; if(!m.got && m.y>PY){ m.got=true; dexAdd(m.id, m.n); } }
+  s.marks=s.marks.filter(m=>m.y<H+140);
+  if(!s.recordShown && s.best>0 && score>s.best && !s.over){ s.recordShown=true; sfx('record'); s.floats.push({x:W/2,y:H*.3,txt:'🎉 신기록!',col:'#E25D65',life:1.6}); }
   for(const p of s.parts){ p.life-=dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=p.g*dt; } s.parts=s.parts.filter(p=>p.life>0);
   for(const f of s.floats){ f.life-=dt; f.y-=34*dt; } s.floats=s.floats.filter(f=>f.life>0);
   s.shake=Math.max(0,s.shake-dt);
-  if(s.spin>0)s.spin=Math.max(0,s.spin-dt*2.8);   // 공중 플립 감쇠
-  if(s.comboT>0 && !s.over){ s.comboT-=dt; if(s.comboT<=0) s.combo=0; }   // 줍기 끊기면 콤보 리셋
-
+  if(s.comboT>0 && !s.over){ s.comboT-=dt; if(s.comboT<=0) s.combo=0; }
   draw(s,now,score);
   if(s.over && now-s.overAt>800) return quickOver(score);
   raf=requestAnimationFrame(loop);
 }
 
 // ================= 그리기 =================
+const ok=im=>im && (im instanceof HTMLCanvasElement ? im.width>0 : im.complete && im.naturalWidth>0);
+const iw=im=>im.naturalWidth||im.width, ih=im=>im.naturalHeight||im.height;
+function drawImgC(im, x, y, w){ if(!ok(im))return 0; const h=w*ih(im)/iw(im); ctx.drawImage(im, x-w/2, y-h, w, h); return h; }
 function draw(s,now,score){
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
   ctx.save();
-  if(s.shake>0){ const m=s.shake*16; ctx.translate((Math.random()-.5)*m,(Math.random()-.5)*m); }
-  // 배경 패럴랙스
-  if(bgReady){ const sc=(GROUND+14)/bg.height, dw=bg.width*sc, dh=bg.height*sc; let off=-((s.dist*0.4)%dw); for(let x=off;x<W;x+=dw)ctx.drawImage(bg,x,(GROUND+14)-dh,dw,dh); }
-  else { ctx.fillStyle='#fdfbf5'; ctx.fillRect(0,0,W,H); ctx.fillStyle='#f0d878'; for(let x=-10;x<=W+10;x+=46){ctx.beginPath();ctx.arc(x,40,34,0,Math.PI);ctx.fill();} }
-  ctx.fillStyle='rgba(252,250,244,0.55)'; ctx.fillRect(0,0,W,GROUND+2);   // 배경 죽이기 (전경 가독성)
-  ctx.fillStyle='#efe6d2'; ctx.fillRect(0,GROUND,W,H-GROUND);
-  ctx.strokeStyle='#222'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0,GROUND); ctx.lineTo(W,GROUND); ctx.stroke();
-  ctx.strokeStyle='rgba(150,130,90,.35)'; ctx.lineWidth=3; ctx.beginPath(); let lo=-((s.dist)%64); for(let x=lo;x<W;x+=64){ctx.moveTo(x,GROUND+24);ctx.lineTo(x+28,GROUND+24);} ctx.stroke();
-  // 장애물
-  for(const m of s.marks){ const im=lmImg[m.id]; if(!im) continue;
-    const h=Math.min(96,GROUND*0.30), w=h*(im.width||im.naturalWidth)/(im.height||im.naturalHeight);
-    ctx.globalAlpha=.92; ctx.drawImage(im, m.x-w/2, GROUND-h, w, h); ctx.globalAlpha=1; }
-  for(const o of s.obs) drawBox(o);
-  // ── 낙하 은행(썩은 열매) 렌더 — '먹는 것'과 확실히 구분되게 위험 신호 강조 ──
-  for(const d of s.drops){
-    if(d.ph===0){                                        // 경고: 붉은 링 + 깜빡임 + ⚠
-      const bl=.30+.35*Math.abs(Math.sin(now/90));
-      ctx.globalAlpha=bl; ctx.fillStyle='#c2452a'; ctx.beginPath(); ctx.ellipse(d.x,GROUND+4,17,6,0,0,7); ctx.fill();
-      ctx.globalAlpha=bl*.9; ctx.strokeStyle='#c2452a'; ctx.lineWidth=2.5;
-      ctx.beginPath(); ctx.ellipse(d.x,GROUND+4,23,8,0,0,7); ctx.stroke(); ctx.globalAlpha=1;
-      ctx.font='800 18px sans-serif'; ctx.textAlign='center'; ctx.strokeStyle='#fff'; ctx.lineWidth=3.5;
-      ctx.strokeText('⚠',d.x,GROUND-18); ctx.fillStyle='#c2452a'; ctx.fillText('⚠',d.x,GROUND-18);
-    } else {
-      const gy=(d.ph===1)?d.y:GROUND-16;
-      ctx.globalAlpha=.28; ctx.fillStyle='#000'; ctx.beginPath(); ctx.ellipse(d.x,GROUND+4,14,5,0,0,7); ctx.fill(); ctx.globalAlpha=1;
-      if(d.ph===1){                                      // 낙하: 붉은 경고 링을 달고 떨어짐
-        ctx.globalAlpha=.5; ctx.strokeStyle='#c2452a'; ctx.lineWidth=2.5;
-        ctx.beginPath(); ctx.arc(d.x,gy,21,0,7); ctx.stroke(); ctx.globalAlpha=1;
-      }
-      const img=(d.ph===1)?stinkFall:stinkSplat;
-      if(img){ const w=(d.ph===1)?34:40, h=w*img.height/img.width;
-        ctx.save(); ctx.translate(d.x,gy); if(d.ph===1)ctx.rotate(Math.sin(now/150)*0.5);
-        ctx.drawImage(img,-w/2,-h/2,w,h); ctx.restore(); }
-      else { ctx.fillStyle='#9a8a3a'; ctx.strokeStyle='#222'; ctx.lineWidth=2;
-        ctx.beginPath(); ctx.arc(d.x,gy,13,0,7); ctx.fill(); ctx.stroke(); }
-      if(d.ph===2){                                      // 착지: 악취 물결 (밟으면 아웃 신호)
-        ctx.globalAlpha=.55+.25*Math.sin(now/160); ctx.strokeStyle='#7a7a3a'; ctx.lineWidth=2;
-        for(let k=0;k<2;k++){ const bx=d.x-7+k*14, t=now/170+k;
-          ctx.beginPath(); ctx.moveTo(bx,GROUND-30);
-          ctx.quadraticCurveTo(bx+5*Math.sin(t),GROUND-40,bx,GROUND-50); ctx.stroke(); }
-        ctx.globalAlpha=1;
-      }
-    }
-  }
-  // 도토리
-  for(const g of s.gems){ ctx.globalAlpha=0.5; ctx.fillStyle='#fffaf0'; ctx.beginPath(); ctx.arc(g.x,g.y,16,0,7); ctx.fill(); ctx.globalAlpha=1; if(acorn){ const w=28,h=28*acorn.height/acorn.width; ctx.drawImage(acorn,g.x-w/2,g.y-h/2,w,h);} else { ctx.font='24px serif'; ctx.textAlign='center'; ctx.fillText('🌰',g.x,g.y+8);} }
-  // 파티클
+  if(s.shake>0){ const m=s.shake*12; ctx.translate((Math.random()-.5)*m,(Math.random()-.5)*m); }
+  ctx.fillStyle='#EFE7DA'; ctx.fillRect(0,0,W,H);
+  // 길: 위에서 본 은행나무 길 그림을 세로로 이어 붙여 아래로 흘린다 (길 가운데 30%가 세 차선)
+  if(ok(roadImg)){ const sc=(LW*3.5)/(roadImg.naturalWidth*.32), dw=roadImg.naturalWidth*sc, dh=roadImg.naturalHeight*sc;
+    const off=(s.dist*1.0)%dh; for(let y=off-dh; y<H; y+=dh) ctx.drawImage(roadImg, W/2-dw/2, y, dw, dh); }
+  // 차선 점선
+  ctx.strokeStyle='rgba(43,43,43,.18)'; ctx.lineWidth=3; ctx.setLineDash([18,22]); ctx.lineDashOffset=-(s.dist%40);
+  for(const i of [0,1]){ const x=(laneX(i)+laneX(i+1))/2; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  ctx.setLineDash([]);
+  for(const m of s.marks){ const im=lmImg[m.id]; if(!im) continue; const x=m.side<0?Math.max(LW*.45,laneX(0)-LW*.95):Math.min(W-LW*.45,laneX(2)+LW*.95); drawImgC(im, x, m.y, LW*.9); }
+  // 떨어지는 은행: 그림자가 점점 커지다가 '퍽'
+  for(const d of s.drops){ const x=laneX(d.lane);
+    if(!d.landed){ const k=1-Math.max(0,d.t)/d.max; ctx.fillStyle=`rgba(43,43,43,${.12+.28*k})`; ctx.beginPath(); ctx.ellipse(x,PY,LW*.18+LW*.22*k,LW*.08+LW*.08*k,0,0,7); ctx.fill();
+      if(d.t<.45 && stinkFall){ const fy=PY-(d.t/.45)*H*.6; const sw=LW*.55; ctx.drawImage(stinkFall, x-sw/2, fy-sw, sw, sw*(stinkFall.height/stinkFall.width)); } }
+    else if(stinkSplat){ const sw=LW*.8; ctx.globalAlpha=Math.min(1,d.life*3); ctx.drawImage(stinkSplat, x-sw/2, PY-sw*.6, sw, sw*(stinkSplat.height/stinkSplat.width)); ctx.globalAlpha=1; } }
+  for(const g of s.gems){ const x=g.mag?laneX(g.lane)+(s.x-laneX(g.lane))*Math.min(1,g.mag):laneX(g.lane); drawImgC(vimg(g.gold?'i_gold':'i_acorn'), x, g.y+LW*.18, LW*(g.gold?.3:.34)); }
+  // 장애물은 아래(가까운) 것이 앞에
+  for(const o of [...s.obs].sort((a,b)=>a.y-b.y)){ const d=OB[o.t]; drawImgC(vimg(d.img), laneX(o.lane), o.y+LW*.3, LW*d.w*(o.low?1:1.05)); }
   for(const p of s.parts){ ctx.globalAlpha=Math.max(0,p.life/p.max); ctx.fillStyle=p.col; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,7); ctx.fill(); } ctx.globalAlpha=1;
-  // 캐릭터 (선택) — 발을 땅에 붙이고 2프레임 달리기 애니메이션
-  const frames=sprites[s.key];
-  let im=null;
-  if(frames && frames.length){
-    if(!s.onGround){                       // 공중에서도 포즈가 바뀌어야 '멈춘 것'처럼 안 보임
-      const nf=frames.length;
-      im = nf>=4 ? (s.vy<-140 ? frames[3] : (s.vy>140 ? frames[1] : frames[0])) : frames[nf-1];
-    }
-    else im=frames[Math.floor(s.run/22)%frames.length];              // 땅 = 런사이클 재생
-  }
-  const py=GROUND+s.y; const bob=s.onGround?-Math.abs(Math.sin(s.run*0.08))*2:0;
-  // 그림자
-  const sa=Math.max(.1,.3-(-s.y)/600); ctx.globalAlpha=sa; ctx.fillStyle='#000'; ctx.beginPath(); ctx.ellipse(PX,GROUND+4,Math.max(1.5,s.c.dw*0.3-(-s.y)/28),Math.max(1.5,5.5-(-s.y)/300),0,0,7); ctx.fill(); ctx.globalAlpha=1;
-  ctx.save(); ctx.translate(PX,py+bob); if(!s.onGround)ctx.rotate((s.vy<0?-0.12:0.12)-(s.spin||0)*Math.PI*2);
-  if(s.inv>0 && Math.floor(now/70)%2===0)ctx.globalAlpha=0.4;
-  if(im){ const sw=im.width||im.naturalWidth, sh=im.height||im.naturalHeight, dh=s.c.dw*(im.kfix||1), dw=dh*sw/sh; ctx.drawImage(im,-dw/2,-dh,dw,dh); }
-  ctx.globalAlpha=1; ctx.restore();
-  // 플로터
-  for(const f of s.floats){ ctx.globalAlpha=Math.min(1,f.life/.4); ctx.font='800 16px sans-serif'; ctx.textAlign='center'; ctx.strokeStyle='#fff'; ctx.lineWidth=3; ctx.strokeText(f.txt,f.x,f.y); ctx.fillStyle=f.col; ctx.fillText(f.txt,f.x,f.y); } ctx.globalAlpha=1;
-  // 인트로
-  if(s.introT>0){ ctx.globalAlpha=Math.min(1,s.introT/.4); ctx.font='800 18px sans-serif'; ctx.textAlign='center'; ctx.fillStyle='#5a4a3a'; ctx.strokeStyle='#fff'; ctx.lineWidth=4; ctx.strokeText(s.c.intro,W/2,80); ctx.fillText(s.c.intro,W/2,80); ctx.globalAlpha=1; }
-  // HUD
-  ctx.fillStyle='#5a4a3a'; ctx.font='800 22px sans-serif'; ctx.textAlign='left'; ctx.fillText(score+' m',150,36);   // 88: 좌상단 '← 홈' 버튼과 겹치지 않게
-  if(s.best>0 && !s.recordShown){                     // 신기록 게이지 — 가까울수록 눈에 띄게
-    const r=Math.min(1,score/s.best), gw=110;
-    ctx.fillStyle='rgba(90,74,58,.22)'; ctx.beginPath(); ctx.roundRect(150,44,gw,6,3); ctx.fill();
-    ctx.fillStyle=r>0.8?'#e8740a':'#d9a400'; ctx.beginPath(); ctx.roundRect(150,44,Math.max(6,gw*r),6,3); ctx.fill();
-    if(r>0.8){ ctx.globalAlpha=0.8+0.2*Math.sin(now/120); ctx.font='800 12px sans-serif'; ctx.fillStyle='#e8740a';
-      ctx.strokeStyle='#fff'; ctx.lineWidth=3; const t2='신기록까지 '+(s.best-score+1)+' m';
-      ctx.strokeText(t2,150,64); ctx.fillText(t2,150,64); ctx.globalAlpha=1; }
-    ctx.fillStyle='#5a4a3a';
-  }
-  ctx.font='800 15px sans-serif'; ctx.textAlign='right'; ctx.fillText('🌰 '+s.coins,W-14,30);
-  if(s.combo>=2){                                     // 콤보 표시 (남은 시간 줄면 흐려짐)
-    ctx.globalAlpha=Math.min(1,0.4+s.comboT/3.0*0.6);
-    ctx.fillStyle='#d2452a'; ctx.font='800 14px sans-serif'; ctx.textAlign='right';
-    ctx.fillText('🔥 '+s.combo+'콤보 ×'+Math.min(5,s.combo),W-14,68); ctx.globalAlpha=1; ctx.fillStyle='#5a4a3a'; }
-  if(s.shield>0){ ctx.fillStyle='#3a7a5a'; ctx.font='800 13px sans-serif'; ctx.fillText('🛡 보호막',W-14,50); }
-  if(s.c.slam && !s.onGround && !s.slamming){          // 슬램 안내
-    ctx.fillStyle='#2a7a7a'; ctx.font='800 12px sans-serif'; ctx.textAlign='right'; ctx.fillText('탭 = 슬램',W-14,52); }
-  if(s.slams>0){ ctx.fillStyle='#2a7a7a'; ctx.font='800 12px sans-serif'; ctx.textAlign='right'; ctx.fillText('부순 장애물 '+s.slams,W-14,68); }
-  if(s.c.glide && !s.onGround && s.glideT<GLIDE_MAX){  // 남은 활강을 막대로
-    const gw=54, gx=W-14-gw, gy=46;
-    ctx.fillStyle='rgba(43,38,32,.55)'; ctx.beginPath(); ctx.roundRect(gx,gy,gw,6,3); ctx.fill();
-    ctx.fillStyle='#b06a9a'; ctx.beginPath(); ctx.roundRect(gx,gy,gw*(1-s.glideT/GLIDE_MAX),6,3); ctx.fill();
-    ctx.font='800 10px sans-serif'; ctx.textAlign='right';
-    ctx.fillText(s.glideCut>0?'귀 접음!':'활강',W-14,42); }
-  if(s.c.glide && s.glideD>60){
-    ctx.fillStyle='#b06a9a'; ctx.font='800 11px sans-serif'; ctx.textAlign='right';
-    ctx.fillText('활강 보너스 '+Math.floor(s.glideD/12*0.45),W-14,68); }
+  // 주민 (뒷모습): 그림자 → 몸. 공중이면 위로 띄우고 살짝 크게
+  const sz=LW*1.05*(VSIZE[s.key]||1), lift=s.z*.55, scl=1+s.z/900;
+  ctx.fillStyle='rgba(43,43,43,.22)'; ctx.beginPath(); ctx.ellipse(s.x,PY+4,sz*.28*(1-s.z/700),sz*.08,0,0,7); ctx.fill();
+  const fr = s.over ? 5 : !s.onGround ? 4 : Math.floor(s.run/(LW*.55))%4;
+  if(!(s.inv>0 && Math.floor(now/90)%2)){ const im=vimg('v_'+s.key+'_'+fr); if(ok(im)){ const h=sz*scl, w=h*im.naturalWidth/im.naturalHeight; ctx.drawImage(im, s.x-w/2, PY-h-lift+6, w, h); } }
+  for(const f of s.floats){ ctx.globalAlpha=Math.min(1,f.life/.4); ctx.font='700 18px "Poor Story",sans-serif'; ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle='#FFFCF7'; ctx.strokeText(f.txt,f.x,f.y); ctx.fillStyle=f.col; ctx.fillText(f.txt,f.x,f.y); } ctx.globalAlpha=1;
   ctx.restore();
+  // 위 HUD: 거리 · 도토리 · 신기록 게이지
+  const top=12+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0);
+  ctx.textAlign='center'; ctx.font='700 30px "Poor Story",sans-serif'; ctx.lineWidth=5; ctx.strokeStyle='#FFFCF7';
+  ctx.strokeText(score+' m',W/2,top+28); ctx.fillStyle='#2B2B2B'; ctx.fillText(score+' m',W/2,top+28);
+  ctx.font='700 16px "Poor Story",sans-serif'; ctx.textAlign='right'; ctx.strokeText('🌰 '+s.coins,W-14,top+70); ctx.fillText('🌰 '+s.coins,W-14,top+70);
+  if(s.best>0 && !s.recordShown){ const k=Math.min(1,score/s.best), bw=W*.42, bx=W/2-bw/2, by=top+40;
+    ctx.fillStyle='#EFE7DA'; ctx.fillRect(bx,by,bw,7); ctx.fillStyle=k>.8?'#F6858B':'#FFDB6C'; ctx.fillRect(bx,by,bw*k,7); ctx.strokeStyle='#2B2B2B'; ctx.lineWidth=1.5; ctx.strokeRect(bx,by,bw,7);
+    if(k>.8){ ctx.textAlign='center'; ctx.font='700 13px "Poor Story",sans-serif'; ctx.fillStyle='#E25D65'; ctx.fillText('신기록까지 '+(s.best-score+1)+' m',W/2,by+22); } }
+  if(s.combo>=2){ ctx.textAlign='left'; ctx.font='700 16px "Poor Story",sans-serif'; ctx.fillStyle='#8B6BB9'; ctx.fillText(s.combo+' 콤보!',14,top+70); }
+  if(s.shield>0){ ctx.textAlign='left'; ctx.font='700 14px "Poor Story",sans-serif'; ctx.fillStyle='#3a7a5a'; ctx.fillText('🛡 보호막',14,top+92); }
+  if(s.introT>0){ ctx.globalAlpha=Math.min(1,s.introT/.4); ctx.textAlign='center'; ctx.font='700 20px "Poor Story",sans-serif'; ctx.lineWidth=5; ctx.strokeStyle='#FFFCF7';
+    ctx.strokeText(s.c.intro,W/2,H*.42); ctx.fillStyle='#2B2B2B'; ctx.fillText(s.c.intro,W/2,H*.42);
+    ctx.font='700 15px "Poor Story",sans-serif'; const tip=s.time<3?'좌우로 밀어 줄 바꾸기 · 위로 밀거나 가운데 톡 = 점프':''; ctx.strokeText(tip,W/2,H*.42+28); ctx.fillStyle='#6E6862'; ctx.fillText(tip,W/2,H*.42+28); ctx.globalAlpha=1; }
 }
-
-// 장애물 = 골목의 택배 상자. 2단(높은 것)은 상자를 쌓아서 높이를 한눈에 읽히게
-function drawBox(o){
-  const part=(x,y,w,h)=>{
-    ctx.fillStyle='#caa274'; ctx.strokeStyle='#222'; ctx.lineWidth=2;
-    ctx.beginPath(); ctx.roundRect(x,y,w,h,3); ctx.fill(); ctx.stroke();
-    ctx.fillStyle='#ecdcb6'; ctx.fillRect(x+w/2-3,y+1,6,h-2);                 // 테이프
-    ctx.strokeStyle='rgba(34,34,34,.35)'; ctx.lineWidth=1.5;
-    ctx.beginPath(); ctx.moveTo(x+3,y+7); ctx.lineTo(x+w-3,y+7); ctx.stroke(); // 뚜껑 접힌 선
-  };
-  if(o.h>=56){ const h1=Math.round(o.h*0.55); part(o.x,GROUND-h1,o.w,h1); part(o.x+3,GROUND-o.h,o.w-6,o.h-h1); }
-  else part(o.x,GROUND-o.h,o.w,o.h);
-}
+function drawBox(){}
 
 // ================= 종료/결과 =================
 // 죽으면 결과 화면 대신 이 시트. 화면 아무 데나 탭 = 같은 캐릭터로 즉시 다음 판 (재시작 마찰 0)
@@ -990,14 +820,26 @@ function goFullscreen(){
 }
 
 // ================= 입력 =================
-function press(e){ if(e&&e.cancelable)e.preventDefault(); if(paused)return; if(S)S.hold=true; if(S&&!S.over)jump(); }
-function release(){ if(S)S.hold=false; }
-cv.addEventListener('mouseup',release); cv.addEventListener('mouseleave',release);
-cv.addEventListener('touchend',release); cv.addEventListener('touchcancel',release);
-addEventListener('keydown',e=>{ if(e.key===' '||e.key==='ArrowUp'){ e.preventDefault(); if(paused)return; if(S)S.hold=true; if(S&&!S.over)jump(); } });
-addEventListener('keyup',e=>{ if(e.key===' '||e.key==='ArrowUp') release(); });
-cv.addEventListener('mousedown',press);
-cv.addEventListener('touchstart',press,{passive:false});
+// 세로 달리기: 좌우로 밀기 = 줄 바꾸기, 위로 밀기 = 점프. 밀지 않고 톡 = 화면 왼쪽·가운데·오른쪽에 따라 왼쪽/점프/오른쪽
+let tStart=null;
+function ptOf(e){ const t=e.changedTouches?e.changedTouches[0]:e; const r=cv.getBoundingClientRect(); return {x:t.clientX-r.left,y:t.clientY-r.top,t:performance.now()}; }
+function press(e){ if(e&&e.cancelable)e.preventDefault(); if(paused||!S||S.over)return; S.hold=true; tStart=ptOf(e); tStart.done=false; }
+function moveP(e){ if(!tStart||tStart.done||!S||S.over)return; const p=ptOf(e), dx=p.x-tStart.x, dy=p.y-tStart.y;
+  if(Math.abs(dx)>28 && Math.abs(dx)>Math.abs(dy)){ moveLane(dx<0?-1:1); tStart.done=true; }
+  else if(dy<-28 && -dy>Math.abs(dx)){ jump(); tStart.done=true; } }
+function release(e){ if(S)S.hold=false; if(!tStart)return; const st=tStart; tStart=null; if(st.done||!S||S.over||paused)return;
+  const p=e&&(e.changedTouches||e.clientX!=null)?ptOf(e):st, dx=p.x-st.x, dy=p.y-st.y;
+  if(Math.abs(dx)>28 && Math.abs(dx)>Math.abs(dy)) return moveLane(dx<0?-1:1);
+  if(dy<-28) return jump();
+  const third=st.x/W; if(third<1/3) moveLane(-1); else if(third>2/3) moveLane(1); else jump(); }
+cv.addEventListener('mousedown',press); cv.addEventListener('mousemove',moveP); cv.addEventListener('mouseup',release); cv.addEventListener('mouseleave',()=>{ if(S)S.hold=false; tStart=null; });
+cv.addEventListener('touchstart',press,{passive:false}); cv.addEventListener('touchmove',e=>{ if(e.cancelable)e.preventDefault(); moveP(e); },{passive:false});
+cv.addEventListener('touchend',release); cv.addEventListener('touchcancel',()=>{ if(S)S.hold=false; tStart=null; });
+addEventListener('keydown',e=>{ if(paused||!S||S.over)return;
+  if(e.key==='ArrowLeft'||e.key==='a'){ e.preventDefault(); moveLane(-1); }
+  else if(e.key==='ArrowRight'||e.key==='d'){ e.preventDefault(); moveLane(1); }
+  else if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){ e.preventDefault(); if(!e.repeat){ S.hold=true; jump(); } } });
+addEventListener('keyup',e=>{ if(S&&(e.key===' '||e.key==='ArrowUp'||e.key==='w')) S.hold=false; });
 
 // ── 일시정지 (Phase 1) : 전화·알림으로 화면을 벗어나도 죽지 않게 ──
 let paused=false;
@@ -1160,25 +1002,6 @@ function missionDone(g){
   return true;
 }
 
-// ── 북거씨 등껍질 슬램: 착지하며 앞쪽 장애물을 부순다 ──
-function slamLand(s){
-  s.slamming=false; s.shake=Math.max(s.shake,.5); s.hitstop=.08; sfx('thud');
-  let broke=0;
-  for(const o of s.obs){
-    if(o.x > PX-40 && o.x < PX+165){ o.broken=true; broke++;
-      for(let i=0;i<10;i++)s.parts.push({x:o.x+o.w/2,y:GROUND-o.h/2,
-        vx:(Math.random()-.2)*220, vy:-40-Math.random()*160, g:520, life:.5,max:.5,size:3,col:'#a8834e'});
-    }
-  }
-  s.obs = s.obs.filter(o=>!o.broken);
-  for(let i=0;i<14;i++)s.parts.push({x:PX,y:GROUND,vx:(Math.random()-.5)*300,vy:-30-Math.random()*90,
-    g:480,life:.45,max:.45,size:3,col:'#d8c8a8'});
-  if(broke){
-    s.slams=(s.slams||0)+broke;
-    const pts=60*broke; s.coinPts+=pts;
-    s.floats.push({x:PX+40,y:GROUND-90,txt:'쾅! +'+pts,col:'#2a7a7a',life:1.1});
-  }
-}
 </script>
 <script src="../assets/bgm.js" data-mute-key="runner_muted" data-pos="left:70px;top:8px" data-show-if="#pauseBtn:not([style*=block])"></script>
 </body>
