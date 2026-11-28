@@ -312,6 +312,13 @@
  #introBox .iname{font-family:'Poor Story',sans-serif;font-size:17px !important;color:#2B2B2B !important;}
  #introBox .itext{color:#4A4540 !important;font-size:14px !important;}
  body:has(#pauseBtn[style*="block"]) .homeBtn{display:none !important;} /* 놀이 중엔 ← 홈 숨김 (방범대와 같은 규칙: 메뉴 화면에서만) */
+ #upCard{background:#FFFCF7 !important;border:2.5px solid #2B2B2B !important;box-shadow:none !important;border-radius:18px 15px 20px 16px/16px 20px 15px 18px !important;} .urow{background:none !important;border-bottom:1.5px dashed rgba(43,43,43,.25);border-radius:0 !important;} #upCard .uh .ut,#upCard .uh .uw{color:#2B2B2B !important;}
+ #onboard .obCard{background:#FFFCF7 !important;border:2.5px solid #2B2B2B !important;box-shadow:none !important;border-radius:18px 15px 20px 16px/16px 20px 15px 18px !important;}
+ #introBox{left:14px !important;right:14px !important;max-width:none !important;width:auto !important;align-self:stretch !important;}
+ #qRow{align-items:center !important;} #qRow button{background:#FFFCF7 !important;border:2px solid #2B2B2B !important;min-height:40px !important;height:auto !important;padding:6px 6px !important;border-radius:12px 10px 13px 9px !important;font-size:14px !important;}
+ #result{background:#F3EBDD !important;}
+ #nameRow input{background:#FFFCF7 !important;border:2px solid #2B2B2B !important;border-radius:12px !important;color:#2B2B2B !important;}
+ #submitBtn{background:#FFDB6C !important;border:2px solid #2B2B2B !important;box-shadow:none !important;border-radius:12px !important;color:#2B2B2B !important;}
 </style>
 </head>
 <body>
@@ -1382,7 +1389,7 @@ const ui = {
       const inf = upInfo(key, u), cost = UP_COST[inf.lv];
       html += '<div class="urow"><span class="ui">' + inf.i + '</span><div><div class="un">' + inf.n +
         ' <span class="ulv">' + '●'.repeat(inf.lv) + '○'.repeat(3 - inf.lv) + '</span></div>' +
-        '<div class="ud">' + inf.now + (inf.next ? ' → <b style="color:#EFE7D6">' + inf.next + '</b>' : ' · 최대') + '</div></div>' +
+        '<div class="ud">' + inf.now + (inf.next ? ' → <b style="color:#C2562A">' + inf.next + '</b>' : ' · 최대') + '</div></div>' +
         (cost === undefined ? '<button disabled>MAX</button>'
           : '<button data-k="' + u.k + '"' + (w < cost ? ' disabled' : '') + '>🌰 ' + cost + '</button>') + '</div>';
     });
