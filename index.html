@@ -261,6 +261,17 @@
   .fallLeaf{position:absolute;width:calc(var(--u)*12);height:calc(var(--u)*12);background:#F2C84B;border:1.5px solid #2B2B2B;border-radius:0 80% 0 80%;
     animation:fall linear infinite;z-index:1;pointer-events:none;}
   @keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(calc(var(--u)*-30),calc(var(--u)*170)) rotate(300deg);opacity:0}}
+  /* 움직임: 오늘의 주민은 숨 쉬듯, 말풍선은 톡 나타나고, 선반 물건도 살짝 */
+  @keyframes hubBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.03)}}
+  @keyframes hubPop{0%{opacity:0;transform:translateY(8px) scale(.94)}100%{opacity:1;transform:none}}
+  @keyframes hubBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
+  @media (prefers-reduced-motion:no-preference){
+    .greeter img:not(.hop){animation:hubBreath 2.8s ease-in-out infinite;}
+    .bubble{animation:hubPop .4s ease-out .3s both;}
+    #wkOpen>img,#dexOpen>img,#achOpen>img,#bgmBtn>img{animation:hubBob 3.6s ease-in-out infinite;}
+    #dexOpen>img{animation-delay:-.9s} #achOpen>img{animation-delay:-1.8s} #bgmBtn>img{animation-delay:-2.7s}
+    #bgmBtn.on>img{animation:hubBob .6s ease-in-out infinite;}
+  }
 </style>
 </head>
 <body>
