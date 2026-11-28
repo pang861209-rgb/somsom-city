@@ -330,6 +330,7 @@
   #targetBar .box{background:rgba(255,252,247,.94);}
 </style>
 <link rel="stylesheet" href="../ui/somsom-ui.css">   <!-- 솜솜 UI: 여섯 게임 공통 판 밖 모양 -->
+<style id="sbTitle">/* 동화책 장면: 첫 화면 아래 = 허브와 같은 바닥, 표지판·물건이 그 위에 선다 */ #titleBottom{background:#E6D7C1 !important;border-top:2px solid #8A7A66 !important;box-shadow:none !important;} </style>
 </head>
 <body>
 <div id="fit"><div id="app">
@@ -358,12 +359,12 @@
     </div>
     <div id="titleBottom">
       <div id="friendChip"><img id="fcImg" alt=""><div class="t"><b id="fcName">끼토</b><span id="fcSkill"></span></div><span id="fcNew"></span><span class="chg">바꾸기 ›</span></div>
-      <button id="startBtn" class="sui-cta">바구니 채우러 가기</button>
+      <button id="startBtn" class="sui-cta sui-post">바구니 채우러 가기</button>
       <div id="titleBtns">
-        <button id="howBtn" class="sui-pill">방법</button>
-        <button id="dexBtn" class="sui-pill">도감</button>
-        <button id="recBtn" class="sui-pill">기록</button>
-        <button id="rankBtn" class="sui-pill">순위</button>
+        <button id="howBtn" class="sui-pill" data-prop="board">방법</button>
+        <button id="dexBtn" class="sui-pill" data-prop="book">도감</button>
+        <button id="recBtn" class="sui-pill" data-prop="watch">기록</button>
+        <button id="rankBtn" class="sui-pill" data-prop="trophy">순위</button>
       </div>
       <div id="goalMini"></div>
       <span class="titleTag">GAME 06 · 가을 바구니</span>
@@ -423,7 +424,7 @@
 
   <!-- 일시정지 -->
   <div id="pause" class="screen dim hidden">
-    <div class="card">
+    <div class="card sui-note"><img class="sui-tea" src="../assets/sb/tea.webp" alt="">
       <h2>잠깐 쉬는 중</h2>
       <div id="pauseGoals"></div>
       <div class="tog"><button class="sui-pill btn" id="muteBtn">소리 켬</button></div>
@@ -445,7 +446,7 @@
 
   <!-- 결과 -->
   <div id="result" class="screen dim hidden">
-    <div class="card">
+    <div class="card sui-note">
       <h2 id="resTitle">바구니 완성!</h2>
       <div id="resScore">0</div>
       <div style="display:flex;justify-content:center;align-items:center;gap:8px;"><span id="resBadge" class="hidden">신기록!</span><span id="resNear"></span></div>
@@ -1422,5 +1423,6 @@ function pickX(strat){
   return best+(G.rng()-.5)*14;
 }
 </script>
+<script src="../ui/somsom-ui.js"></script>
 </body>
 </html>

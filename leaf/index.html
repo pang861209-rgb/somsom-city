@@ -288,12 +288,32 @@
   #titleBottom #chBanner{ position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%); white-space:nowrap; max-width:calc(100% - 24px); overflow:hidden; text-overflow:ellipsis; }   /* 친구 도전 배너: 높이 고정 하단 바 위에 띄움 */
 </style>
 <link rel="stylesheet" href="../ui/somsom-ui.css">   <!-- 솜솜 UI: 여섯 게임 공통 판 밖 모양 -->
+<style id="sbTitle">/* 동화책 장면: 첫 화면 아래 = 허브와 같은 바닥, 표지판·물건이 그 위에 선다 */ #titleBottom{background:#E6D7C1 !important;border-top:2px solid #8A7A66 !important;box-shadow:none !important;height:auto !important;min-height:112px;justify-content:flex-end;padding-bottom:calc(6px + env(safe-area-inset-bottom)) !important;} #titleBg{height:calc(100% - 112px) !important;} .titleTag{color:#8A7A66 !important;} #result{background:linear-gradient(#F3EBDD 0 76%, #8A7A66 76% calc(76% + 2px), #E6D7C1 calc(76% + 2px)) !important;}
+ #result h1{font-family:'Poor Story',sans-serif !important;font-size:30px !important;color:#2B2B2B !important;}
+ #resPol{background:#fff;border:2px solid #2B2B2B;padding:10px 10px 26px;transform:rotate(-3deg);position:relative;margin:4px 0 10px;}
+ #resPol img{display:block;height:118px !important;width:auto;min-width:118px;object-fit:contain;background:#F3EBDD;}
+ #resPol .sui-stamp{display:none;} #resPol.new .sui-stamp{display:flex;}
+ #resQuote,#resPol+.quote{background:#FFFCF7 !important;border:2px solid #2B2B2B !important;border-radius:16px 14px 18px 13px/14px 18px 13px 16px !important;box-shadow:none !important;color:#2B2B2B !important;}
+ #result .sub{color:#6E6862 !important;}
+ #quickCard{border:2.5px solid #2B2B2B !important;border-radius:18px 15px 20px 16px/16px 20px 15px 18px !important;box-shadow:none !important;}
+ #qHead{color:#2B2B2B !important;} #qHead.near{color:#E25D65 !important;}
+ #qTap{background:none !important;color:#6E6862 !important;box-shadow:none !important;border:none !important;font-size:15px !important;padding:2px 4px !important;animation:qBlink 1.6s ease-in-out infinite;}
+ @keyframes qBlink{50%{opacity:.45}}
+ #select{background:#F3EBDD !important;}
+ #select .card{background:none !important;border:none !important;box-shadow:none !important;}
+ #select .card:active{background:none !important;transform:scale(.96) !important;}
+ #select .card img{background:radial-gradient(ellipse 48% 13% at 50% 94%, rgba(138,122,102,.35) 98%, transparent 100%);padding-bottom:4px;}
+ #select .card .nm{display:inline-block;align-self:center;background:#FFFCF7;border:2px solid #2B2B2B;border-radius:999px;padding:0 9px 1px;transform:rotate(-1.5deg);}
+ #select .card:nth-child(even) .nm{transform:rotate(1.5deg);}
+ #select h1{font-family:'Poor Story',sans-serif !important;color:#2B2B2B !important;font-size:28px !important;}
+ #select .howto .pill{background:none !important;border:none !important;color:#6E6862 !important;}
+</style>
 </head>
 <body>
 <div id="app">
   <div id="achToast"><span class="ai">🏅</span><span><span class="at">업적 달성</span><br><span class="an"></span></span></div>
   <button id="pauseBtn" class="sui-icon pauseBtn" title="일시정지">❙❙</button>
-  <div id="pauseWrap"><div id="pauseCard">
+  <div id="pauseWrap"><div id="pauseCard" class="sui-note"><img class="sui-tea" src="../assets/sb/tea.webp" alt="">
     <div class="pt">잠깐 쉬는 중</div>
     <div class="ps">기록은 그대로 있어요</div>
     <div class="prow">
@@ -307,9 +327,9 @@
       <div id="qHead"></div>
       <div id="qSub"></div>
       <div id="qUp"></div>
-      <div id="qTap">탭하면 바로 한 판 더 ▶</div>
+      <div id="qTap">아무 데나 누르면 한 판 더</div>
       <div id="qRow">
-        <button id="qUpBtn" class="sui-pill">🌰 강화</button>
+        <button id="qUpBtn" class="sui-pill" data-prop="sack">🌰 강화</button>
         <button id="qResBtn" class="sui-pill">결과·순위</button>
         <button id="qSelBtn" class="sui-pill">주민 바꾸기</button>
       </div>
@@ -329,7 +349,7 @@
     </div>
     <div id="titleBottom">
       <div id="chBanner" class="hidden"></div>
-      <button id="startBtn" class="sui-cta" onclick="ui.toSelect()">은행 피하러 가기</button>
+      <button id="startBtn" class="sui-cta sui-post" onclick="ui.toSelect()">은행 피하러 가기</button>
       <span class="titleTag">GAME 01 · 낙엽 피하기</span>
     </div>
   </div>
@@ -353,7 +373,7 @@
     <div id="walletChip"></div>
     <div id="dailyRow"><button id="dailyBtn2" class="sui-pill sui-hot"></button></div>
     <div class="grid" id="charGrid"></div>
-    <button class="sui-pill" onclick="ui.showRanking()">🏆 순위</button>
+    <button class="sui-pill" data-prop="trophy" onclick="ui.showRanking()">🏆 순위</button>
   </div>
 
   <div id="intro" class="screen hidden" onclick="ui.beginFromIntro()">
@@ -374,7 +394,7 @@
 
   <div id="result" class="screen hidden">
     <h1 id="resTitle">결과</h1>
-    <img id="resultImg" src="">
+    <div id="resPol"><img id="resultImg" src=""><span class="sui-stamp">신기록<br>달성!</span></div>
     <div class="quote" id="resQuote"></div>
     <div id="resScore" style="font-size:20px;font-weight:800;"></div>
     <div id="resNear"></div>
@@ -388,7 +408,7 @@
       <button id="submitBtn" onclick="submitScore()">🏆 순위 등록</button>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;">
-      <button class="btnPrimary sui-cta" onclick="ui.retry()">🔁 한 판 더</button>
+      <button class="btnPrimary sui-cta" onclick="ui.retry()">한 판 더</button>
       <button class="sui-pill" onclick="ui.toSelect()">주민 바꾸기</button>
       <button class="sui-pill" onclick="shareCard()">📸 자랑하기</button>
     </div>
@@ -1441,7 +1461,7 @@ addEventListener('keydown', e => {
 function endGame() {                                             // 결과·랭킹 화면 (한 판 더 시트의 '결과·랭킹' 버튼)
   const s = state, c = s.c, score = lastResult.score, best = lastResult.best;
   const isNewBest = lastResult.isNewBest;
-  $('resTitle').textContent = isNewBest ? '🎉 신기록!' : '게임 오버';
+  $('resPol').classList.toggle('new', !!(isNewBest)); $('resTitle').textContent = isNewBest ? '신기록이에요!' : '오늘은 여기까지!';
   const spr = (isNewBest ? spritesFace.win[s.key] : spritesFace.hit[s.key]) || sprites[s.key];
   $('resultImg').src = spr && spr.toDataURL ? spr.toDataURL() : c.img;
   $('resQuote').textContent = '"' + c.lose + '"';
@@ -1882,5 +1902,6 @@ logEvent('session_start', { r: leaf.runs, ch: challenge ? 1 : 0 });
 buildGrid();                                                   // 오늘의 친구가 정해진 뒤 카드 체험 표시 갱신
 </script>
 <script src="../assets/bgm.js" data-pos="left:70px;top:8px" data-show-if="#pauseBtn:not([style*=block])"></script>
+<script src="../ui/somsom-ui.js"></script>
 </body>
 </html>
