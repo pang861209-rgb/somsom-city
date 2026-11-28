@@ -68,15 +68,15 @@
   function toast(a,total){
     if(!el){ el=document.createElement('div');
       el.style.cssText='position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;'
-        +'background:#2B2620;color:#EFE7D6;border-radius:16px;padding:9px 15px;font:700 13px "Apple SD Gothic Neo","Noto Sans KR",sans-serif;'
+        +'background:#FFFCF7;color:#2B2B2B;border:2px solid #2B2B2B;border-radius:16px;padding:9px 15px;font:700 15px "Poor Story","Gowun Dodum","Apple SD Gothic Neo",sans-serif;'
         +'box-shadow:0 12px 30px -14px rgba(0,0,0,.85);display:flex;align-items:center;gap:9px;white-space:nowrap;pointer-events:none;'
         +'transition:opacity .3s, top .25s;opacity:0;';
       document.body.appendChild(el); }
     const pct = total==null ? null : Math.min(100,Math.round(total/TARGET*100));
-    el.innerHTML='<span style="font-size:18px">🧺</span><span>마을 창고 <b style="color:#F2C14B">+'+a+'</b>'
+    el.innerHTML='<span style="font-size:18px">🧺</span><span>마을 창고 <b style="color:#E25D65">+'+a+'</b>'
       +(total==null?'':' · '+total.toLocaleString()+' / '+TARGET.toLocaleString()
-        +'<span style="display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:5px;overflow:hidden">'
-        +'<i style="display:block;height:100%;width:'+pct+'%;background:#F2C14B"></i></span>')+'</span>';
+        +'<span style="display:block;height:5px;border-radius:3px;background:#EFE7DA;margin-top:5px;overflow:hidden">'
+        +'<i style="display:block;height:100%;width:'+pct+'%;background:#FFDB6C"></i></span>')+'</span>';
     el.style.opacity='1'; place(); clearTimeout(hideT); clearInterval(placeT);
     placeT=setInterval(place, 200);                                    // 업적 알림이 뜨고 지는 동안 따라 움직인다
     hideT=setTimeout(()=>{ el.style.opacity='0'; clearInterval(placeT); },3600);

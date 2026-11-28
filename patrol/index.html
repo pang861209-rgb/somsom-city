@@ -3,34 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#3B2F28">
+<meta name="theme-color" content="#FBF6EE">
 <title>솜솜시티: 주민 원정</title>
 <meta name="description" content="솜솜시티 주민 여섯이 골목을 지키는 3분 원정. 기술을 고르고 진화시키고, 주민마다 레벨을 올려요.">
 <script src="../village.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poor+Story&family=Gowun+Dodum&display=swap">
 <style>
 :root{--ink:#2B2118;--paper:#FFF8EC;--accent:#E0663F;--gold:#F2B33D}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;background:#3B2F28;color:var(--ink);font-family:"Gowun Dodum",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{height:100%;margin:0;background:#3B2F28;color:var(--ink);font-family:"Poor Story","Gowun Dodum",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .hidden{display:none!important}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px 16px;background:rgba(43,33,24,.78);z-index:5;overflow-y:auto}
 .card{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:18px 16px;max-width:380px;width:100%;box-shadow:0 6px 0 var(--ink)}
 .tag{display:inline-block;font-size:12px;border:2px solid var(--ink);border-radius:99px;padding:2px 10px;background:#FFE08A}
-h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:40px;margin:8px 0 2px;letter-spacing:-1px;text-align:center}
+h1{font-family:"Poor Story",sans-serif;font-weight:400;font-size:40px;margin:8px 0 2px;letter-spacing:-1px;text-align:center}
 .sub{font-size:14px;margin:0 0 12px;text-align:center}
 #sSkills .card{max-height:calc(100vh - 40px);overflow-y:auto}
-#sSkills h2{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:26px;margin:0;text-align:center}
+#sSkills h2{font-family:"Poor Story",sans-serif;font-weight:400;font-size:26px;margin:0;text-align:center}
 .skTop{display:flex;align-items:center;gap:10px;margin-bottom:8px}.skTop img{width:64px;height:64px;object-fit:contain}
 .skTop .bar{height:9px;border:2px solid var(--ink);border-radius:99px;background:#eee;overflow:hidden;margin-top:4px}.skTop .bar i{display:block;height:100%;background:#7BC86C}
 .ul{display:flex;flex-direction:column;gap:6px}
 .ulr{display:flex;gap:8px;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:6px 8px;background:#fff;font-size:13px}
 .ulr.off{opacity:.5;background:#F2ECE0}
-.ulr .lvb{flex:none;font-family:"Black Han Sans",sans-serif;font-size:13px;background:var(--ink);color:var(--paper);border-radius:8px;padding:1px 6px}
+.ulr .lvb{flex:none;font-family:"Poor Story",sans-serif;font-size:13px;background:var(--ink);color:var(--paper);border-radius:8px;padding:1px 6px}
 .ulr .ics{display:flex;gap:2px;flex:none}.ulr .ics img{width:30px;height:30px;border:1.5px solid var(--ink);border-radius:8px;background:#fff}
-.btn{font-family:"Black Han Sans",sans-serif;font-size:24px;border:3px solid var(--ink);background:var(--accent);color:#fff;border-radius:16px;padding:12px 0;width:100%;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.btn{font-family:"Poor Story",sans-serif;font-size:24px;border:3px solid var(--ink);background:var(--accent);color:#fff;border-radius:16px;padding:12px 0;width:100%;box-shadow:0 4px 0 var(--ink);cursor:pointer}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn.sm{font-size:15px;padding:8px 0;background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 .row{display:flex;gap:8px;margin-top:8px}
@@ -38,7 +38,7 @@ h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:40px;margin
 #hud{position:fixed;left:0;right:0;top:0;pointer-events:none;z-index:3;padding:calc(env(safe-area-inset-top) + 8px) 10px 0}
 #xpbar{height:12px;border:2.5px solid var(--ink);border-radius:99px;background:rgba(255,248,236,.9);overflow:hidden;max-width:520px;margin:0 auto}
 #xpbar i{display:block;height:100%;background:linear-gradient(90deg,#9BE07F,#5FB84C);width:0}
-#hudrow{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:6px auto 0;font-family:"Black Han Sans",sans-serif;color:var(--paper);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke}
+#hudrow{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:6px auto 0;font-family:"Poor Story",sans-serif;color:var(--paper);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke}
 #lvl{font-size:22px}
 #time{font-size:28px}
 #time.boss{color:#FFB3A8}
@@ -47,15 +47,15 @@ h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:40px;margin
 #skills span{font-size:11px;background:rgba(255,248,236,.92);border:2px solid var(--ink);border-radius:8px;padding:1px 6px}
 #skills span.evo{background:#FFE08A}
 #up{z-index:6}
-#up h2{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:38px;color:#FFE08A;-webkit-text-stroke:2px var(--ink);paint-order:stroke;margin:0 0 4px;text-align:center}
+#up h2{font-family:"Poor Story",sans-serif;font-weight:400;font-size:38px;color:#FFE08A;-webkit-text-stroke:2px var(--ink);paint-order:stroke;margin:0 0 4px;text-align:center}
 #up .lvtxt{color:var(--paper);text-align:center;margin-bottom:12px;font-size:14px}
 .cards{display:flex;flex-direction:column;gap:10px;max-width:380px;width:100%}
 .opt{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:12px 14px;box-shadow:0 4px 0 var(--ink);cursor:pointer;text-align:left;animation:pop .28s ease-out both}
 .opt:nth-child(2){animation-delay:.06s}.opt:nth-child(3){animation-delay:.12s}
 @keyframes pop{from{transform:translateY(16px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 .opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.opt .t{display:flex;align-items:center;gap:8px;font-family:"Black Han Sans",sans-serif;font-size:19px}
-.opt .chip{font-size:11px;font-family:"Gowun Dodum",sans-serif;font-weight:700;border:2px solid var(--ink);border-radius:8px;padding:0 6px}
+.opt .t{display:flex;align-items:center;gap:8px;font-family:"Poor Story",sans-serif;font-size:19px}
+.opt .chip{font-size:11px;font-family:"Poor Story","Gowun Dodum",sans-serif;font-weight:700;border:2px solid var(--ink);border-radius:8px;padding:0 6px}
 .opt .chip.new{background:#9BE07F}
 .opt .chip.up{background:#fff}
 .opt .chip.evo{background:#FFE08A}
@@ -103,124 +103,124 @@ h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:40px;margin
 #chest .got{display:flex;flex-direction:column;gap:8px;width:100%;max-width:380px;margin-top:12px}
 #chest .gotc{display:flex;gap:10px;align-items:center;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;animation:pop .3s ease-out both}
 #chest .gotc img{width:44px;height:44px}
-#chest .gotc b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:17px}
-#chest h2{position:relative;z-index:2;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:34px;color:#FFE08A;-webkit-text-stroke:2px var(--ink);paint-order:stroke;margin:0 0 6px;text-align:center}
+#chest .gotc b{font-family:"Poor Story",sans-serif;font-weight:400;font-size:17px}
+#chest h2{position:relative;z-index:2;font-family:"Poor Story",sans-serif;font-weight:400;font-size:34px;color:#FFE08A;-webkit-text-stroke:2px var(--ink);paint-order:stroke;margin:0 0 6px;text-align:center}
 .screen>:first-child{margin-top:auto!important}.screen>:last-child{margin-bottom:auto!important}
-#res .big{font-family:"Black Han Sans",sans-serif;font-size:44px;text-align:center;line-height:1.1}
+#res .big{font-family:"Poor Story",sans-serif;font-size:44px;text-align:center;line-height:1.1}
 #res .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 12px;text-align:center}
 #res .stats div{border:2px solid var(--ink);border-radius:12px;padding:6px 2px;font-size:12px;background:#fff}
-#res .stats b{display:block;font-family:"Black Han Sans",sans-serif;font-size:20px;font-weight:400}
+#res .stats b{display:block;font-family:"Poor Story",sans-serif;font-size:20px;font-weight:400}
 #res .hxp{border:2.5px solid var(--ink);border-radius:14px;padding:10px;background:#fff;margin-bottom:12px}
 #res .hxp .bar{height:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#eee;margin:6px 0}
 #res .hxp .bar i{display:block;height:100%;background:#7BC86C;width:0;transition:width .9s ease-out}
 #res .unl{background:#FFE08A;border:2.5px solid var(--ink);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:14px;animation:pop .35s ease-out both}
-#res .unl b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:17px}
+#res .unl b{font-family:"Poor Story",sans-serif;font-weight:400;font-size:17px}
 
-.homeBtn{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:8px;z-index:8;background:rgba(43,38,32,.86);border:none;border-radius:13px;padding:6px 13px;font:700 13px "Gowun Dodum",sans-serif;color:#EFE7D6;text-decoration:none;box-shadow:0 4px 14px -6px rgba(0,0,0,.8)}
-#pauseBtn{position:fixed;top:calc(env(safe-area-inset-top) + 66px);right:10px;z-index:4;width:40px;height:40px;border-radius:12px;border:2.5px solid var(--ink);background:rgba(255,248,236,.92);font:700 15px "Black Han Sans",sans-serif;color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.homeBtn{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:8px;z-index:8;background:rgba(255,252,247,.86);border:none;border-radius:13px;padding:6px 13px;font:700 13px "Poor Story","Gowun Dodum",sans-serif;color:#2B2B2B;text-decoration:none;box-shadow:0 4px 14px -6px rgba(0,0,0,.8)}
+#pauseBtn{position:fixed;top:calc(env(safe-area-inset-top) + 66px);right:10px;z-index:4;width:40px;height:40px;border-radius:12px;border:2.5px solid var(--ink);background:rgba(255,248,236,.92);font:700 15px "Poor Story",sans-serif;color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 #pauseBtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 #res .score{text-align:center;font-size:13px;margin-top:2px}
-#res .score b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:34px;color:var(--accent);line-height:1.1}
+#res .score b{display:block;font-family:"Poor Story",sans-serif;font-weight:400;font-size:34px;color:var(--accent);line-height:1.1}
 #res .score .nb{display:inline-block;background:#FFE08A;border:2px solid var(--ink);border-radius:8px;padding:0 6px;font-size:12px;margin-left:4px}
 #rRival{font-size:13px;text-align:center;margin:4px 0 10px;min-height:18px}
 .ach{font-size:13px;background:#E6F4DE;border:2px solid var(--ink);border-radius:10px;padding:5px 9px;margin-top:6px}
 #board .card{max-height:calc(100vh - 40px);display:flex;flex-direction:column}
-#board h2{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:28px;margin:0 0 8px;text-align:center}
+#board h2{font-family:"Poor Story",sans-serif;font-weight:400;font-size:28px;margin:0 0 8px;text-align:center}
 .tabs{display:flex;gap:6px;margin-bottom:6px}.tabs .btn{font-size:14px;padding:6px 0}.tabs .btn.on{background:var(--ink);color:var(--paper)}
 #bNote{font-size:12px;opacity:.7;text-align:center;margin-bottom:6px}
 #bList{overflow-y:auto;flex:1;min-height:120px}
 .bRow{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1.5px dashed rgba(43,33,24,.25);font-size:15px}
-.bRow .rk{width:36px;font-family:"Black Han Sans",sans-serif}.bRow img{width:30px;height:30px;object-fit:contain}.bRow .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bRow .sc{font-family:"Black Han Sans",sans-serif}
+.bRow .rk{width:36px;font-family:"Poor Story",sans-serif}.bRow img{width:30px;height:30px;object-fit:contain}.bRow .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bRow .sc{font-family:"Poor Story",sans-serif}
 .bRow.top .rk{color:var(--accent)}.bRow.me{background:#FFF1C9;border-radius:8px}
 .bMsg{text-align:center;font-size:14px;padding:18px 6px;line-height:1.6}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 90px);transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--paper);border-radius:12px;padding:7px 14px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 
 /* ── 첫 화면 (허브와 같은 어두운 바탕 + 금색) ── */
-#sTitle{padding:0;background:#221E18;color:#EFE7D6;align-items:stretch}
+#sTitle{padding:0;background:#FBF6EE;color:#2B2B2B;align-items:stretch}
 #sTitle>.tWrap{width:min(470px,100%);margin:0 auto!important;min-height:100%;display:flex;flex-direction:column}
 .tHero{position:relative;height:clamp(200px,calc(100dvh - 520px),420px);flex:none;overflow:hidden;background:#C9A27E}
 .tHero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 74%;animation:kb 18s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.08) translateY(-1.5%)}}
-.tHero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,30,24,.35) 0%,rgba(34,30,24,0) 22%,rgba(34,30,24,0) 58%,rgba(34,30,24,.85) 88%,#221E18 100%)}
+.tHero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,246,238,.35) 0%,rgba(251,246,238,0) 22%,rgba(251,246,238,0) 58%,rgba(251,246,238,.85) 88%,#FBF6EE 100%)}
 .brand{position:absolute;left:18px;right:18px;bottom:12px;z-index:2}
-.brand .kick{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.18em;color:#FFF3D6;background:rgba(34,30,24,.55);border-radius:999px;padding:4px 10px}
-.brand h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:46px;line-height:1;margin:8px 0 0;text-align:left;color:#F2C14B;letter-spacing:-.01em;text-shadow:0 2px 0 #6B3E12,0 6px 18px rgba(20,12,4,.6)}
-.brand p{margin:6px 0 0;font-size:13px;font-weight:700;color:#FFF7E6;text-shadow:0 1px 6px rgba(40,22,6,.8)}
-.brand p b{color:#F2C14B}
+.brand .kick{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.18em;color:#FFF3D6;background:rgba(251,246,238,.55);border-radius:999px;padding:4px 10px}
+.brand h1{font-family:"Poor Story",sans-serif;font-weight:400;font-size:46px;line-height:1;margin:8px 0 0;text-align:left;color:#C98A14;letter-spacing:-.01em;text-shadow:0 2px 0 #6B3E12,0 6px 18px rgba(20,12,4,.6)}
+.brand p{margin:6px 0 0;font-size:13px;font-weight:700;color:#2B2B2B;text-shadow:0 1px 6px rgba(40,22,6,.8)}
+.brand p b{color:#C98A14}
 .tBody{flex:1;display:flex;flex-direction:column;padding:6px 16px calc(env(safe-area-inset-bottom) + 16px)}
-.secT{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#A9A08C;margin:2px 2px 7px}
+.secT{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#6E6862;margin:2px 2px 7px}
 .heroes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.hero{--hc:#F2C14B;position:relative;border-radius:16px;background:#302A23;border:1.5px solid rgba(255,255,255,.08);padding:6px 6px 8px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.hero{--hc:#C98A14;position:relative;border-radius:16px;background:#FFFFFF;border:1.5px solid rgba(43,43,43,.08);padding:6px 6px 8px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
 .hero:active{transform:scale(.96)}
 .hero .stg{position:relative;height:56px;display:flex;align-items:flex-end;justify-content:center}
 .hero .stg::before{content:"";position:absolute;left:50%;bottom:2px;width:50px;height:50px;margin-left:-25px;border-radius:50%;background:var(--hc);opacity:.22}
 .hero img{position:relative;max-width:88%;height:54px;object-fit:contain;object-position:50% 100%}
-.hero .nm{font-family:"Black Han Sans",sans-serif;font-size:15px;margin-top:3px;line-height:1.15;color:#EFE7D6}
-.hero .lv{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:700;color:#CFC5B0;background:rgba(255,255,255,.07);border-radius:999px;padding:1px 8px}
-.hero .lv.max{color:#2B2118;background:#F2C14B}
-.hero .bar{height:4px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 8px 0}
-.hero .bar i{display:block;height:100%;background:linear-gradient(90deg,#E59A34,#F2C14B)}
-.hero.sel{border-color:var(--hc);background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 26%,#302A23),#302A23 75%);box-shadow:0 8px 22px -10px var(--hc)}
+.hero .nm{font-family:"Poor Story",sans-serif;font-size:15px;margin-top:3px;line-height:1.15;color:#2B2B2B}
+.hero .lv{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:700;color:#4A4540;background:rgba(43,43,43,.07);border-radius:999px;padding:1px 8px}
+.hero .lv.max{color:#2B2118;background:#C98A14}
+.hero .bar{height:4px;border-radius:99px;background:rgba(43,43,43,.1);overflow:hidden;margin:6px 8px 0}
+.hero .bar i{display:block;height:100%;background:linear-gradient(90deg,#E59A34,#C98A14)}
+.hero.sel{border-color:var(--hc);background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 26%,#FFFFFF),#FFFFFF 75%);box-shadow:0 8px 22px -10px var(--hc)}
 .hero.sel .stg::before{opacity:.45}
 .hero.sel img{animation:hop 1.1s ease-in-out infinite}
 @keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-6px)}}
 .hero.sel::after{content:"";position:absolute;top:7px;right:7px;width:16px;height:16px;border-radius:50%;background:var(--hc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%232B2118' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
-.pickInfo{margin:10px 0;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(242,193,75,.18);font-size:12.5px;color:#CFC5B0;line-height:1.5}
+.pickInfo{margin:10px 0;padding:8px 12px;border-radius:14px;background:rgba(43,43,43,.05);border:1px solid rgba(242,193,75,.18);font-size:12.5px;color:#4A4540;line-height:1.5}
 .pickInfo .r1{display:flex;align-items:baseline;gap:8px}
-.pickInfo .r1 b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:17px;color:#EFE7D6}
-.pickInfo .r1 span{margin-left:auto;font-size:11.5px;color:#F2C14B;font-weight:700}
-.pickInfo .nx{margin-top:2px}.pickInfo .nx em{font-style:normal;color:#F2C14B;font-weight:700}
-#goBtn{font-family:"Black Han Sans",sans-serif;font-size:26px;letter-spacing:.04em;border:none;border-radius:18px;padding:14px 0;width:100%;color:#2B2118;background:linear-gradient(180deg,#F7D06A,#E59A34);box-shadow:0 5px 0 #8A5418,0 14px 28px -12px rgba(229,154,52,.8);cursor:pointer}
+.pickInfo .r1 b{font-family:"Poor Story",sans-serif;font-weight:400;font-size:17px;color:#2B2B2B}
+.pickInfo .r1 span{margin-left:auto;font-size:11.5px;color:#C98A14;font-weight:700}
+.pickInfo .nx{margin-top:2px}.pickInfo .nx em{font-style:normal;color:#C98A14;font-weight:700}
+#goBtn{font-family:"Poor Story",sans-serif;font-size:26px;letter-spacing:.04em;border:none;border-radius:18px;padding:14px 0;width:100%;color:#2B2118;background:linear-gradient(180deg,#F7D06A,#E59A34);box-shadow:0 5px 0 #8A5418,0 14px 28px -12px rgba(229,154,52,.8);cursor:pointer}
 #goBtn:active{transform:translateY(4px);box-shadow:0 1px 0 #8A5418}
 .tLinks{display:flex;gap:8px;margin-top:10px}
-.tLinks button{flex:1;font:700 13.5px "Gowun Dodum",sans-serif;color:#EFE7D6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 0;cursor:pointer}
-.tLinks button:active{background:rgba(255,255,255,.12)}
-#sTitle .note{color:#7E7768;opacity:1;margin-top:8px}
+.tLinks button{flex:1;font:700 13.5px "Poor Story","Gowun Dodum",sans-serif;color:#2B2B2B;background:rgba(43,43,43,.06);border:1px solid rgba(43,43,43,.1);border-radius:12px;padding:10px 0;cursor:pointer}
+.tLinks button:active{background:rgba(43,43,43,.12)}
+#sTitle .note{color:#A59E95;opacity:1;margin-top:8px}
 #dbgRow .btn{font-size:12px}
 @media (max-height:740px){ .tHero{height:clamp(170px,calc(100dvh - 440px),300px)} .tHero img{object-position:50% 50%} .brand h1{font-size:36px} .brand p{display:none} .hero .stg{height:46px} .hero img{height:45px} .hero .stg::before{width:42px;height:42px;margin-left:-21px} .hero .bar{display:none} .pickInfo{margin:8px 0;padding:6px 12px} #goBtn{padding:10px 0;font-size:23px} #sTitle .note{display:none} .tLinks button{padding:8px 0} }
 /* ── 나머지 화면도 허브 분위기로: 어두운 카드 + 금색 강조 ── */
-:root{--bg:#221E18;--bg2:#2B2620;--cd:#302A23;--ln:rgba(255,255,255,.09);--tx:#EFE7D6;--tx2:#CFC5B0;--mu:#A9A08C;--g1:#F2C14B;--g2:#E59A34}
-.screen{background:rgba(26,22,17,.84);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:var(--tx)}
-.card{background:linear-gradient(180deg,#352E26,#2B2620);border:1px solid rgba(242,193,75,.2);border-radius:22px;box-shadow:0 24px 50px -20px rgba(0,0,0,.9);color:var(--tx)}
+:root{--bg:#FBF6EE;--bg2:#FFFCF7;--cd:#FFFFFF;--ln:rgba(43,43,43,.09);--tx:#2B2B2B;--tx2:#4A4540;--mu:#6E6862;--g1:#C98A14;--g2:#E59A34}
+.screen{background:rgba(255,252,247,.94);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:var(--tx)}
+.card{background:#FBF6EE;border:1px solid rgba(242,193,75,.2);border-radius:22px;box-shadow:0 24px 50px -20px rgba(0,0,0,.9);color:var(--tx)}
 h1,.screen h2{color:var(--g1)}
 .btn{border:none;color:#2B2118;background:linear-gradient(180deg,#F7D06A,#E59A34);box-shadow:0 5px 0 #8A5418,0 14px 28px -12px rgba(229,154,52,.7);border-radius:18px}
 .btn:active{box-shadow:0 1px 0 #8A5418}
-.btn.sm{font:700 14px "Gowun Dodum",sans-serif;padding:10px 0;color:var(--tx);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:none;border-radius:12px}
-.btn.sm:active{background:rgba(255,255,255,.12);transform:none}
+.btn.sm{font:700 14px "Poor Story","Gowun Dodum",sans-serif;padding:10px 0;color:var(--tx);background:rgba(43,43,43,.06);border:1px solid rgba(43,43,43,.12);box-shadow:none;border-radius:12px}
+.btn.sm:active{background:rgba(43,43,43,.12);transform:none}
 .note{color:var(--mu);opacity:1}
 /* HUD */
-#xpbar{height:10px;border:1px solid rgba(255,255,255,.18);background:rgba(34,30,24,.72);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#xpbar{height:10px;border:1px solid rgba(43,43,43,.18);background:rgba(251,246,238,.72);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 #xpbar i{background:linear-gradient(90deg,#E59A34,#F7D06A)}
-#hudrow{color:#FFF7E6;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(34,30,24,.9),0 0 8px rgba(34,30,24,.6)}
-#lvl{color:var(--g1);background:rgba(34,30,24,.78);border-radius:999px;padding:1px 11px;font-size:18px;text-shadow:none}
-#kills{background:rgba(34,30,24,.72);border-radius:999px;padding:2px 10px;font-size:14px}
-#skills span{font:700 11px "Gowun Dodum",sans-serif;color:var(--tx);background:rgba(34,30,24,.78);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:2px 8px}
+#hudrow{color:#2B2B2B;-webkit-text-stroke:0;text-shadow:0 2px 0 rgba(251,246,238,.9),0 0 8px rgba(251,246,238,.6)}
+#lvl{color:var(--g1);background:rgba(251,246,238,.78);border-radius:999px;padding:1px 11px;font-size:18px;text-shadow:none}
+#kills{background:rgba(251,246,238,.72);border-radius:999px;padding:2px 10px;font-size:14px}
+#skills span{font:700 11px "Poor Story","Gowun Dodum",sans-serif;color:var(--tx);background:rgba(251,246,238,.78);border:1px solid rgba(43,43,43,.12);border-radius:999px;padding:2px 8px}
 #skills span.evo{color:#2B2118;background:var(--g1);border-color:var(--g1)}
-#pauseBtn{border:1px solid rgba(255,255,255,.15);background:rgba(34,30,24,.8);color:var(--g1);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#pauseBtn{border:1px solid rgba(43,43,43,.15);background:rgba(251,246,238,.8);color:var(--g1);box-shadow:0 4px 12px rgba(0,0,0,.4)}
 #pauseBtn:active{box-shadow:none}
 /* 레벨 업 카드 */
 #up h2{color:var(--g1);-webkit-text-stroke:0;text-shadow:0 3px 0 #6B3E12,0 0 26px rgba(242,193,75,.55)}
 #up .lvtxt{color:var(--tx2)}
-.opt{background:linear-gradient(180deg,#3A3229,#2E2822);border:1.5px solid rgba(255,255,255,.1);box-shadow:0 10px 24px -14px rgba(0,0,0,.9);color:var(--tx)}
+.opt{background:#FFFCF7;border:1.5px solid rgba(43,43,43,.1);box-shadow:0 10px 24px -14px rgba(0,0,0,.9);color:var(--tx)}
 .opt:active{box-shadow:none}
 .opt .ic{border:none;background:#F6EBD5;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
 .opt .d{color:var(--tx2)}
 .opt .chip{border:none;border-radius:999px;padding:1px 8px;color:#2B2118}
-.opt .chip.up{background:rgba(255,255,255,.14);color:var(--tx)}
+.opt .chip.up{background:rgba(43,43,43,.14);color:var(--tx)}
 .opt .chip.new{background:#8FD0FF}
 .opt .chip.evo{background:var(--g1)}
-.opt .pips i{border:none;background:rgba(255,255,255,.14);width:8px;height:8px}
+.opt .pips i{border:none;background:rgba(43,43,43,.14);width:8px;height:8px}
 .opt .pips i.on{background:var(--g1);box-shadow:0 0 6px rgba(242,193,75,.7)}
 .opt.new{border-color:#5BA8E8;box-shadow:0 0 0 1px #5BA8E8,0 10px 26px -12px rgba(91,168,232,.8)}.opt.new .ic{background:#DDEBFA}
 .opt.pas .ic{background:#E6F4DE}
-.opt.evo{background:linear-gradient(135deg,#4A3A1E,#3A2E1C);border-color:var(--g1);box-shadow:0 0 0 1px var(--g1),0 0 30px rgba(242,193,75,.55)}
+.opt.evo{background:#FFF1C9;border-color:var(--g1);box-shadow:0 0 0 1px var(--g1),0 0 30px rgba(242,193,75,.55)}
 .opt.evo .t{color:var(--g1)}
 .opt.evo .ic{background:#FFE7A6}
 .opt.evo::after,.opt.new::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent)}
 /* 보물 상자 */
 #chest h2{color:var(--g1);-webkit-text-stroke:0;text-shadow:0 3px 0 #6B3E12,0 0 26px rgba(242,193,75,.55)}
 #chest .slot{border:3px solid var(--g1);background:#F6EBD5;box-shadow:0 0 0 6px rgba(242,193,75,.18),0 0 30px rgba(242,193,75,.45)}
-#chest .gotc{background:linear-gradient(180deg,#3A3229,#2E2822);border:1px solid rgba(242,193,75,.3);color:var(--tx2)}
+#chest .gotc{background:#FFFCF7;border:1px solid rgba(242,193,75,.3);color:var(--tx2)}
 #chest .gotc img{background:#F6EBD5;border-radius:10px}
 #chest .gotc b{color:var(--tx)}
 #chOk{max-width:380px}
@@ -232,33 +232,33 @@ h1,.screen h2{color:var(--g1)}
 #res .score .nb{border:none;background:var(--g1);color:#2B2118;border-radius:999px;padding:1px 8px}
 #rRival{color:var(--tx2)}#rRival b{color:var(--g1)}
 #rNear{font-size:14px;text-align:center;margin:2px 0 0;font-weight:700;color:var(--tx)}#rNear b{color:var(--g1)}
-#res .stats div{border:1px solid var(--ln);background:rgba(255,255,255,.04);color:var(--mu)}
+#res .stats div{border:1px solid var(--ln);background:rgba(43,43,43,.04);color:var(--mu)}
 #res .stats b{color:var(--tx)}
-#res .hxp{border:1px solid var(--ln);background:rgba(255,255,255,.04)}
-#res .hxp .bar,.skTop .bar{border:none;background:rgba(255,255,255,.1);height:8px}
+#res .hxp{border:1px solid var(--ln);background:rgba(43,43,43,.04)}
+#res .hxp .bar,.skTop .bar{border:none;background:rgba(43,43,43,.1);height:8px}
 #res .hxp .bar i,.skTop .bar i{background:linear-gradient(90deg,#E59A34,#F7D06A)}
 #rGain{color:var(--g1);font-weight:700}#rNext{color:var(--mu)}
 #res .unl{border:1px solid var(--g1);background:rgba(242,193,75,.14);color:var(--tx2)}
 #res .unl b{color:var(--g1)}
 .ach{border:1px solid rgba(123,200,108,.45);background:rgba(123,200,108,.12);color:var(--tx2)}.ach b{color:#9BE07F}
 /* 순위 */
-.tabs .btn{font:700 13px "Gowun Dodum",sans-serif}
+.tabs .btn{font:700 13px "Poor Story","Gowun Dodum",sans-serif}
 .tabs .btn.on{background:var(--g1);color:#2B2118;border-color:var(--g1)}
 #bNote{color:var(--mu);opacity:1}
 .bRow{border-bottom:1px solid var(--ln)}.bRow .rk{color:var(--mu)}.bRow.top .rk{color:var(--g1)}.bRow .sc{color:var(--tx)}
 .bRow.me{background:rgba(242,193,75,.12)}
-.bRow img{background:rgba(255,255,255,.06);border-radius:50%}
+.bRow img{background:rgba(43,43,43,.06);border-radius:50%}
 /* 기술 보기 */
 #sSkills h2{color:var(--tx)}
 #skLv{color:var(--mu)}
-.ulr{border:1px solid var(--ln);background:rgba(255,255,255,.04);color:var(--tx2)}
+.ulr{border:1px solid var(--ln);background:rgba(43,43,43,.04);color:var(--tx2)}
 .ulr.off{opacity:.45;background:transparent}
 .ulr .lvb{background:var(--g1);color:#2B2118}
 .ulr .ics img{border:none;background:#F6EBD5}
-.skTop img{background:rgba(255,255,255,.05);border-radius:50%}
+.skTop img{background:rgba(43,43,43,.05);border-radius:50%}
 /* 멈춤 */
 #sPause .sub{color:var(--tx2)}
-#toast{background:#2B2620;color:var(--tx);border:1px solid rgba(242,193,75,.3)}
+#toast{background:#FFFCF7;color:var(--tx);border:1px solid rgba(242,193,75,.3)}
 </style>
 <link rel="stylesheet" href="../ui/somsom-ui.css">   <!-- 솜솜 UI: 여섯 게임 공통 판 밖 모양 -->
 </head>
