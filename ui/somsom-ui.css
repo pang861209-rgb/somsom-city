@@ -167,7 +167,7 @@
 .sui-snap .sticker{position:absolute;left:-14px;bottom:-12px;height:76px !important;width:auto !important;min-width:0 !important;background:none !important;border:none !important;transform:rotate(6deg);filter:drop-shadow(0 2px 0 rgba(43,43,43,.2));}
 .sui-snap .sui-stamp{display:none;} .sui-snap.new .sui-stamp{display:flex;}
 .sui-snap::before{content:'';position:absolute;top:-10px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(2deg);background:rgba(255,219,108,.78);border:1.5px solid rgba(43,43,43,.25);}
-@media (max-height:700px){ .sui-snap{width:min(190px,52vw);padding:6px 6px 16px;} .sui-snap .sticker{height:56px !important;} }
+@media (max-height:700px){ .sui-snap{width:min(150px,42vw);padding:5px 5px 13px;margin-bottom:4px;} .sui-snap .sticker{height:46px !important;left:-10px;} .sui-snap::before{width:50px;height:14px;top:-7px;} }
 /* 방법 = 세 칸 그림 줄 (그림책 한 쪽) + 칸마다 한 줄 설명 */
 .sui-how{width:100%;margin:2px 0 8px;}
 .sui-how img{display:block;width:100%;height:auto;}
