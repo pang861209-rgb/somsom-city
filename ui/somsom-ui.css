@@ -175,3 +175,26 @@
 .sui-how .cap span{font-family:var(--sui-font);font-size:12.5px;font-weight:700;line-height:1.3;text-align:center;color:var(--sui-ink);}
 /* 빈 순위·빈 목록 — 빈 공책을 든 보늘 (여섯 게임 공통) */
 .sui-empty{display:block;height:108px;width:auto;margin:6px auto 2px;}
+
+/* ═══ 움직임 (2026-11-28) — 동화책이 살아 움직이듯, 짧고 부드럽게. 움직임 줄이기 설정이면 모두 끔 ═══ */
+@keyframes suiDrop{ 0%{opacity:0; transform:translateY(-38px) rotate(-11deg) scale(1.06);} 60%{opacity:1; transform:translateY(4px) rotate(-1.5deg);} 100%{transform:rotate(-2.5deg);} }
+@keyframes suiStamp{ 0%,55%{opacity:0; transform:rotate(-14deg) scale(2.2);} 75%{opacity:1; transform:rotate(-14deg) scale(.9);} 100%{opacity:1; transform:rotate(-14deg) scale(1);} }
+@keyframes suiPop{ 0%{opacity:0; transform:translateY(14px) scale(.96);} 100%{opacity:1; transform:none;} }
+@keyframes suiSway{ 0%,100%{transform:rotate(-1.2deg);} 50%{transform:rotate(.6deg);} }
+@keyframes suiBob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-3px);} }
+@keyframes suiBreath{ 0%,100%{transform:scaleY(1);} 50%{transform:scaleY(1.025);} }
+@keyframes suiTea{ 0%,100%{transform:rotate(0);} 30%{transform:rotate(-4deg);} 60%{transform:rotate(3deg);} }
+@keyframes suiTape{ 0%{opacity:0; transform:translateX(-50%) rotate(-3deg) scaleX(.2);} 100%{opacity:1; transform:translateX(-50%) rotate(-3deg) scaleX(1);} }
+@media (prefers-reduced-motion:no-preference){
+  .sui-snap{ animation:suiDrop .6s cubic-bezier(.2,.9,.3,1.15) both; }
+  .sui-snap.new .sui-stamp{ animation:suiStamp .9s ease-out both; }
+  .sui-snap .sticker{ animation:suiBob 2.6s ease-in-out .7s infinite; }
+  .sui-note{ animation:suiPop .32s ease-out both; }
+  .sui-note::before{ animation:suiTape .35s ease-out .12s both; }
+  .sui-tea{ animation:suiTea 2.8s ease-in-out infinite; transform-origin:50% 90%; }
+  .sui-cta.sui-post:not(:active){ animation:suiSway 3.4s ease-in-out infinite; transform-origin:30% 120%; }
+  .sui-prop img{ animation:suiBob 3s ease-in-out infinite; }
+  .sui-prop:nth-child(2) img{ animation-delay:-.8s; } .sui-prop:nth-child(3) img{ animation-delay:-1.6s; } .sui-prop:nth-child(4) img{ animation-delay:-2.3s; }
+  .sui-empty{ animation:suiBob 3.2s ease-in-out infinite; }
+  .sui-how img{ animation:suiPop .4s ease-out both; }
+}
