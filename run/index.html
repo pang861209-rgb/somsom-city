@@ -504,6 +504,7 @@ let S=null, raf=null, curKey='kkito';
 // 하늘에서 떨어지는 은행은 그림자로 먼저 알려 준다.
 let LW=90, PY=620, SPR=1;
 const VIMG={}; function vimg(n){ if(!VIMG[n]){ const im=new Image(); im.src='../assets/run/'+n+'.png'; VIMG[n]=im; } return VIMG[n]; }
+const ICI={}; function ic(n){ if(!ICI[n]){ const i=new Image(); i.src='../assets/sb/ic/'+n+'.png'; ICI[n]=i; } return ICI[n]; }   // 여섯 게임 공통 손그림 아이콘
 const roadImg=new Image(); roadImg.src='../assets/run/road_v.webp';   // 위에서 본 은행나무 골목 (위아래로 뒤집어 이어 붙여 이음매 없이 반복)
 const OB={ pile:{low:1,img:'o_pile',w:.95}, puddle:{low:1,img:'o_puddle',w:1}, banana:{low:1,img:'o_banana',w:.75},
   boxes:{img:'o_boxes',w:.9}, bag:{img:'o_bag',w:.72}, cone:{img:'o_cone',w:.62}, pot:{img:'o_pot',w:.66}, bike:{img:'o_bike',w:1} };
@@ -557,7 +558,7 @@ function spawnRow(s){
 }
 function hurt(s, o){
   if(s.inv>0) return;
-  if(s.shield>0){ s.shield--; s.inv=1.2; sfx('hit'); s.shake=.25; s.floats.push({x:s.x,y:PY-80,txt:'🛡 휴, 막았다!',col:'#3a7a5a',life:1.1}); return; }
+  if(s.shield>0){ s.shield--; s.inv=1.2; sfx('hit'); s.shake=.25; s.floats.push({x:s.x,y:PY-80,txt:'휴, 막았다!',col:'#3a7a5a',life:1.1}); return; }
   s.over=true; s.overAt=performance.now(); s.hitstop=.12; s.shake=.5; sfx('hit');
   if(navigator.vibrate) try{ navigator.vibrate(60); }catch(e){}
 }
@@ -671,12 +672,12 @@ function draw(s,now,score){
   const top=12+(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0);
   ctx.textAlign='center'; ctx.font='700 30px "Poor Story",sans-serif'; ctx.lineWidth=5; ctx.strokeStyle='#FFFCF7';
   ctx.strokeText(score+' m',W/2,top+28); ctx.fillStyle='#2B2B2B'; ctx.fillText(score+' m',W/2,top+28);
-  ctx.font='700 16px "Poor Story",sans-serif'; ctx.textAlign='right'; ctx.strokeText('🌰 '+s.coins,W-14,top+70); ctx.fillText('🌰 '+s.coins,W-14,top+70);
+  ctx.font='700 16px "Poor Story",sans-serif'; ctx.textAlign='right'; ctx.strokeText(''+s.coins,W-14,top+70); ctx.fillText(''+s.coins,W-14,top+70); { const a=ic('acorn'), tw=ctx.measureText(''+s.coins).width; if(a.complete&&a.naturalWidth) ctx.drawImage(a,W-14-tw-24,top+58,22,22); }
   if(s.best>0 && !s.recordShown){ const k=Math.min(1,score/s.best), bw=W*.42, bx=W/2-bw/2, by=top+40;
     ctx.fillStyle='#EFE7DA'; ctx.fillRect(bx,by,bw,7); ctx.fillStyle=k>.8?'#F6858B':'#FFDB6C'; ctx.fillRect(bx,by,bw*k,7); ctx.strokeStyle='#2B2B2B'; ctx.lineWidth=1.5; ctx.strokeRect(bx,by,bw,7);
     if(k>.8){ ctx.textAlign='center'; ctx.font='700 13px "Poor Story",sans-serif'; ctx.fillStyle='#E25D65'; ctx.fillText('신기록까지 '+(s.best-score+1)+' m',W/2,by+22); } }
   if(s.combo>=2){ ctx.textAlign='center'; ctx.font='700 17px "Poor Story",sans-serif'; ctx.lineWidth=4; ctx.strokeStyle='#FFFCF7'; ctx.strokeText(s.combo+' 콤보!',W/2,top+88); ctx.fillStyle='#8B6BB9'; ctx.fillText(s.combo+' 콤보!',W/2,top+88); }
-  if(s.shield>0){ ctx.textAlign='right'; ctx.font='700 14px "Poor Story",sans-serif'; ctx.lineWidth=4; ctx.strokeStyle='#FFFCF7'; ctx.strokeText('🛡 보호막',W-14,top+94); ctx.fillStyle='#3a7a5a'; ctx.fillText('🛡 보호막',W-14,top+94); }
+  if(s.shield>0){ ctx.textAlign='right'; ctx.font='700 14px "Poor Story",sans-serif'; ctx.lineWidth=4; ctx.strokeStyle='#FFFCF7'; ctx.strokeText('보호막',W-14,top+98); ctx.fillStyle='#3a7a5a'; ctx.fillText('보호막',W-14,top+98); { const sh=ic('shield'), tw=ctx.measureText('보호막').width; if(sh.complete&&sh.naturalWidth) ctx.drawImage(sh,W-14-tw-22,top+85,20,20); } }
   if(s.introT>0){ ctx.globalAlpha=Math.min(1,s.introT/.4); ctx.textAlign='center'; ctx.font='700 20px "Poor Story",sans-serif'; ctx.lineWidth=5; ctx.strokeStyle='#FFFCF7';
     ctx.strokeText(s.c.intro,W/2,H*.42); ctx.fillStyle='#2B2B2B'; ctx.fillText(s.c.intro,W/2,H*.42);
     ctx.font='700 15px "Poor Story",sans-serif'; const tip=s.time<3?'좌우로 밀어 줄 바꾸기 · 위로 밀거나 가운데 톡 = 점프':''; ctx.strokeText(tip,W/2,H*.42+28); ctx.fillStyle='#6E6862'; ctx.fillText(tip,W/2,H*.42+28); ctx.globalAlpha=1; }
