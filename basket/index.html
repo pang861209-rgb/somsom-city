@@ -1311,7 +1311,7 @@ $('recBtn').addEventListener('click',()=>{ ac(); SFX.tap();
     `<div>최대 연쇄<b>${SAVE.maxChain||0}</b></div><div>당근 케이크 파티<b>${SAVE.cakes||0}</b></div>`;
   $('recList').innerHTML=SAVE.recs.length?SAVE.recs.map((r,i)=>{ const d=new Date(r.d);
     return `<div class="rr"><span>${i+1}</span><img src="${fsrc(r.lv)}" alt=""><span>${r.s.toLocaleString()}점</span><span class="d">${CH[r.c]?CH[r.c].n:''} · ${d.getMonth()+1}/${d.getDate()}</span></div>`; }).join('')
-    :'<div class="sub">아직 기록이 없어요.</div>';
+    :'<img class="sui-empty" src="../assets/sb/empty.webp" alt=""><div class="sub">아직 기록이 없어요.</div>';
   show('rec'); });
 $('recClose').addEventListener('click',()=>{ SFX.tap(); show('title'); });
 $('pauseBtn').addEventListener('click',e=>{ e.stopPropagation(); if(G.state!=='play')return; G.state='pause'; $('pauseGoals').innerHTML=`<div style="background:var(--cream);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;">${goalsHTML()}</div>`; show('pause'); });
@@ -1355,7 +1355,7 @@ async function openBoard(range,from){
   try{ rows=withMine(await fetchBoard(want)); }
   catch(e){ if(want===boardRange)list.innerHTML='<div class="bMsg">지금은 순위를 못 불러왔어요.<br>잠시 뒤 다시 열어 보세요.</div>'; return; }
   if(want!==boardRange)return;
-  if(!rows.length){ list.innerHTML=`<div class="bMsg">${want==='week'?'이번 주':'아직'} 기록이 없어요.<br><b>첫 번째가 되어 보세요.</b></div>`; return; }
+  if(!rows.length){ list.innerHTML=`<img class="sui-empty" src="../assets/sb/empty.webp" alt=""><div class="bMsg">${want==='week'?'이번 주':'아직'} 기록이 없어요.<br><b>첫 번째가 되어 보세요.</b></div>`; return; }
   list.innerHTML=rows.slice(0,50).map((r,i)=>`<div class="bRow${r.n===me?' me':''}${i<3?' top':''}"><span class="rk">${i<3?['1위','2위','3위'][i]:(i+1)+'위'}</span>`+
     (CH[r.c]?`<img src="${csrc(r.c)}" alt="${CH[r.c].n}">`:'<img alt="">')+`<span class="nm">${escH(r.n)}</span><span class="sc">${r.s.toLocaleString()}</span></div>`).join('')+
     (me?'':'<div class="bMsg">솜솜시티 첫 화면에서 <b>이름을 정하면</b> 내 점수도 순위에 올라가요.</div>');

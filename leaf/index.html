@@ -1360,7 +1360,7 @@ const ui = {
     box.innerHTML = '<div class="sub" style="padding:20px;">불러오는 중...</div>';
     if (!list) list = await lbGet();
     if (list === null) { box.innerHTML = '<div class="sub" style="padding:20px;">순위 서버에 연결할 수 없어요 😢</div>'; return; }
-    if (!list.length) { box.innerHTML = '<div class="sub" style="padding:20px;">아직 기록이 없어요. 1호 주민이 되어보세요!</div>'; return; }
+    if (!list.length) { box.innerHTML = '<img class="sui-empty" src="../assets/sb/empty.webp" alt=""><div class="sub" style="padding:4px 20px 20px;">아직 기록이 없어요. 1호 주민이 되어보세요!</div>'; return; }
     box.innerHTML = '';
     list.slice(0, 10).forEach((e, i) => {
       const c = CHARS[e.c] || CHARS.kkito;

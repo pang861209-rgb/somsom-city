@@ -555,7 +555,7 @@ async function renderWeekly(){
   const me=localStorage.getItem('somsom_name')||'';
   const live=per.filter(p=>Object.keys(p.best).length).length;
   document.getElementById('wkNote').textContent=rows.length?('최근 7일 · '+(live*100)+'점 만점'):'';
-  if(!rows.length){ list.innerHTML='<div class="emptyRow">이번 주 기록이 아직 없어요.</div>'; return; }
+  if(!rows.length){ list.innerHTML='<img class="sui-empty" src="assets/sb/empty.webp" alt=""><div class="emptyRow">이번 주 기록이 아직 없어요.</div>'; return; }
   list.innerHTML='';
   rows.forEach((r,i)=>{
     const d=document.createElement('div'); d.className='wkRow'+(r.n===me?' me':'');

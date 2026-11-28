@@ -561,7 +561,7 @@ async function openBoard(range){
     if(want !== boardRange) return;                  // 그사이 다른 탭을 눌렀다
     const all = Object.entries(b).map(([n,s])=>({n,s})).sort((x,y)=>y.s-x.s);
     const rows = all.slice(0, 20), mi = all.findIndex(r => r.n === me);
-    if(!rows.length){ list.innerHTML = '<div class="rk">' + (want === 'today' ? '오늘' : want === 'week' ? '이번 주' : '아직') + ' 기록이 없어요. 첫 번째가 되어 보세요.</div>'; return; }
+    if(!rows.length){ list.innerHTML = '<img class="sui-empty" src="../assets/sb/empty.webp" alt=""><div class="rk">' + (want === 'today' ? '오늘' : want === 'week' ? '이번 주' : '아직') + ' 기록이 없어요. 첫 번째가 되어 보세요.</div>'; return; }
     const row = (r,i) => '<div class="rk'+(r.n===me?' me':'')+'"><span class="n">'+(i+1)+'위</span><span class="nm">'+esc(r.n)+'</span><span class="s">'+r.s.toLocaleString()+'</span></div>';
     list.innerHTML = rows.map(row).join('') + (mi >= 20 ? '<div class="rk" style="background:none;justify-content:center;color:#8A7458;">…</div>' + row(all[mi], mi) : '');
   }catch(e){

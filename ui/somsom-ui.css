@@ -173,3 +173,5 @@
 .sui-how img{display:block;width:100%;height:auto;}
 .sui-how .cap{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px;}
 .sui-how .cap span{font-family:var(--sui-font);font-size:12.5px;font-weight:700;line-height:1.3;text-align:center;color:var(--sui-ink);}
+/* 빈 순위·빈 목록 — 빈 공책을 든 보늘 (여섯 게임 공통) */
+.sui-empty{display:block;height:108px;width:auto;margin:6px auto 2px;}
