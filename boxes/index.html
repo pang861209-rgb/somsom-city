@@ -93,6 +93,10 @@
 <link rel="stylesheet" href="../ui/somsom-ui.css">   <!-- 솜솜 UI: 여섯 게임 공통 판 밖 모양 -->
 <style id="sbTitle">/* 동화책 장면: 첫 화면 아래 = 허브와 같은 바닥, 표지판·물건이 그 위에 선다 */ #btnMute:not(#_a):not(#_b):not(#_c){background:url(../assets/sb/radio.webp) center 0/auto 36px no-repeat !important;border:none !important;box-shadow:none !important;min-height:0 !important;height:64px !important;width:58px !important;padding:38px 0 0 !important;font-size:14px !important;transform:none !important;} #titleBottom{background:#E6D7C1 !important;border-top:2px solid #8A7A66 !important;box-shadow:none !important;}  #pauseSheet .hd{flex-direction:column;align-items:center;gap:2px;} #pauseSheet .hd .t{font-size:26px;}
  @media (max-height:720px){ #titleBottom .sui-prop img{height:30px;} #titleHint{display:none;} #titleBottom{gap:4px !important;padding-top:6px !important;} #btnMute:not(#_a):not(#_b):not(#_c){height:56px !important;padding-top:32px !important;background-size:auto 30px !important;} }
+ #titleBg{top:0 !important;height:calc((100% - 196px) / 0.79) !important;object-position:center top !important;} /* 그림의 깔개 끝 = 아래 바닥 시작 (회색 빈 바닥은 바닥 뒤로) */
+ #titleLogo{color:#2B2B2B !important;text-shadow:0 0 3px #FBF6EE,0 0 3px #FBF6EE,0 0 6px #FBF6EE,0 0 10px #FBF6EE !important;}
+ #btnMute:not(#_a):not(#_b):not(#_c){background:#FFFCF7 !important;border:2px solid #2B2B2B !important;border-radius:999px !important;width:auto !important;height:auto !important;min-height:30px !important;padding:2px 10px !important;font-size:15px !important;align-self:flex-end;margin-bottom:2px;}
+ #pauseBtn{top:calc(10px + env(safe-area-inset-top)) !important;right:10px !important;}
 </style>
 </head>
 <body>
@@ -154,10 +158,11 @@
 </div></div>
 
 <div id="pauseSheet" class="sheetWrap"><div class="sheet sui-note"><img class="sui-tea" src="../assets/sb/tea.webp" alt="">
-  <div class="hd"><span class="t">잠깐 쉬는 중</span><span class="c">놓은 자리는 그대로 저장돼요</span></div>
+  <div class="hd"><span class="t">잠깐 쉬는 중</span><span class="c">기록은 그대로 있어요</span></div>
   <button class="sui-cta big" id="btnResume">이어하기</button>
-  <button class="sui-pill sui-paper ghost" id="btnQuit">처음으로 · 나중에 이어하기</button>
+  <button class="sui-pill sui-paper ghost" id="pauseSnd">🔊 소리 켬</button>
   <button class="sui-pill sui-paper ghost" id="btnGiveUp">여기서 끝내기</button>
+  <button class="sui-pill sui-paper ghost sui-sm" id="btnQuit">나중에 이어하기</button>
 </div></div>
 
 <script src="core.js"></script>
@@ -178,7 +183,7 @@ let SAVE = load(KEY, { best:0, plays:0 });
 const img = src => { const i = new Image(); i.src = src; return i; };
 const IT = {}, FACE = {};
 for(const k of OW){ IT[k] = img('../assets/boxes/it_'+k+'.png'); FACE[k] = img('../assets/sd_'+k+'_win_t.png'); }
-const WALL = img('../assets/boxes/wall.jpg');
+const BENCH = img('../assets/boxes/bench.webp');
 
 // ── 소리 ── (다른 게임과 같은 음소거 키)
 let AC = null, muted = load('somsom_muted', 0) === 1 || localStorage.getItem('somsom_muted') === '1';
@@ -362,7 +367,7 @@ function drawCards(t){
   ctx.save(); ctx.textBaseline = 'middle';
   for(let i=0;i<cs.length;i++){ const c = cs[i], k = held[i];
     if(!k){ rr(c.x, c.y, c.w, c.h, 12); ctx.setLineDash([4,4]); ctx.strokeStyle = 'rgba(59,42,28,.3)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(59,42,28,.4)'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(59,42,28,.4)'; ctx.font = '800 11px "Poor Story",sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('짐 주인 보너스로 카드', c.x + c.w/2, c.y + c.h/2, c.w - 10); continue; }
     const usable = g.canUse(k), glow = (g.stuck && g.rescues(k)) || pickCard === k;
     const pop = cardPop[k] > 0 ? 1 + 0.12*Math.sin(cardPop[k]*20) : 1;
@@ -371,8 +376,8 @@ function drawCards(t){
     ctx.lineWidth = glow ? 3 : 2; ctx.strokeStyle = glow ? 'rgba(217,84,47,' + (0.6 + 0.4*Math.sin(t*8)) + ')' : shade(COL[k], 0.65); ctx.stroke();
     const im = FACE[k]; if(im.complete && im.naturalWidth){ const h = c.h - 6, w = h*im.naturalWidth/im.naturalHeight; ctx.drawImage(im, c.x + 4, c.y + 3, w, h); }
     ctx.fillStyle = '#2B1A08'; ctx.textAlign = 'left';
-    ctx.font = '900 12.5px sans-serif'; ctx.fillText(C.CARD[k].n, c.x + c.h + 2, c.y + c.h/2 - 7, c.w - c.h - 6);
-    ctx.font = '800 10px sans-serif'; ctx.fillStyle = 'rgba(43,26,8,.7)'; ctx.fillText(NAME[k] + ' 카드', c.x + c.h + 2, c.y + c.h/2 + 8, c.w - c.h - 6);
+    ctx.font = '900 12.5px "Poor Story",sans-serif'; ctx.fillText(C.CARD[k].n, c.x + c.h + 2, c.y + c.h/2 - 7, c.w - c.h - 6);
+    ctx.font = '800 10px "Poor Story",sans-serif'; ctx.fillStyle = 'rgba(43,26,8,.7)'; ctx.fillText(NAME[k] + ' 카드', c.x + c.h + 2, c.y + c.h/2 + 8, c.w - c.h - 6);
     ctx.restore();
   }
   ctx.restore();
@@ -381,9 +386,9 @@ function drawCards(t){
     ctx.save(); ctx.fillStyle = 'rgba(43,33,24,.82)'; rr(BX + 14, BY + S*0.32, S - 28, S*0.36, 16); ctx.fill();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#FFF3DC';
     ctx.font = "900 22px 'Black Han Sans',sans-serif"; ctx.fillText('막혔어요!', W/2, BY + S*0.40);
-    ctx.font = '800 13px sans-serif'; ctx.fillText('아래 친구 카드로 살려 보세요', W/2, BY + S*0.48);
+    ctx.font = '800 13px "Poor Story",sans-serif'; ctx.fillText('아래 친구 카드로 살려 보세요', W/2, BY + S*0.48);
     rr(W/2 - 56, BY + S*0.56, 112, 30, 15); ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fill();
-    ctx.fillStyle = '#EFE7D6'; ctx.font = '800 12.5px sans-serif'; ctx.fillText('여기서 끝내기', W/2, BY + S*0.56 + 15);
+    ctx.fillStyle = '#EFE7D6'; ctx.font = '800 12.5px "Poor Story",sans-serif'; ctx.fillText('여기서 끝내기', W/2, BY + S*0.56 + 15);
     ctx.restore();
   }
 }
@@ -579,28 +584,31 @@ function drawCell(x, y, sz, ownerIdx, alpha, scale){
 }
 function drawPiece(p, x, y, sz, alpha){ for(const [r,c] of p.s.cells) drawCell(x + c*sz, y + r*sz, sz, p.owner, alpha); }
 function drawBg(){
-  ctx.fillStyle = '#F4E7D0'; ctx.fillRect(0,0,W,H);
-  if(WALL.complete && WALL.naturalWidth){
-    const s = Math.max(W/WALL.naturalWidth, H/WALL.naturalHeight), w = WALL.naturalWidth*s, h = WALL.naturalHeight*s;
-    ctx.drawImage(WALL, (W-w)/2, 0, w, h);
+  // 허브와 같은 벽 + 아래는 상자를 올려 두는 나무 작업대 (선반 칸 아래 조각 칸 자리)
+  ctx.fillStyle = '#F3EBDD'; ctx.fillRect(0,0,W,H);
+  if(BENCH.complete && BENCH.naturalWidth){
+    // 작업대 윗면 테두리(그림 높이의 약 14%)가 조각 칸 바로 위에 오게: 폭 기준으로 놓고 아래로 넘치면 잘린다
+    const w = W*1.12, h = w*BENCH.naturalHeight/BENCH.naturalWidth, y = TY - 14 - h*0.14;
+    ctx.fillStyle = '#E6D7C1'; ctx.fillRect(0, y + h*0.8, W, H); ctx.fillStyle = '#8A7A66'; ctx.fillRect(0, y + h*0.8, W, 2);   // 작업대 다리 사이로 보이는 바닥
+    ctx.drawImage(BENCH, (W-w)/2, y, w, h);
   }
 }
 function drawHud(){
-  ctx.fillStyle = 'rgba(255,248,236,.93)'; ctx.fillRect(0,0,W,HUD);
-  ctx.fillStyle = 'rgba(59,42,28,.12)'; ctx.fillRect(0,HUD-1,W,1);
+  ctx.fillStyle = '#FFFCF7'; ctx.fillRect(0,0,W,HUD);
+  ctx.fillStyle = '#2B2B2B'; ctx.fillRect(0,HUD-2,W,2);
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#2B2118'; ctx.font = '900 28px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#2B2118'; ctx.font = '900 28px "Poor Story",sans-serif'; ctx.textAlign = 'left';
   ctx.fillText(Math.round(shownScore).toLocaleString(), 16, HUD/2 - 7);
-  ctx.font = '800 11.5px sans-serif';
+  ctx.font = '800 11.5px "Poor Story",sans-serif';
   const k = g ? g.placed : 0;
   if(paceBest && k > 0 && k < paceBest.length && mode === 'PLAY'){
     const d = g.score - paceBest[k];
     ctx.fillStyle = d >= 0 ? '#3F7E3A' : '#C0452B';
     ctx.fillText('최고보다 ' + (d >= 0 ? '+' : '−') + Math.abs(d).toLocaleString(), 16, HUD/2 + 15);
   } else { ctx.fillStyle = '#8A7458'; ctx.fillText('최고 ' + SAVE.best.toLocaleString(), 16, HUD/2 + 15); }
-  ctx.textAlign = 'center'; ctx.fillStyle = '#8A7458'; ctx.font = '800 11px sans-serif';
+  ctx.textAlign = 'center'; ctx.fillStyle = '#8A7458'; ctx.font = '800 11px "Poor Story",sans-serif';
   ctx.fillText(dayLabel(), W/2 + 10, HUD/2 - 8);
-  ctx.fillStyle = '#5B4A38'; ctx.font = '800 12px sans-serif';
+  ctx.fillStyle = '#5B4A38'; ctx.font = '800 12px "Poor Story",sans-serif';
   ctx.fillText('상자 ' + k + '개', W/2 + 10, HUD/2 + 10);
 }
 function drawCombo(){
@@ -609,7 +617,7 @@ function drawCombo(){
   if(comboBreak && comboBreak.t < 1.4){
     const k = comboBreak.t/1.4, txt = '연속 ' + comboBreak.n + '에서 끊겼어요';
     ctx.save(); ctx.globalAlpha = 1 - Math.max(0, k-0.6)/0.4;
-    ctx.font = '900 14px sans-serif'; const tw = ctx.measureText(txt).width;
+    ctx.font = '900 14px "Poor Story",sans-serif'; const tw = ctx.measureText(txt).width;
     // 띠가 둘로 갈라져 떨어진다
     const sp = Math.min(1, k*3)*14, dy = Math.max(0, k-0.15)*30;
     for(const sd of [-1,1]){ ctx.save(); ctx.translate(W/2 + sd*sp, y + dy); ctx.rotate(sd*0.12*Math.min(1,k*3));
@@ -622,7 +630,7 @@ function drawCombo(){
   if(g.combo >= 1){
     const mul = Math.min(8, 1 + 0.5*(g.combo-1));
     const txt = '연속 ' + g.combo + (mul > 1 ? '  ×' + mul.toFixed(1).replace('.0','') : '');
-    ctx.font = '900 14px sans-serif'; const tw = ctx.measureText(txt).width;
+    ctx.font = '900 14px "Poor Story",sans-serif'; const tw = ctx.measureText(txt).width;
     const last = g.miss === g.o.comboKeep - 1, blink = last ? 0.55 + 0.45*Math.sin(T*14) : 1;
     ctx.save(); ctx.globalAlpha = blink;
     rr(W/2 - tw/2 - 34, y - 13, tw + 68, 26, 13);
@@ -633,10 +641,10 @@ function drawCombo(){
     const left = g.o.comboKeep - g.miss;
     for(let i=0;i<g.o.comboKeep;i++){ ctx.beginPath(); ctx.arc(W/2 + tw/2 + 8 + i*9, y + 1, 3.2, 0, 7);
       ctx.fillStyle = i < left ? '#2B1A08' : 'rgba(43,26,8,.25)'; ctx.fill(); }
-    if(last){ ctx.font = '900 11px sans-serif'; ctx.fillStyle = '#C0452B'; ctx.textAlign = 'center';
+    if(last){ ctx.font = '900 11px "Poor Story",sans-serif'; ctx.fillStyle = '#C0452B'; ctx.textAlign = 'center';
       ctx.fillText('한 번 남았어요!', W/2, y + 22); }
   } else {
-    ctx.font = '800 12px sans-serif'; ctx.fillStyle = 'rgba(59,42,28,.55)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '800 12px "Poor Story",sans-serif'; ctx.fillStyle = 'rgba(59,42,28,.55)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(hint ? '' : '줄을 채우면 정리돼요 · 연달아 지우면 배수', W/2, y + 1);
   }
 }
@@ -705,7 +713,7 @@ function drawOwnerHints(t){
     // 한 칸만 더 채우면 짐 주인 보너스인 줄에만, 빈 칸에 아주 옅게 얼굴과 4/5
     ctx.globalAlpha = 0.22;
     const im = FACE[k]; if(im.complete && im.naturalWidth){ const hh = CELL*0.44, ww = hh*im.naturalWidth/im.naturalHeight; ctx.drawImage(im, p.x + CELL/2 - ww/2, p.y + CELL*0.1, ww, hh); }
-    ctx.fillStyle = '#5B4A38'; ctx.font = '800 ' + Math.max(8, CELL*0.22) + 'px sans-serif';
+    ctx.fillStyle = '#5B4A38'; ctx.font = '800 ' + Math.max(8, CELL*0.22) + 'px "Poor Story",sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(h.n + '/' + need, p.x + CELL/2, p.y + CELL*0.74);
     ctx.restore();
   }
@@ -729,7 +737,7 @@ function drawFx(){
     ctx.save(); ctx.globalAlpha = k < 0.15 ? k/0.15 : Math.max(0, 1 - (k-0.7)/0.3);
     const sz = CELL*(f.small ? 1.6 : 2.6)*(k < 0.15 ? 0.6 + 2.6*k : 1), y = f.y - (f.small ? 20 : 60)*k;
     if(im.complete && im.naturalWidth){ const h = sz, w = sz*im.naturalWidth/im.naturalHeight; ctx.drawImage(im, f.x - w/2, y - h, w, h); }
-    ctx.font = '900 14px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '900 14px "Poor Story",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if(f.small){ ctx.restore(); continue; }
     const txt = f.card ? NAME[f.k] + ': ' + C.CARD[f.k].n + '!' : NAME[f.k] + '네 ' + ITEM[f.k] + ' 정리! ×2', tw = ctx.measureText(txt).width;
     rr(f.x - tw/2 - 10, y + 4, tw + 20, 26, 13); ctx.fillStyle = '#2B2118'; ctx.fill();
@@ -742,7 +750,7 @@ function drawFx(){
     ctx.font = (f.big ? '900 40px ' : '900 26px ') + "'Black Han Sans',sans-serif";
     ctx.lineWidth = 6; ctx.strokeStyle = '#3B2A1C'; ctx.strokeText(f.txt, 0, 0);
     ctx.fillStyle = f.big ? '#FFB74A' : '#FFF3DC'; ctx.fillText(f.txt, 0, 0);
-    if(f.sub){ ctx.font = '900 15px sans-serif'; ctx.lineWidth = 4; ctx.strokeText(f.sub, 0, f.big ? 32 : 24);
+    if(f.sub){ ctx.font = '900 15px "Poor Story",sans-serif'; ctx.lineWidth = 4; ctx.strokeText(f.sub, 0, f.big ? 32 : 24);
       ctx.fillStyle = '#FFF3DC'; ctx.fillText(f.sub, 0, f.big ? 32 : 24); }
     ctx.restore(); }
   for(const f of flyers){ if(f.t < 0) continue; const k = Math.min(1, f.t/0.55), e = k*k*(3-2*k), im = IT[f.k];
@@ -761,7 +769,7 @@ function drawFx(){
   }
   if(flash > 0){ ctx.fillStyle = 'rgba(255,248,220,' + (flash*0.6) + ')'; ctx.fillRect(0,0,W,H); }
   if(hint && mode === 'PLAY'){
-    ctx.font = '800 13px sans-serif'; const tw = Math.min(W - 40, ctx.measureText(hint).width);
+    ctx.font = '800 13px "Poor Story",sans-serif'; const tw = Math.min(W - 40, ctx.measureText(hint).width);
     ctx.save(); ctx.globalAlpha = Math.min(1, hintT);
     rr(W/2 - tw/2 - 14, BY - 32, tw + 28, 30, 10); ctx.fillStyle = 'rgba(43,33,24,.9)'; ctx.fill();
     ctx.fillStyle = '#FFF3DC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(hint, W/2, BY - 17, W - 40);
@@ -809,6 +817,9 @@ $('pauseBtn').onclick = ()=>pauseGame();
 function pauseGame(){ if(mode !== 'PLAY') return; mode = 'PAUSE'; $('pauseSheet').classList.add('on'); }
 $('btnResume').onclick = ()=>{ $('pauseSheet').classList.remove('on'); mode = 'PLAY'; };
 $('btnQuit').onclick   = ()=>{ $('pauseSheet').classList.remove('on'); mode = 'TITLE'; g = null; refreshTitle(); show('sTitle'); };
+function pauseSndLabel(){ $('pauseSnd').textContent = muted ? '🔇 소리 끔' : '🔊 소리 켬'; }
+$('pauseSnd').onclick = ()=>{ muted = !muted; try{ localStorage.setItem('somsom_muted', muted ? '1' : '0'); }catch(e){} if(window.SomsomBgm) SomsomBgm.setGameMuted(muted); pauseSndLabel(); refreshTitle(); };
+$('pauseBtn').addEventListener('click', pauseSndLabel);
 $('btnGiveUp').onclick = ()=>{ $('pauseSheet').classList.remove('on'); mode = 'PLAY'; gameOver(); };
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) pauseGame(); });
 addEventListener('keydown', e => { if(e.key === 'Escape' || e.key === 'p') pauseGame(); });
