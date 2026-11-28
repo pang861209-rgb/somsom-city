@@ -513,7 +513,7 @@ let S=null, raf=null, curKey='kkito';
 // 하늘에서 떨어지는 은행은 그림자로 먼저 알려 준다.
 let LW=90, PY=620, SPR=1;
 const VIMG={}; function vimg(n){ if(!VIMG[n]){ const im=new Image(); im.src='../assets/run/'+n+'.png'; VIMG[n]=im; } return VIMG[n]; }
-const roadImg=new Image(); roadImg.src='../assets/run/road.jpg';
+const roadImg=new Image(); roadImg.src='../assets/run/road_v.webp';   // 위에서 본 은행나무 골목 (위아래로 뒤집어 이어 붙여 이음매 없이 반복)
 const OB={ pile:{low:1,img:'o_pile',w:.95}, puddle:{low:1,img:'o_puddle',w:1}, banana:{low:1,img:'o_banana',w:.75},
   boxes:{img:'o_boxes',w:.9}, bag:{img:'o_bag',w:.72}, cone:{img:'o_cone',w:.62}, pot:{img:'o_pot',w:.66}, bike:{img:'o_bike',w:1} };
 const HIGH=['boxes','bag','cone','pot','bike'], LOW=['pile','puddle','banana'];
@@ -653,7 +653,7 @@ function draw(s,now,score){
   if(s.shake>0){ const m=s.shake*12; ctx.translate((Math.random()-.5)*m,(Math.random()-.5)*m); }
   ctx.fillStyle='#EFE7DA'; ctx.fillRect(0,0,W,H);
   // 길: 위에서 본 은행나무 길 그림을 세로로 이어 붙여 아래로 흘린다 (길 가운데 30%가 세 차선)
-  if(ok(roadImg)){ const sc=(LW*3.5)/(roadImg.naturalWidth*.32), dw=roadImg.naturalWidth*sc, dh=roadImg.naturalHeight*sc;
+  if(ok(roadImg)){ const dw=Math.max(W*1.2, LW*3*1.75), dh=dw*roadImg.naturalHeight/roadImg.naturalWidth;
     const off=(s.dist*1.0)%dh; for(let y=off-dh; y<H; y+=dh) ctx.drawImage(roadImg, W/2-dw/2, y, dw, dh); }
   // 차선 점선
   ctx.strokeStyle='rgba(43,43,43,.18)'; ctx.lineWidth=3; ctx.setLineDash([18,22]); ctx.lineDashOffset=-(s.dist%40);

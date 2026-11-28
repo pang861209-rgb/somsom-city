@@ -368,6 +368,7 @@ const SKCOL = { acorn:'#8B5A2B', tail:'#D0563B', button:'#C9A15A', pocket:'#B974
 const img = s => { const i = new Image(); i.src = s; return i; };
 const ok = i => i && i.complete && i.naturalWidth > 0;
 const IMG = {};
+IMG.decals = img('../assets/patrol/decals.png');
 for(const k of ['ramda','bookgeo','kkito','migae','lachilchin','boneul']){ for(let i = 0; i < 4; i++) IMG[k + i] = img('../assets/frame_' + k + '_' + i + '.png'); IMG['p_' + k] = img('../assets/basket/ch_' + k + '.webp'); IMG['h_' + k] = img('../assets/basket/ch_' + k + '_hit.webp'); }
 
 // ── 기술 그림: 작은 캔버스에 그려 이미지로 씀 ──
@@ -657,6 +658,17 @@ function events(){
 function hash(x, y){ let h = (x*374761393 + y*668265263) | 0; h = (h ^ (h >>> 13))*1274126177; return ((h ^ (h >>> 16)) >>> 0)/4294967296; }
 function drawGround(){
   const T = 64, hw = W/2/ZOOM, hh = H/2/ZOOM, x0 = Math.floor((cam.x - hw)/T) - 1, x1 = Math.floor((cam.x + hw)/T) + 1, y0 = Math.floor((cam.y - hh)/T) - 1, y1 = Math.floor((cam.y + hh)/T) + 1;
+  // 공원 흙바닥 + 칸마다 하나씩(일부만) 풀·돌·잎 무늬를 흩뿌림 — 반복 무늬가 보이지 않게
+  if(ok(IMG.decals)){
+    ctx.fillStyle = '#EFE2C8'; ctx.fillRect(x0*T, y0*T, (x1 - x0 + 1)*T, (y1 - y0 + 1)*T);
+    const W9 = [0,0,0,1,1,2,3,3,4,4,6,6,8,8,7];   // 0·1 풀밭이 가장 흔하게 (하수구 뚜껑은 적처럼 보여서 뺌)
+    for(let ty = y0; ty <= y1; ty++) for(let tx = x0; tx <= x1; tx++){
+      const h = hash(tx, ty); if(h > 0.42) continue;
+      const k = W9[Math.floor(hash(tx + 3, ty + 11)*W9.length)], sz = (k <= 1 ? 1.15 : 0.6)*T*(0.8 + hash(tx - 5, ty)*0.4);
+      ctx.drawImage(IMG.decals, k*200, 0, 200, 200, tx*T + hash(tx, ty + 2)*T*0.6 - sz/2 + T/2, ty*T + hash(tx + 1, ty)*T*0.6 - sz/2 + T/2, sz, sz);
+    }
+    return;
+  }
   for(let ty = y0; ty <= y1; ty++) for(let tx = x0; tx <= x1; tx++){
     const h = hash(tx, ty), x = tx*T, y = ty*T;
     ctx.fillStyle = h < 0.33 ? '#D9CBB0' : h < 0.66 ? '#D2C3A6' : '#DDD0B6'; ctx.fillRect(x, y, T, T);
