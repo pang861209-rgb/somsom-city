@@ -1763,12 +1763,12 @@ const ACH = [
   {id:'leaf_sur60', g:'leaf',  n:'골목 터줏대감', d:'낙엽피하기 60초 생존'},
   {id:'leaf_allchars',g:'leaf',n:'여섯 친구 집합', d:'잠긴 세 친구를 모두 해제'},
   {id:'leaf_chalwin',g:'leaf', n:'도전 성공',     d:'친구의 기록을 넘었어요'},
-  {id:'run_500',    g:'run',   n:'첫 질주',       d:'달리기 500m'},
-  {id:'run_2000',   g:'run',   n:'출근길 정복',   d:'달리기 2,000m'},
-  {id:'run_5000',   g:'run',   n:'마감 초월',     d:'달리기 5,000m'},
-  {id:'run_near10', g:'run',   n:'아슬아슬',      d:'한 판에 아슬아슬 회피 10회'},
-  {id:'run_tight3', g:'run',   n:'종이 한 장 차', d:'한 판에 완벽 회피 3회'},
-  {id:'run_combo5', g:'run',   n:'도토리 행진',   d:'달리기에서 5콤보'},
+  {id:'run_500',    g:'run',   n:'첫 세이프',     d:'달리기에서 9시 전에 도착'},
+  {id:'run_2000',   g:'run',   n:'여유 출근',     d:'달리기 5초 이상 남기고 도착'},
+  {id:'run_5000',   g:'run',   n:'마감 초월',     d:'달리기 10초 이상 남기고 도착'},
+  {id:'run_near10', g:'run',   n:'아슬아슬',      d:'1초도 안 남기고 세이프'},
+  {id:'run_tight3', g:'run',   n:'무사고 출근',   d:'한 번도 안 부딪히고 도착'},
+  {id:'run_combo5', g:'run',   n:'좋은 이웃',     d:'출근길 이웃을 모두 돕고 세이프'},
   {id:'match_first',g:'match', n:'짝꿍 상봉',     d:'짝맞추기를 처음 끝냈어요'},
   {id:'match_perfect',g:'match',n:'한 번도 안 틀림',d:'실수 없이 클리어'},
   {id:'match_hard', g:'match', n:'열두 쌍의 기억',d:'어려움을 클리어'},
@@ -1835,7 +1835,7 @@ function achReport(ev){
 
   const ms = missionSpec();
   if(ev.g==='leaf'  && (ev.score||0) >= ms.leaf.goal)  missionDone('leaf');
-  if(ev.g==='run'   && (ev.dist||0)  >= ms.run.goal)   missionDone('run');
+  if(ev.g==='run'   && (ev.left!=null) && ev.left >= ms.run.goal)   missionDone('run');
   if(ev.g==='match' && ev.cleared && (ev.misses||0) <= ms.match.goal) missionDone('match');
 
 }
@@ -1890,10 +1890,10 @@ function missionSpec(){
   // ⚠ goal과 label은 반드시 같은 값에서 나와야 한다. 예전엔 각자 따로 계산해
   //   한쪽만 부호 있는 시프트를 써서 서로 어긋날 수 있었다.
   const leafGoal = [300,600,1000][r%3];
-  const runGoal  = [500,1000,1500][(r>>>3)%3];
+  const runGoal  = [0,3,5][(r>>>3)%3];   // 달리기 「마감 1분 전」: N초 이상 남기고 도착 (0 = 세이프만) — run/index.html과 같은 수식
   const missGoal = [0,1,2][(r>>>6)%3];
   return {leaf: {goal:leafGoal, label:'낙엽피하기 '+leafGoal+'점 넘기'},
-          run:  {goal:runGoal,  label:'달리기 '+runGoal+'m 달리기'},
+          run:  {goal:runGoal,  label:runGoal?'달리기 '+runGoal+'초 남기고 도착':'달리기 9시 전에 도착'},
           match:{goal:missGoal, label:'짝맞추기 '+(missGoal===0 ? '실수 없이 클리어'
                                                               : '실수 '+missGoal+'회 이하로 클리어')}};
 }
